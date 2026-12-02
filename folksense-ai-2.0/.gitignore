@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+backend/.venv/
+backend/.env
+backend/folksense.db
+backend/*.db
+backend/.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Runtime data
+backend/storage/
+storage/
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
