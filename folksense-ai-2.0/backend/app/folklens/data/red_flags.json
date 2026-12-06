@@ -1,0 +1,74 @@
+{
+  "status": "curated, needs review",
+  "red_flags": {
+    "aches": [],
+    "asthma": [
+      "Difficulty breathing, blue lips/face, or inability to speak in full sentences."
+    ],
+    "bronchial_cough": [
+      "Fast or difficult breathing, chest pain, high fever, or coughing up blood."
+    ],
+    "cancer_tumour": [
+      "Any suspected lump, unexplained weight loss, persistent pain, or abnormal bleeding requires prompt evaluation by an oncologist or physician."
+    ],
+    "cholera": [
+      "Profuse watery diarrhoea, severe thirst, sunken eyes, or inability to keep fluids down requires immediate medical rehydration."
+    ],
+    "conjunctivitis_eye": [
+      "Eye pain, vision changes, sensitivity to light, or pus discharge requires prompt medical assessment. Never place unsterile plant preparations in the eye."
+    ],
+    "constipation_digestive": [],
+    "diarrhoea_dysentery": [
+      "Blood in stool, high fever, signs of dehydration (little urine, dizziness), or diarrhoea lasting more than 2 days."
+    ],
+    "ear_suppuration": [
+      "Ear discharge with fever, severe ear pain, or hearing loss."
+    ],
+    "fever": [
+      "Fever with stiff neck, confusion, rash, severe headache, or lasting more than 3 days."
+    ],
+    "haemorrhage_bleeding": [
+      "Heavy post-natal or unexplained bleeding, dizziness, or fainting requires emergency obstetric or medical care."
+    ],
+    "head_lice": [
+      "Seek medical care immediately for any eye exposure to seed powder or persistent scalp infection."
+    ],
+    "headache_migraine": [
+      "Sudden, severe, or unusual headache, or headache with fever, stiff neck, confusion, or vision loss needs urgent medical assessment."
+    ],
+    "malaria": [
+      "Fever with chills in a malaria-endemic area requires prompt blood testing and prescribed antimalarial treatment."
+    ],
+    "pneumonia": [
+      "Fever, chest pain, rapid breathing, or shortness of breath requires prompt clinical assessment and antibiotics if bacterial."
+    ],
+    "psoriasis": [],
+    "rheumatism_joints": [],
+    "scabies": [],
+    "scrofulous_glands": [],
+    "skin_eruptions_infections": [
+      "Spreading redness, warmth, pus, fever, or blistering rash."
+    ],
+    "smallpox_measles": [
+      "Suspected measles or pox-like rash with fever requires prompt public-health reporting and clinical care."
+    ],
+    "spasms_convulsions": [
+      "Any seizure or convulsion requires urgent medical evaluation."
+    ],
+    "sterility": [],
+    "swelling": [],
+    "syphilis": [
+      "Suspected syphilis requires clinical diagnosis and prescribed antibiotic treatment."
+    ],
+    "tapeworms": [],
+    "toothache": [
+      "Facial swelling, fever, or difficulty swallowing."
+    ],
+    "ulcers_wounds": [
+      "Deep wounds, foul-smelling discharge, spreading redness, or non-healing ulcers."
+    ],
+    "urinary": [
+      "Painful urination with fever, flank/back pain, or blood in urine."
+    ]
+  }
+}

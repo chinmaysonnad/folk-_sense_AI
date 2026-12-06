@@ -1,0 +1,278 @@
+{
+  "reviewed": false,
+  "note": "Team-written synonym groups for the Remedies page. Each group is one problem screen. 'problems' are the Remedies record problem keys (folklens problem_categories.json) shown on that screen; 'terms' match typed searches, a record's 'Recorded for' text and the 'uses' list of backend/data/health/plants_*.json. Hindi and Kannada words need checking by a native speaker. 'long_term': true adds the 'do not stop your medicines' line. 'see_doctor_if' is used when red_flags.json has no warning for the group.",
+  "groups": {
+    "fever": {
+      "label": "Fever",
+      "problems": ["fever"],
+      "terms": {
+        "en": ["fever", "fevers", "high temperature", "temperature", "remittent fever", "feverish"],
+        "hi": ["बुखार", "बुख़ार", "ज्वर", "तेज़ बुखार", "bukhar"],
+        "kn": ["ಜ್ವರ", "ಮೈ ಬಿಸಿ", "jwara"]
+      }
+    },
+    "bronchial_cough": {
+      "label": "Cough and cold",
+      "problems": ["bronchial_cough"],
+      "terms": {
+        "en": ["cough", "coughs", "coughing", "bronchial cough", "dry cough", "wet cough", "cold and cough", "cold", "common cold", "cold and flu", "flu", "bronchitis", "catarrh", "bronchial catarrh", "bronchial complaints", "bronchial problems", "throat infection", "sore throat", "dry throat", "phlegm", "chest congestion", "expectorant", "sinusitis", "chronic sinusitis", "runny nose", "respiratory problems", "respiratory diseases"],
+        "hi": ["खाँसी", "खांसी", "सूखी खांसी", "सूखी खाँसी", "जुकाम", "ज़ुकाम", "सर्दी", "सर्दी जुकाम", "गले में खराश", "गला खराब", "बलगम", "khansi", "jukam"],
+        "kn": ["ಕೆಮ್ಮು", "ಒಣ ಕೆಮ್ಮು", "ನೆಗಡಿ", "ಶೀತ", "ಗಂಟಲು ನೋವು", "ಗಂಟಲು ಕೆರೆತ", "ಕಫ", "kemmu", "negadi"]
+      }
+    },
+    "headache_migraine": {
+      "label": "Headache",
+      "problems": ["headache_migraine"],
+      "terms": {
+        "en": ["headache", "headaches", "head ache", "head pain", "migraine"],
+        "hi": ["सिरदर्द", "सिर दर्द", "सर दर्द", "माइग्रेन", "आधासीसी", "sir dard"],
+        "kn": ["ತಲೆನೋವು", "ತಲೆ ನೋವು", "ಮೈಗ್ರೇನ್", "tale novu"]
+      }
+    },
+    "diarrhoea_dysentery": {
+      "label": "Loose motions",
+      "problems": ["diarrhoea_dysentery"],
+      "terms": {
+        "en": ["loose motions", "loose motion", "loose stools", "diarrhoea", "diarrhea", "dysentery", "watery stool", "colic"],
+        "hi": ["दस्त", "पेचिश", "लूज़ मोशन", "पतले दस्त", "दस्त लगना", "dast"],
+        "kn": ["ಭೇದಿ", "ಅತಿಸಾರ", "ಆಮಶಂಕೆ", "bhedi"]
+      }
+    },
+    "aches": {
+      "label": "Body aches",
+      "problems": ["aches"],
+      "terms": {
+        "en": ["body aches", "body ache", "body pain", "aches", "pain relief", "backache", "back pain", "muscle pain", "muscle cramps", "spasmodic pain", "sprains", "sprain"],
+        "hi": ["बदन दर्द", "शरीर दर्द", "शरीर में दर्द", "कमर दर्द", "मांसपेशियों में दर्द", "badan dard"],
+        "kn": ["ಮೈ ಕೈ ನೋವು", "ಮೈಕೈ ನೋವು", "ದೇಹ ನೋವು", "ಬೆನ್ನು ನೋವು", "mai kai novu"]
+      }
+    },
+    "rheumatism_joints": {
+      "label": "Joint pain",
+      "problems": ["rheumatism_joints"],
+      "terms": {
+        "en": ["joint pain", "joint pains", "joints", "joint disorders", "rheumatism", "rheumatism of joints", "arthritis", "osteoarthritis", "rheumatoid arthritis"],
+        "hi": ["जोड़ों का दर्द", "जोड़ों में दर्द", "गठिया", "वात रोग", "jodon ka dard"],
+        "kn": ["ಕೀಲು ನೋವು", "ಸಂಧಿವಾತ", "ಗಂಟು ನೋವು", "keelu novu"]
+      }
+    },
+    "toothache": {
+      "label": "Toothache",
+      "problems": ["toothache"],
+      "terms": {
+        "en": ["toothache", "tooth ache", "tooth pain", "dental pain", "dental troubles", "bleeding gums", "gum pain", "oral care", "oral hygiene", "strengthens teeth"],
+        "hi": ["दाँत दर्द", "दांत दर्द", "दाँत में दर्द", "मसूड़ों से खून", "daant dard"],
+        "kn": ["ಹಲ್ಲು ನೋವು", "ಹಲ್ಲುನೋವು", "ವಸಡು ನೋವು", "hallu novu"]
+      }
+    },
+    "ulcers_wounds": {
+      "label": "Cuts and wounds",
+      "problems": ["ulcers_wounds"],
+      "terms": {
+        "en": ["cuts and wounds", "cut", "cuts", "wound", "wounds", "open wounds", "ulcers", "skin ulcers", "fetid ulcers", "chronic ulcers", "burn", "burns", "minor burn", "burn injuries"],
+        "hi": ["घाव", "कटना", "कट गया", "चोट", "जलना", "जल गया", "छाला", "ghav"],
+        "kn": ["ಗಾಯ", "ಕೊಯ್ದ ಗಾಯ", "ಸುಟ್ಟ ಗಾಯ", "ಹುಣ್ಣು", "gaaya"]
+      }
+    },
+    "skin_eruptions_infections": {
+      "label": "Skin rash",
+      "problems": ["skin_eruptions_infections"],
+      "terms": {
+        "en": ["skin rash", "rash", "rashes", "itching", "itch", "skin diseases", "skin disease", "skin problems", "skin complaints", "skin eruptions", "skin infections", "fungal skin infections", "skin inflammation", "eczema", "erythema", "erysipelas", "acne", "ringworm", "solar dermatitis", "dermatitis"],
+        "hi": ["खुजली", "दाने", "चकत्ते", "त्वचा रोग", "फुंसी", "दाद", "khujli"],
+        "kn": ["ತುರಿಕೆ", "ದದ್ದು", "ಚರ್ಮ ರೋಗ", "ಕಜ್ಜಿ", "ಮೊಡವೆ", "turike"]
+      }
+    },
+    "indigestion": {
+      "label": "Indigestion",
+      "problems": [],
+      "terms": {
+        "en": ["indigestion", "dyspepsia", "digestion", "digestive disorders", "acidity", "stomach ache", "stomachache", "stomach trouble", "loss of appetite", "appetite", "biliousness"],
+        "hi": ["अपच", "बदहजमी", "एसिडिटी", "पेट दर्द", "भूख न लगना", "apach"],
+        "kn": ["ಅಜೀರ್ಣ", "ಹೊಟ್ಟೆ ನೋವು", "ಆಮ್ಲತೆ", "ಹಸಿವಿಲ್ಲ", "ajeerna"]
+      },
+      "see_doctor_if": "Pain that is severe or keeps coming back, black or bloody stool, vomiting blood, weight loss, or trouble swallowing."
+    },
+    "gas": {
+      "label": "Gas and bloating",
+      "problems": [],
+      "terms": {
+        "en": ["gas", "flatulence", "flatulent colic", "bloating", "abdominal distension", "carminative", "wind"],
+        "hi": ["गैस", "पेट फूलना", "अफारा", "वायु", "gas"],
+        "kn": ["ಗ್ಯಾಸ್", "ಹೊಟ್ಟೆ ಉಬ್ಬರ", "ವಾಯು"]
+      },
+      "see_doctor_if": "Severe belly pain, a hard swollen belly, vomiting, or no passing of stool or gas."
+    },
+    "vomiting": {
+      "label": "Vomiting",
+      "problems": [],
+      "terms": {
+        "en": ["vomiting", "vomit", "throwing up", "motion sickness"],
+        "hi": ["उल्टी", "उलटी", "ulti"],
+        "kn": ["ವಾಂತಿ", "vanti"]
+      },
+      "see_doctor_if": "Vomiting blood, vomiting that lasts more than a day, signs of dehydration (very little urine, dry mouth, dizziness), severe belly pain, or vomiting in a baby or after a head injury."
+    },
+    "nausea": {
+      "label": "Nausea",
+      "problems": [],
+      "terms": {
+        "en": ["nausea", "feeling sick", "vomiting sensation", "queasy"],
+        "hi": ["जी मिचलाना", "मतली", "उबकाई", "ji michlana"],
+        "kn": ["ವಾಕರಿಕೆ", "ಓಕರಿಕೆ", "vaakarike"]
+      },
+      "see_doctor_if": "Nausea with chest pain, severe headache, belly pain, yellow eyes, or nausea that lasts more than a few days."
+    },
+    "constipation_digestive": {
+      "label": "Constipation",
+      "problems": ["constipation_digestive"],
+      "terms": {
+        "en": ["constipation", "hard stool", "laxative", "mild laxative", "irregular bowels"],
+        "hi": ["कब्ज", "कब्ज़", "कब्जियत", "kabz"],
+        "kn": ["ಮಲಬದ್ಧತೆ", "ಮಲಬದ್ಧ", "malabaddhate"]
+      }
+    },
+    "conjunctivitis_eye": {
+      "label": "Eye infection",
+      "problems": ["conjunctivitis_eye"],
+      "terms": {
+        "en": ["conjunctivitis", "eye infection", "eye infections", "red eye", "pink eye", "eye complaints", "eye disorders", "sore eyes"],
+        "hi": ["आँख आना", "आंख आना", "आँखों में संक्रमण", "आँख लाल"],
+        "kn": ["ಕಣ್ಣು ಬೇನೆ", "ಕೆಂಗಣ್ಣು", "ಕಣ್ಣಿನ ಸೋಂಕು"]
+      }
+    },
+    "ear_suppuration": {
+      "label": "Ear discharge",
+      "problems": ["ear_suppuration"],
+      "terms": {
+        "en": ["ear discharge", "ear pain", "earache", "suppuration of the ear", "ear infection"],
+        "hi": ["कान बहना", "कान दर्द", "कान से पानी"],
+        "kn": ["ಕಿವಿ ಸೋರುವುದು", "ಕಿವಿ ನೋವು"]
+      }
+    },
+    "urinary": {
+      "label": "Urinary problems",
+      "problems": ["urinary"],
+      "terms": {
+        "en": ["urinary", "urinary tract", "urinary bladder", "urethra", "burning urine", "dysuria", "urinary discharge", "urinary diseases", "bed-wetting", "urinary bladder incontinence"],
+        "hi": ["पेशाब में जलन", "पेशाब की समस्या", "मूत्र रोग"],
+        "kn": ["ಮೂತ್ರದಲ್ಲಿ ಉರಿ", "ಮೂತ್ರ ಸಮಸ್ಯೆ"]
+      },
+      "see_doctor_if": "Fever, back or side pain, blood in the urine, or burning that lasts more than 2 days."
+    },
+    "head_lice": {
+      "label": "Head lice",
+      "problems": ["head_lice"],
+      "terms": {
+        "en": ["head lice", "lice", "pediculosis"],
+        "hi": ["जूँ", "जुएँ", "सिर में जूँ"],
+        "kn": ["ಹೇನು", "ತಲೆ ಹೇನು"]
+      }
+    },
+    "scabies": {
+      "label": "Scabies",
+      "problems": ["scabies"],
+      "terms": {
+        "en": ["scabies", "mites"],
+        "hi": ["खाज", "खारिश"],
+        "kn": ["ಕಜ್ಜಿ ತುರಿಕೆ"]
+      },
+      "see_doctor_if": "Scabies usually needs a medicine from a health centre for the whole family. See a doctor if the skin has pus, crusts or fever."
+    },
+    "psoriasis": {
+      "label": "Psoriasis",
+      "problems": ["psoriasis"],
+      "terms": {
+        "en": ["psoriasis"],
+        "hi": ["सोरायसिस", "छाल रोग"],
+        "kn": ["ಸೋರಿಯಾಸಿಸ್"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Psoriasis is a long-term condition. See a doctor if it spreads, cracks, bleeds, or your joints become painful."
+    },
+    "swelling": {
+      "label": "Swelling",
+      "problems": ["swelling"],
+      "terms": {
+        "en": ["swelling", "swellings", "inflammation", "inflammatory disorders"],
+        "hi": ["सूजन"],
+        "kn": ["ಊತ", "ಬಾವು"]
+      }
+    },
+    "tapeworms": {
+      "label": "Worms",
+      "problems": ["tapeworms"],
+      "terms": {
+        "en": ["worms", "tapeworms", "intestinal worms", "worm infestation", "roundworm", "vermifuge"],
+        "hi": ["पेट के कीड़े", "कृमि", "कीड़े"],
+        "kn": ["ಹೊಟ್ಟೆ ಹುಳು", "ಜಂತು ಹುಳು"]
+      },
+      "see_doctor_if": "Worms seen in stool, weight loss, or a child who is not growing: the health centre gives a deworming tablet."
+    },
+    "sterility": {
+      "label": "Trouble having a baby",
+      "problems": ["sterility"],
+      "terms": {
+        "en": ["sterility", "infertility"],
+        "hi": ["बांझपन", "संतान न होना"],
+        "kn": ["ಬಂಜೆತನ"]
+      },
+      "see_doctor_if": "Trying for a baby for a year without success: both partners should see a doctor."
+    },
+    "asthma": {
+      "label": "Asthma",
+      "problems": ["asthma"],
+      "terms": {
+        "en": ["asthma", "bronchial asthma", "wheezing", "shortness of breath"],
+        "hi": ["दमा", "अस्थमा", "सांस फूलना"],
+        "kn": ["ಅಸ್ತಮಾ", "ಉಬ್ಬಸ", "ದಮ್ಮು"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Breathing that is very hard, lips or nails turning blue, or an inhaler that is not helping: go to a hospital now."
+    },
+    "diabetes": {
+      "label": "Diabetes (sugar)",
+      "problems": [],
+      "terms": {
+        "en": ["diabetes", "diabetes mellitus", "sugar", "blood sugar", "high blood sugar"],
+        "hi": ["मधुमेह", "डायबिटीज़", "शुगर", "शक्कर की बीमारी"],
+        "kn": ["ಮಧುಮೇಹ", "ಸಕ್ಕರೆ ಕಾಯಿಲೆ", "ಶುಗರ್"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Diabetes needs regular check-ups. See a doctor for very high thirst, passing a lot of urine, confusion, a wound on the foot that does not heal, or fainting."
+    },
+    "high_blood_pressure": {
+      "label": "High blood pressure",
+      "problems": [],
+      "terms": {
+        "en": ["high blood pressure", "blood pressure", "hypertension", "bp"],
+        "hi": ["हाई बीपी", "उच्च रक्तचाप", "ब्लड प्रेशर"],
+        "kn": ["ಅಧಿಕ ರಕ್ತದೊತ್ತಡ", "ಬಿಪಿ"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Blood pressure needs regular check-ups. Go to a hospital now for severe headache, chest pain, trouble speaking, or weakness on one side."
+    },
+    "high_cholesterol": {
+      "label": "High cholesterol",
+      "problems": [],
+      "terms": {
+        "en": ["high cholesterol", "cholesterol", "hyperlipidaemia", "hyperlipidemia", "lowers blood fats", "blood fats"],
+        "hi": ["कोलेस्ट्रॉल", "हाई कोलेस्ट्रॉल"],
+        "kn": ["ಕೊಲೆಸ್ಟ್ರಾಲ್"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Cholesterol is checked with a blood test. See a doctor for regular check-ups and before changing any treatment."
+    },
+    "thyroid": {
+      "label": "Thyroid",
+      "problems": [],
+      "terms": {
+        "en": ["thyroid", "hypothyroidism", "hyperthyroidism", "goitre"],
+        "hi": ["थायराइड", "घेंघा"],
+        "kn": ["ಥೈರಾಯ್ಡ್"]
+      },
+      "long_term": true,
+      "see_doctor_if": "Thyroid problems are checked with a blood test. See a doctor for a swelling in the neck, fast heartbeat, or big weight change."
+    }
+  }
+}

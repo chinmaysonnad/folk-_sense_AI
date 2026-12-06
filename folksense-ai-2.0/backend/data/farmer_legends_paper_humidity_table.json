@@ -1,0 +1,386 @@
+[
+  {
+    "id": "dragonfly_swarm_before_saturation",
+    "category": "insect",
+    "observed": "dragonflies",
+    "behaviour": "migrate in swarms",
+    "prediction": "rain a few hours before humidity reaches saturation",
+    "lead_time": "a few hours",
+    "time_scale": "short_term",
+    "cited_work": "Sivanarayana (1993)",
+    "source_explanation": "Authors link it to humidity rising towards saturation.",
+    "related_ids": [
+      "dragonfly_low_swarm",
+      "dragonflies_low_swarm_paper",
+      "thumbi_flies_low"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "dragonfly_set_3_4m",
+    "category": "insect",
+    "observed": "dragonflies",
+    "behaviour": "fly in a group at 3 to 4 metres above the ground",
+    "prediction": "rain in the night",
+    "lead_time": "tonight",
+    "time_scale": "short_term",
+    "related_ids": [
+      "dragonfly_swarm_before_saturation",
+      "dragonfly_high_flight"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "goat_ear_flapping",
+    "category": "animal",
+    "observed": "goats",
+    "behaviour": "flap their ears restlessly",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "cited_work": "Chhaganbhai (1992)",
+    "source_explanation": "Authors say rising moisture makes goats uneasy and sweaty, so they flap their ears.",
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "sheep_huddling",
+    "category": "animal",
+    "observed": "sheep",
+    "behaviour": "huddle together",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "termites_rows_humid",
+    "category": "insect",
+    "observed": "termites",
+    "behaviour": "move in rows",
+    "prediction": "rain within the next few hours, if soil surface and air are both humid",
+    "lead_time": "a few hours",
+    "time_scale": "short_term",
+    "source_explanation": "Authors link it to high humidity of soil and air.",
+    "related_ids": [
+      "winged_termites_appear",
+      "termite_evening_row"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "termites_thriving",
+    "category": "insect",
+    "observed": "termites",
+    "behaviour": "thriving, abundant",
+    "prediction": "good, incessant rain",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "related_ids": [
+      "termites_rows_humid"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "black_ants_stream",
+    "category": "insect",
+    "observed": "black ants",
+    "behaviour": "thousands march in a stream",
+    "prediction": "rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "cited_work": "Selvanayagum (1991)",
+    "source_explanation": null,
+    "related_ids": [
+      "black_ants_carry_eggs",
+      "ants_eggs_uphill"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "ant_colonies_masses",
+    "category": "insect",
+    "observed": "ant colonies",
+    "behaviour": "move in masses",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "related_ids": [
+      "black_ants_stream",
+      "black_ants_carry_eggs"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "crow_crying_night",
+    "category": "bird",
+    "observed": "crow",
+    "behaviour": "cries at night",
+    "prediction": "drought",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "related_ids": [
+      "crow_spreads_wings_near_water"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "owl_crying_daylight",
+    "category": "bird",
+    "observed": "owl",
+    "behaviour": "cries during daylight",
+    "prediction": "drought",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "conflict_note": "Different owl sounds give different readings: squeaking (rain), hooting (incessant rain), crying in daylight (drought). Ask which one the farmer heard.",
+    "related_ids": [
+      "owl_squeak",
+      "owl_hooting"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "owl_hooting",
+    "category": "bird",
+    "observed": "owl",
+    "behaviour": "hoots",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "related_ids": [
+      "owl_squeak",
+      "owl_crying_daylight"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "frog_croaking_pressure",
+    "category": "animal",
+    "observed": "frogs",
+    "behaviour": "come out and croak",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "source_explanation": "Authors say falling atmospheric pressure reduces the air under rocks, so frogs come out.",
+    "related_ids": [
+      "reptiles_frogs_insects_move"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "peacock_dancing_incessant",
+    "category": "bird",
+    "observed": "peacock",
+    "behaviour": "dancing",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "related_ids": [
+      "hawk_cuckoo_peacock_dance",
+      "peacock_calling"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "caterpillars_scurrying",
+    "category": "insect",
+    "observed": "caterpillars",
+    "behaviour": "scurrying about",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "related_ids": [
+      "red_hairy_caterpillar_restless"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "fox_howl_dawn_dusk",
+    "category": "animal",
+    "observed": "fox",
+    "behaviour": "howls at dawn and dusk",
+    "prediction": "incessant rain",
+    "lead_time": null,
+    "time_scale": "short_term",
+    "conflict_note": "Compare jackal_daytime_howl (daytime howling means famine). Fox and jackal are often confused locally. Ask which animal and what time of day.",
+    "related_ids": [
+      "jackal_daytime_howl"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "weaver_nest_high",
+    "category": "bird_nesting",
+    "observed": "weaver bird",
+    "behaviour": "builds its nest at a good height, above the well or water",
+    "prediction": "copious (incessant) rain, good monsoon",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "source_explanation": "Authors say the bird builds slightly above the expected water level, so it appears to read the sky and clouds.",
+    "related_ids": [
+      "weaver_nest_low",
+      "kingfisher_nest_height",
+      "lapwing_nest_height"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "weaver_nest_low",
+    "category": "bird_nesting",
+    "observed": "weaver bird",
+    "behaviour": "builds its nest low, near the bottom of the well",
+    "prediction": "scanty rain, weak monsoon, poor well recharge",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "related_ids": [
+      "weaver_nest_high",
+      "kingfisher_nest_height"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "fish_small_on_shore",
+    "category": "fish",
+    "observed": "small fish",
+    "behaviour": "appear in large numbers on the shore",
+    "prediction": "monsoon sets in",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "chameleon_colours_tree",
+    "category": "animal",
+    "observed": "chameleon",
+    "behaviour": "climbs a tree and shows black, white and red colours",
+    "prediction": "immediate rain",
+    "lead_time": "immediate",
+    "time_scale": "short_term",
+    "related_ids": [
+      "chameleon_fly_spider_activity"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "lapwing_night_eggs_riverbank",
+    "category": "bird_nesting",
+    "observed": "lapwing (titodi)",
+    "behaviour": "lays eggs at night, especially on river banks",
+    "prediction": "heavy rain",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "related_ids": [
+      "lapwing_nest_height",
+      "lapwing_high_eggs"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "snake_climbs_tree",
+    "category": "animal",
+    "observed": "snake",
+    "behaviour": "climbs up on trees",
+    "prediction": "drought",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "conflict_note": "Compare reptiles_frogs_insects_move (snakes coming out of holes means rain). Ask whether the snake climbed a tree or came out of a burrow.",
+    "related_ids": [
+      "reptiles_frogs_insects_move"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "camel_faces_northeast",
+    "category": "animal",
+    "observed": "camel",
+    "behaviour": "keeps facing the north-east direction",
+    "prediction": "immediate rain",
+    "lead_time": "immediate",
+    "time_scale": "short_term",
+    "related_ids": [
+      "camel_restless"
+    ],
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  },
+  {
+    "id": "butea_seed_position",
+    "category": "plant_phenology",
+    "observed": "Butea monosperma fruit",
+    "behaviour": "which seed in the fruit is fully grown (base, centre or top)",
+    "prediction": "base seed full: rain early in the season; centre seed: heavy rain mid-season; top seed: rain near the end; all three mature: steady heavy rain all season",
+    "lead_time": null,
+    "time_scale": "seasonal",
+    "cited_work": "Sivanarayana (1993)",
+    "source_explanation": "Authors say the fruit stalk reacts to humidity, and the seed nearest it matures first when monsoon winds blow.",
+    "conflict_note": "DO NOT USE until verified. The species name means 'one-seeded', and its pods normally hold a single seed, not three. The source's three-seed claim looks wrong or refers to something else.",
+    "name_hi": "",
+    "name_kn": "",
+    "meaning_hi": "",
+    "meaning_kn": ""
+  }
+]

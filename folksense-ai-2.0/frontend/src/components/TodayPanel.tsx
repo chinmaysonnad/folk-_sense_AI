@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Badge, Card, useToast } from "./ui";
 import { fmtDateShort, fmtRange, num, todayISO } from "../lib/format";
-import { makeT } from "../lib/i18n";
+import { useI18n } from "../lib/i18n";
 
 const DAY_MS = 86400000;
 
@@ -28,7 +28,7 @@ export default function TodayPanel({
   crops: any[];
   forecast: any;
 }) {
-  const t = makeT((farmer?.language as any) || "en");
+  const { t } = useI18n();
   const toast = useToast();
   const days = forecast?.daily ?? [];
 
@@ -38,17 +38,18 @@ export default function TodayPanel({
       first.length < 3 ||
       first.some((d: any) => d.rainfall_mm === null || d.rainfall_mm === undefined)
     ) {
-      return { tone: "badge-amber", label: t("today.incomplete"), detail: "" };
+      return { tone: "badge-amber", label: t("Forecast incomplete — check again later"), detail: "" };
     }
     const total = first.reduce((sum: number, d: any) => sum + Number(d.rainfall_mm), 0);
-    if (total <= 0) return { tone: "badge-green", label: t("today.noRain"), detail: "0 mm" };
+    if (total <= 0)
+      return { tone: "badge-green", label: t("No rain expected"), detail: "0 mm" };
     if (total < 5) {
-      return { tone: "badge-blue", label: t("today.lightRain"), detail: `${num(total)} mm` };
+      return { tone: "badge-blue", label: t("Light rain possible"), detail: `${num(total)} mm` };
     }
     if (total < 20) {
-      return { tone: "badge-amber", label: t("today.rainLikely"), detail: `${num(total)} mm` };
+      return { tone: "badge-amber", label: t("Rain likely"), detail: `${num(total)} mm` };
     }
-    return { tone: "badge-red", label: t("today.heavyRain"), detail: `${num(total)} mm` };
+    return { tone: "badge-red", label: t("Heavy rain expected"), detail: `${num(total)} mm` };
   }, [days, t]);
 
   const plan = crops.map((crop: any) => {
@@ -59,7 +60,7 @@ export default function TodayPanel({
     const toHarvest = daysUntil(timeline.harvest_window?.start);
     const pastDays = -(daysUntil(timeline.harvest_window?.end) ?? 0);
 
-    let action = t("today.noTask");
+    let action = t("No scheduled task for this stage");
     let tone = "badge-gray";
     if (overdue) {
       action = overdue.activity;
@@ -68,25 +69,26 @@ export default function TodayPanel({
       action = current.activity;
       tone = "badge-amber";
     } else if (timeline.harvest_window?.in_window) {
-      action = t("today.harvestOpen");
+      action = t("Harvest window is open");
       tone = "badge-blue";
     } else if (timeline.nearing_harvest) {
-      action = t("today.harvestSoon");
+      action = t("Harvest approaching");
       tone = "badge-amber";
     }
 
     let harvest = "";
-    if (pastDays > 0) harvest = t("today.pastHarvest", { n: pastDays });
-    else if (toHarvest !== null && toHarvest > 0) harvest = t("today.harvestIn", { n: toHarvest });
-    else if (timeline.harvest_window?.in_window) harvest = t("today.harvestOpen");
+    if (pastDays > 0) harvest = t("{n} days past the expected harvest", { n: pastDays });
+    else if (toHarvest !== null && toHarvest > 0)
+      harvest = t("Harvest in {n} days", { n: toHarvest });
+    else if (timeline.harvest_window?.in_window) harvest = t("Harvest window is open");
 
     return {
       id: crop.id,
       title: `${crop.variety?.crop_name ?? ""} · ${crop.variety?.variety ?? ""}`,
-      detail: `${t("label.stage")}: ${timeline.current_stage?.name ?? "—"} · ${t(
-        "label.daysSinceSowing",
+      detail: `${t("Stage")}: ${timeline.current_stage?.name ?? "—"} · ${t(
+        "Days since sowing",
       )} ${timeline.days_since_sowing ?? "—"}`,
-      window: `${t("label.harvestWindow")}: ${fmtRange(
+      window: `${t("Harvest window")}: ${fmtRange(
         timeline.harvest_window?.start,
         timeline.harvest_window?.end,
       )}`,
@@ -107,13 +109,13 @@ export default function TodayPanel({
 
   const shareText = () => {
     const lines = [
-      `${t("today.title")} — ${fmtDateShort(todayISO())}`,
+      `${t("Today on your farm")} — ${fmtDateShort(todayISO())}`,
       [farmer?.name, farmer?.village].filter(Boolean).join(" · "),
-      `${t("today.rain3")}: ${rain.detail || rain.label}`,
+      `${t("Rain in the next 3 days")}: ${rain.detail || rain.label}`,
       "",
-      ...plan.map((row) => `• ${row.title}: ${row.window}. ${t("today.doNow")}: ${row.action}`),
+      ...plan.map((row) => `• ${row.title}: ${row.window}. ${t("Do now")}: ${row.action}`),
       "",
-      t("note.estimate"),
+      t("Stages and harvest dates are estimates, not guarantees."),
     ];
     return lines.filter((line) => line !== undefined).join("\n");
   };
@@ -123,29 +125,29 @@ export default function TodayPanel({
     try {
       const shareFn = (navigator as any).share;
       if (typeof shareFn === "function") {
-        await shareFn.call(navigator, { title: t("today.title"), text });
+        await shareFn.call(navigator, { title: t("Today on your farm"), text });
         return;
       }
       await navigator.clipboard.writeText(text);
-      toast(t("today.copied"));
+      toast(t("Summary copied — paste it into WhatsApp or SMS"));
     } catch (err: any) {
       if (err?.name === "AbortError") return;
-      window.prompt(t("today.copyHint"), text);
+      window.prompt(t("Copy summary"), text);
     }
   };
 
   return (
     <Card
-      title={`☀ ${t("today.title")} · ${fmtDateShort(todayISO())}`}
+      title={`☀ ${t("Today on your farm")} · ${fmtDateShort(todayISO())}`}
       actions={
         <button className="btn btn-sm" type="button" onClick={share}>
-          ⧉ {t("today.share")}
+          ⧉ {t("Copy summary")}
         </button>
       }
     >
       <div className="row-between" style={{ marginBottom: 10 }}>
         <span className="small" style={{ fontWeight: 600 }}>
-          {t("today.rain3")}
+          {t("Rain in the next 3 days")}
         </span>
         <span className="row" style={{ gap: 8 }}>
           <Badge tone={rain.tone}>{rain.label}</Badge>
@@ -153,7 +155,11 @@ export default function TodayPanel({
         </span>
       </div>
 
-      {plan.length === 0 && <div className="small muted">{t("empty.crops")}</div>}
+      {plan.length === 0 && (
+        <div className="small muted">
+          {t("No crops yet. Add your first crop to build its timeline.")}
+        </div>
+      )}
 
       <div className="stack" style={{ gap: 10 }}>
         {plan.map((row) => (
@@ -174,7 +180,7 @@ export default function TodayPanel({
                 {row.detail} · {row.window}
               </div>
               <div className="small" style={{ marginTop: 3 }}>
-                <span className="muted">{t("today.doNow")}: </span>
+                <span className="muted">{t("Do now")}: </span>
                 {row.action}
               </div>
             </div>
@@ -186,7 +192,7 @@ export default function TodayPanel({
       </div>
 
       <div className="tiny muted" style={{ marginTop: 10 }}>
-        {t("note.estimate")}
+        {t("Stages and harvest dates are estimates, not guarantees.")}
       </div>
     </Card>
   );

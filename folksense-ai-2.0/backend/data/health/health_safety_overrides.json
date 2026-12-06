@@ -1,0 +1,22 @@
+{
+  "reviewed": false,
+  "note": "Added by the team, not from the source tables. Must be reviewed by a qualified Ayurveda doctor or pharmacist.",
+  "risk_high": {
+    "meetha_vish": "Aconitum ferox is highly poisonous.",
+    "ratti": "Abrus precatorius seeds are highly poisonous.",
+    "banwangun": "Podophyllum hexandrum is toxic.",
+    "aniyar": "Lyonia ovalifolia is reported to be toxic (unverified; held back)."
+  },
+  "pregnancy_caution": ["chitrak","senna","guggulu","ulatkambal","ashok","ashwagandha","malakangini","neem","ghee_kunwar","mulethi"],
+  "caution_note": {
+    "senna": "Strong laxative; not for long-term use.",
+    "mulethi": "Can raise blood pressure.",
+    "chitrak": "Strong irritant; avoid in pregnancy."
+  },
+  "emergency_only_uses": {
+    "ankol": ["snakebite","scorpion bite","dog bite"],
+    "patha": ["poisonous bites"],
+    "timur": ["snake bite"]
+  },
+  "endangered_wild": ["kutki","atis","jatamansi","banwangun","brahmkamal"]
+}

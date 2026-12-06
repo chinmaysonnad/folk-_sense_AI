@@ -255,6 +255,137 @@ DEMO_TEXTS = {
 
 
 def load_demo_dataset(db: Session, farmer: Farmer, *, force: bool = False) -> dict:
+    """The "Load demo historical set" action: the older indicator demo plus the folk-sign
+    demo used by the Reliability page. Both are labelled demo and never count
+    in real scores or chatbot answers. Idempotent unless force=True."""
+    result = _load_indicator_demo(db, farmer, force=force)
+    try:
+        result["signs"] = load_sign_demo(db, farmer, force=force)
+    except Exception as exc:  # noqa: BLE001 - the indicator demo must still load
+        db.rollback()
+        logger.warning("sign demo failed: %s", exc)
+        result["signs"] = {"status": "failed", "created": 0}
+    return result
+
+
+# Folk-sign demo: a handful of catalogue signs with synthetic farmer verdicts
+# (each row a distinct synthetic reporter) and weather verdicts computed from
+# real archived weather at the farmer's location. sign_source = "demo".
+# (code, reports, share that "came true") - codes missing from the catalogue are skipped.
+SIGN_DEMO_PLAN = [
+    ("frogs_croak", 46, 0.78),
+    ("ants_move_eggs", 38, 0.72),
+    ("peacock_call", 27, 0.64),
+    ("weaver_nest_high", 22, 0.60),
+    ("dragonfly_swarm", 19, 0.45),
+    ("birds_low_flight", 14, 0.40),
+    ("termite_swarm", 7, 0.70),
+    ("crow_crying_night", 6, 0.50),
+]
+SIGN_DEMO_NOT_SURE = 0.1
+
+
+def load_sign_demo(db: Session, farmer: Farmer, *, force: bool = False) -> dict:
+    from .constants import ZONES
+    from .services import folk_signs, sign_tracking
+
+    marker_key = f"sign_demo:{farmer.id}"
+    existing = db.scalar(
+        select(FolkObservation.id).where(
+            FolkObservation.farmer_id == farmer.id,
+            FolkObservation.sign_source == sign_tracking.SOURCE_DEMO,
+        ).limit(1)
+    )
+    if existing and not force:
+        return {"status": "exists", "created": 0}
+    if force:
+        db.execute(delete(FolkObservation).where(
+            FolkObservation.farmer_id == farmer.id,
+            FolkObservation.sign_source == sign_tracking.SOURCE_DEMO,
+        ))
+        db.commit()
+
+    farm = db.scalar(select(Farm).where(Farm.farmer_id == farmer.id))
+    lat, lon = coords_for(farm.latitude if farm else None, farm.longitude if farm else None, farmer.region)
+    today = date.today()
+    start = today - timedelta(days=130)
+    try:
+        weather.sync_range(db, lat, lon, start, today)
+    except Exception as exc:  # noqa: BLE001 - weather verdicts then stay empty
+        logger.warning("sign demo weather prewarm failed: %s", exc)
+    series = _weather_series(db, lat, lon, start, today - timedelta(days=1))
+    rng = random.Random(20261204)
+    home_zone = farmer.region if farmer.region in ZONES else ZONES[0]
+    created = 0
+    for s_idx, (code, reports, came_true) in enumerate(SIGN_DEMO_PLAN):
+        info = sign_tracking.catalogue_info(code)
+        if info is None or code not in folk_signs.SIGN_BY_CODE:
+            continue
+        for i in range(reports):
+            if info["time_scale"] == sign_tracking.SEASONAL:
+                day = today - timedelta(days=rng.randint(300, 420))
+            else:
+                day = today - timedelta(days=rng.randint(6, 110))
+            observed_at = datetime.combine(day, time(rng.choice([6, 7, 18, 19]), 0), tzinfo=timezone.utc)
+            plan = sign_tracking.plan_check(info, observed_at)
+            check = plan["check_date"] or (day + timedelta(days=120))
+            roll = rng.random()
+            verdict = "not_sure" if roll < SIGN_DEMO_NOT_SURE else ("yes" if rng.random() < came_true else "no")
+            w_verdict, w_detail = None, None
+            if info["prediction_type"] in sign_tracking.WEATHER_TYPES and check < today:
+                rains = []
+                d = day
+                while d <= check:
+                    row = series.get(d)
+                    if row is None or row.get("rainfall_mm") is None:
+                        rains = None
+                        break
+                    rains.append(float(row["rainfall_mm"]))
+                    d += timedelta(days=1)
+                if rains:
+                    w_verdict, w_detail = sign_tracking.judge(info["prediction_type"], rains)
+                    w_detail["window"] = [day.isoformat(), check.isoformat()]
+                    w_detail["source"] = "Open-Meteo (demo row)"
+            verdict_at = datetime.combine(check, time(9, 0), tzinfo=timezone.utc)
+            db.add(FolkObservation(
+                farmer_id=farmer.id,
+                input_mode="text",
+                original_text=f"Sample record: {info['name']}",
+                transcript="",
+                language="en",
+                observed_at=observed_at,
+                latitude=lat,
+                longitude=lon,
+                district=farmer.district,
+                region=home_zone if rng.random() < 0.5 else rng.choice(ZONES),
+                source_kind=SOURCE_KIND_DEMO,
+                dataset_tag=DEMO_TAG,
+                evaluation_status=sign_tracking.STATUS,
+                sign_code=code,
+                sign_source=sign_tracking.SOURCE_DEMO,
+                sign_name=info["name"],
+                prediction_type=info["prediction_type"],
+                prediction_text=info["prediction_text"],
+                time_scale=info["time_scale"],
+                window_hours=plan["window_hours"],
+                check_date=check,
+                check_date_source=plan["check_date_source"] or "demo",
+                farmer_verdict=verdict,
+                farmer_verdict_at=verdict_at,
+                farmer_verdict_first_at=verdict_at,
+                weather_verdict=w_verdict,
+                weather_detail=w_detail,
+                weather_checked_at=verdict_at if w_verdict else None,
+                reporter_key=f"demo-{s_idx:02d}-{i:03d}",
+            ))
+            created += 1
+        db.commit()
+    _set_meta(db, marker_key, json.dumps({"tag": DEMO_TAG, "created": created}))
+    logger.info("sign demo created: %s rows (labelled demo)", created)
+    return {"status": "created", "created": created, "label": "Sample data for demonstration"}
+
+
+def _load_indicator_demo(db: Session, farmer: Farmer, *, force: bool = False) -> dict:
     """Create the labelled historical demo set. Idempotent unless force=True."""
     marker = _meta(db, f"demo_dataset:{farmer.id}")
     if marker and not force:

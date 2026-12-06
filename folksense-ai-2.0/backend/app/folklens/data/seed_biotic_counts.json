@@ -1,0 +1,35 @@
+[
+  {
+    "id": "BIO_TIRLAPUR_INSECTS",
+    "taxon_group": "insects",
+    "indicator_count": 19,
+    "region": "north_interior",
+    "source_citation": "Tirlapur et al., Indian Journal of Traditional Knowledge (IJTK), 2022",
+    "source_url": "https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/678068",
+    "source_type": "peer_reviewed",
+    "source_quality": "primary_study",
+    "notes": "Source count summary only; individual biotic indicators not populated."
+  },
+  {
+    "id": "BIO_TIRLAPUR_BIRDS",
+    "taxon_group": "birds",
+    "indicator_count": 17,
+    "region": "north_interior",
+    "source_citation": "Tirlapur et al., Indian Journal of Traditional Knowledge (IJTK), 2022",
+    "source_url": "https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/678068",
+    "source_type": "peer_reviewed",
+    "source_quality": "primary_study",
+    "notes": "Source count summary only; individual biotic indicators not populated."
+  },
+  {
+    "id": "BIO_TIRLAPUR_ANIMALS",
+    "taxon_group": "animals",
+    "indicator_count": 10,
+    "region": "north_interior",
+    "source_citation": "Tirlapur et al., Indian Journal of Traditional Knowledge (IJTK), 2022",
+    "source_url": "https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/678068",
+    "source_type": "peer_reviewed",
+    "source_quality": "primary_study",
+    "notes": "Source count summary only; individual biotic indicators not populated."
+  }
+]

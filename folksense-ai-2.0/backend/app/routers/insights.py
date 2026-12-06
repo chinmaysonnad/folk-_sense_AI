@@ -20,7 +20,7 @@ from ..constants import (
     season_for,
 )
 from ..data.indicators import INDICATOR_BY_CODE, METRIC_LABELS, METRIC_UNITS
-from ..data.regions import coords_for
+from ..data.regions import resolve_location
 from ..database import get_db
 from ..models import (
     Account,
@@ -78,19 +78,26 @@ def _coords_from_args(
     farm_id: str | None,
     lat: float | None,
     lon: float | None,
-) -> tuple[float, float, str]:
+) -> tuple[float, float, str, dict]:
     if lat is not None and lon is not None:
-        return lat, lon, ""
+        return lat, lon, "", resolve_location(lat, lon, None)
     if farm_id:
         farm = db.get(Farm, farm_id)
         if farm is None or farm.farmer.account_id != account.id:
             raise HTTPException(status_code=404, detail="Field not found")
-        resolved = coords_for(farm.latitude, farm.longitude, farm.region)
-        return resolved[0], resolved[1], farm.region
+        if farm.latitude is not None and farm.longitude is not None:
+            loc = resolve_location(farm.latitude, farm.longitude, farm.region)
+            loc["label"] = f"{farm.name or 'Field'} ({loc['latitude']:.4f}, {loc['longitude']:.4f})"
+        else:
+            farmer = farm.farmer
+            loc = resolve_location(
+                farmer.latitude, farmer.longitude, farm.region, farm.district or farmer.district
+            )
+        return loc["latitude"], loc["longitude"], farm.region, loc
     if farmer_id:
         farmer = _farmer(db, farmer_id, account)
-        resolved = coords_for(farmer.latitude, farmer.longitude, farmer.region)
-        return resolved[0], resolved[1], farmer.region
+        loc = resolve_location(farmer.latitude, farmer.longitude, farmer.region, farmer.district)
+        return loc["latitude"], loc["longitude"], farmer.region, loc
     raise HTTPException(
         status_code=400, detail="Provide coordinates, a farm_id or a farmer_id"
     )
@@ -109,7 +116,7 @@ def weather_forecast(
     account: Account = Depends(auth.get_current_account),
     db: Session = Depends(get_db),
 ) -> dict:
-    latitude, longitude, region = _coords_from_args(
+    latitude, longitude, region, loc = _coords_from_args(
         db, account, farmer_id, farm_id, lat, lon
     )
     try:
@@ -134,6 +141,8 @@ def weather_forecast(
             "latitude": latitude,
             "longitude": longitude,
             "region": region,
+            "source": loc["source"],
+            "label": loc["label"],
         },
         "days": days,
         "daily": [
@@ -172,7 +181,7 @@ def weather_history(
         raise HTTPException(status_code=400, detail="end must be after start")
     if (end - start).days > 400:
         raise HTTPException(status_code=400, detail="Range too large (max 400 days)")
-    latitude, longitude, region = _coords_from_args(
+    latitude, longitude, region, loc = _coords_from_args(
         db, account, farmer_id, farm_id, lat, lon
     )
     try:
@@ -180,7 +189,13 @@ def weather_history(
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=503, detail=f"Weather service unavailable: {exc}")
     return {
-        "location": {"latitude": latitude, "longitude": longitude, "region": region},
+        "location": {
+            "latitude": latitude,
+            "longitude": longitude,
+            "region": region,
+            "source": loc["source"],
+            "label": loc["label"],
+        },
         "start": start.isoformat(),
         "end": end.isoformat(),
         "daily": [

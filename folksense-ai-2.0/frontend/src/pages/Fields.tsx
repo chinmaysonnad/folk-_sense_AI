@@ -11,10 +11,12 @@ import {
 } from "../components/ui";
 import api from "../lib/api";
 import { num, todayISO } from "../lib/format";
+import { useI18n } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 export default function Fields() {
   const { farmer, meta, reloadFarmers } = useStore();
+  const { t } = useI18n();
   const toast = useToast();
   const [params] = useSearchParams();
   const first = params.get("first") === "1";
@@ -34,7 +36,8 @@ export default function Fields() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
-  const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [lat, setLat] = useState("");
+  const [lon, setLon] = useState("");
 
   const update = (key: string, value: any) => setForm((prev) => ({ ...prev, [key]: value }));
 
@@ -49,6 +52,20 @@ export default function Fields() {
       setError("Enter the field area in acres.");
       return;
     }
+    const latitude = lat.trim() === "" ? null : Number(lat);
+    const longitude = lon.trim() === "" ? null : Number(lon);
+    if ((latitude === null) !== (longitude === null)) {
+      setError("Enter both latitude and longitude, or leave both empty.");
+      return;
+    }
+    if (latitude !== null && (Number.isNaN(latitude) || latitude < -90 || latitude > 90)) {
+      setError("Latitude must be a number between -90 and 90.");
+      return;
+    }
+    if (longitude !== null && (Number.isNaN(longitude) || longitude < -180 || longitude > 180)) {
+      setError("Longitude must be a number between -180 and 180.");
+      return;
+    }
     setSaving(true);
     try {
       await api.createFarm({
@@ -57,15 +74,16 @@ export default function Fields() {
         area_acres: Number(form.area_acres),
         village: form.village,
         district: form.district || farmer.district,
-        latitude: coords?.lat ?? null,
-        longitude: coords?.lon ?? null,
+        latitude,
+        longitude,
         location_ref: form.location_ref,
         irrigation: form.irrigation,
         soil_type: form.soil_type,
       });
       toast("Field registered");
       setForm((prev) => ({ ...prev, name: "", area_acres: "", soil_type: "", location_ref: "" }));
-      setCoords(null);
+      setLat("");
+      setLon("");
       await data.reload();
     } catch (err: any) {
       setError(err?.detail || "Could not register the field");
@@ -88,21 +106,35 @@ export default function Fields() {
 
   const locate = () => {
     if (!navigator.geolocation) {
-      toast("Geolocation is not available in this browser", "error");
+      toast("This browser has no location support. Type the coordinates below.", "error");
+      return;
+    }
+    if (!window.isSecureContext) {
+      toast(
+        "Location only works over HTTPS or on localhost. Type the coordinates below instead.",
+        "error",
+      );
       return;
     }
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setCoords({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        setLat(pos.coords.latitude.toFixed(6));
+        setLon(pos.coords.longitude.toFixed(6));
         setLocating(false);
-        toast("Field coordinates captured");
+        toast("Location captured — check the coordinates before saving");
       },
-      () => {
+      (err) => {
         setLocating(false);
-        toast("Could not read location; the district centroid will be used", "error");
+        const message =
+          err.code === 1
+            ? "Location permission was blocked. Allow it in the browser, or type the coordinates below."
+            : err.code === 2
+              ? "The device could not get a position fix. Go outdoors and retry, or type the coordinates below."
+              : "Getting the location timed out. Retry, or type the coordinates below.";
+        toast(message, "error");
       },
-      { timeout: 8000 },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
     );
   };
 
@@ -110,15 +142,16 @@ export default function Fields() {
     <div className="stack" style={{ gap: 18 }}>
       <div className="row-between">
         <div>
-          <h1>Fields</h1>
+          <h1>{t("Fields")}</h1>
           <div className="small muted">
-            Fields carry the location used for weather lookups and the area used for crop
-            records.
+            {t(
+              "Fields carry the location used for weather lookups and the area used for crop records.",
+            )}
           </div>
         </div>
         {farms.length > 0 && (
           <Link className="btn btn-primary" to="/crops/new">
-            + Add crop
+            + {t("Add crop")}
           </Link>
         )}
       </div>
@@ -130,7 +163,7 @@ export default function Fields() {
         </Banner>
       )}
 
-      {data.loading && <Spinner label="Loading fields…" />}
+      {data.loading && <Spinner label={t("Loading fields…")} />}
       {data.error && <Banner kind="error">{data.error}</Banner>}
 
       <div className="split">
@@ -138,8 +171,8 @@ export default function Fields() {
           {!data.loading && farms.length === 0 && (
             <Card>
               <div className="empty">
-                <div className="empty-title">No fields yet</div>
-                <div className="small">Register your first field using the form.</div>
+                <div className="empty-title">{t("No fields yet")}</div>
+                <div className="small">{t("Register your first field using the form.")}</div>
               </div>
             </Card>
           )}
@@ -163,26 +196,32 @@ export default function Fields() {
                   )}
                   <div className="tiny muted" style={{ marginTop: 4 }}>
                     {farm.latitude && farm.longitude
-                      ? `Coordinates ${farm.latitude.toFixed(3)}, ${farm.longitude.toFixed(3)}`
-                      : "Using district centroid for weather"}
+                      ? t("Coordinates {lat}, {lng}", {
+                          lat: farm.latitude.toFixed(3),
+                          lng: farm.longitude.toFixed(3),
+                        })
+                      : t("Using district centroid for weather")}
                   </div>
                 </div>
                 <button className="btn btn-sm btn-danger" onClick={() => remove(farm.id)}>
-                  Remove
+                  {t("Remove")}
                 </button>
               </div>
             </Card>
           ))}
         </div>
 
-        <Card title="Register a field" sub="Area and location are required for crop records.">
+        <Card
+          title={t("Register a field")}
+          sub={t("Area and location are required for crop records.")}
+        >
           {error && (
             <div style={{ marginBottom: 12 }}>
               <Banner kind="error">{error}</Banner>
             </div>
           )}
           <form onSubmit={submit}>
-            <Field label="Field name">
+            <Field label={t("Field name")}>
               <input
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
@@ -191,7 +230,7 @@ export default function Fields() {
               />
             </Field>
             <div className="grid grid-2">
-              <Field label="Area (acres)">
+              <Field label={t("Area (acres)")}>
                 <input
                   type="number"
                   min="0.1"
@@ -201,7 +240,7 @@ export default function Fields() {
                   required
                 />
               </Field>
-              <Field label="Irrigation">
+              <Field label={t("Irrigation")}>
                 <select
                   value={form.irrigation}
                   onChange={(e) => update("irrigation", e.target.value)}
@@ -213,12 +252,12 @@ export default function Fields() {
                   ))}
                 </select>
               </Field>
-              <Field label="Village">
+              <Field label={t("Village")}>
                 <input value={form.village} onChange={(e) => update("village", e.target.value)} />
               </Field>
-              <Field label="District">
+              <Field label={t("District")}>
                 <select value={form.district} onChange={(e) => update("district", e.target.value)}>
-                  <option value="">Use profile district</option>
+                  <option value="">{t("Use profile district")}</option>
                   {(meta?.districts ?? []).map((d: string) => (
                     <option key={d} value={d}>
                       {d}
@@ -226,14 +265,14 @@ export default function Fields() {
                   ))}
                 </select>
               </Field>
-              <Field label="Soil type (optional)">
+              <Field label={t("Soil type (optional)")}>
                 <input
                   value={form.soil_type}
                   onChange={(e) => update("soil_type", e.target.value)}
                   placeholder="e.g. red sandy loam"
                 />
               </Field>
-              <Field label="Location reference (optional)">
+              <Field label={t("Location reference (optional)")}>
                 <input
                   value={form.location_ref}
                   onChange={(e) => update("location_ref", e.target.value)}
@@ -242,23 +281,49 @@ export default function Fields() {
               </Field>
             </div>
 
-            <button
-              type="button"
-              className="btn btn-sm"
-              onClick={locate}
-              disabled={locating}
-              style={{ marginBottom: 12 }}
-            >
-              {locating ? <span className="spinner" /> : "◎"} Use my current location
-            </button>
-            {coords && (
-              <div className="tiny muted" style={{ marginBottom: 10 }}>
-                Coordinates: {coords.lat.toFixed(4)}, {coords.lon.toFixed(4)}
-              </div>
-            )}
+            <div className="grid grid-2">
+              <Field label={t("Latitude (optional)")}>
+                <input
+                  value={lat}
+                  onChange={(e) => setLat(e.target.value)}
+                  inputMode="decimal"
+                  placeholder="e.g. 15.3173"
+                />
+              </Field>
+              <Field label={t("Longitude (optional)")}>
+                <input
+                  value={lon}
+                  onChange={(e) => setLon(e.target.value)}
+                  inputMode="decimal"
+                  placeholder="e.g. 75.7139"
+                />
+              </Field>
+            </div>
+
+            <div className="row" style={{ marginBottom: 10 }}>
+              <button type="button" className="btn btn-sm" onClick={locate} disabled={locating}>
+                {locating ? <span className="spinner" /> : "◎"} {t("Use my current location")}
+              </button>
+              {(lat || lon) && (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => {
+                    setLat("");
+                    setLon("");
+                  }}
+                >
+                  {t("Clear")}
+                </button>
+              )}
+            </div>
+            <div className="tiny muted" style={{ marginBottom: 12 }}>
+              Leave both empty to use the district centre. You can type the coordinates from
+              Google Maps (right-click the spot → copy the two numbers).
+            </div>
 
             <button className="btn btn-primary btn-block" type="submit" disabled={saving}>
-              {saving ? <span className="spinner" /> : "Register field"}
+              {saving ? <span className="spinner" /> : t("Register field")}
             </button>
           </form>
           <div className="tiny muted" style={{ marginTop: 10 }}>

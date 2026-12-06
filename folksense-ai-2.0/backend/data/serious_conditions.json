@@ -1,0 +1,134 @@
+{
+  "reviewed": false,
+  "note": "Serious conditions for the Remedies page. A typed problem, a chosen problem, or a record's 'Recorded for' text that matches any term here gets NO plant cards: only the 'see a doctor now' box. Records recorded for these conditions never appear under any other problem either. Terms are matched as whole words or phrases. Hindi and Kannada words need checking by a native speaker. 'extra' names an extra line: 'bites_poisoning' or 'suicidal'.",
+  "message": "This needs a doctor now. Please go to your nearest health centre or hospital immediately. In an emergency call 108.",
+  "extra_lines": {
+    "bites_poisoning": "Do not delay for any herb.",
+    "suicidal": "Call Tele-MANAS 14416 or 112 now. You are not alone."
+  },
+  "conditions": {
+    "cancer": {
+      "label": "Cancer or tumour",
+      "en": ["cancer", "cancers", "tumour", "tumours", "tumor", "tumors", "carcinoma", "malignancy"],
+      "hi": ["कैंसर", "कर्क रोग", "ट्यूमर", "गांठ"],
+      "kn": ["ಕ್ಯಾನ್ಸರ್", "ಗಡ್ಡೆ", "ಟ್ಯೂಮರ್"]
+    },
+    "epilepsy": {
+      "label": "Epilepsy or seizures",
+      "en": ["epilepsy", "seizure", "seizures", "fits", "convulsion", "convulsions", "spasms and convulsions"],
+      "hi": ["मिर्गी", "दौरा", "दौरे", "झटके आना"],
+      "kn": ["ಮೂರ್ಛೆ ರೋಗ", "ಅಪಸ್ಮಾರ", "ಫಿಟ್ಸ್", "ಸೆಳವು"]
+    },
+    "stroke": {
+      "label": "Stroke or paralysis",
+      "en": ["stroke", "cerebral ischaemia", "cerebral ischemia", "paralysis", "paralysed", "paralyzed", "facial palsy"],
+      "hi": ["लकवा", "पक्षाघात", "स्ट्रोक", "फालिज"],
+      "kn": ["ಪಾರ್ಶ್ವವಾಯು", "ಲಕ್ವಾ", "ಸ್ಟ್ರೋಕ್"]
+    },
+    "heart": {
+      "label": "Heart disease or chest pain",
+      "en": ["heart disease", "heart diseases", "heart attack", "heart failure", "chest pain", "cardiac diseases", "cardiac disease", "cardiac debility", "cardiovascular disorders", "angina"],
+      "hi": ["दिल की बीमारी", "हृदय रोग", "दिल का दौरा", "हार्ट अटैक", "सीने में दर्द", "छाती में दर्द"],
+      "kn": ["ಹೃದಯ ರೋಗ", "ಹೃದಯಾಘಾತ", "ಎದೆ ನೋವು", "ಹಾರ್ಟ್ ಅಟ್ಯಾಕ್"]
+    },
+    "kidney": {
+      "label": "Kidney stones or kidney failure",
+      "en": ["kidney stones", "kidney stone", "bladder stones", "renal stones", "kidney failure", "kidney disease", "renal failure"],
+      "hi": ["पथरी", "गुर्दे की पथरी", "किडनी की पथरी", "किडनी फेल"],
+      "kn": ["ಕಿಡ್ನಿ ಕಲ್ಲು", "ಮೂತ್ರಪಿಂಡದ ಕಲ್ಲು", "ಕಿಡ್ನಿ ವೈಫಲ್ಯ"]
+    },
+    "liver": {
+      "label": "Liver disease, hepatitis or jaundice",
+      "en": ["liver disease", "liver diseases", "liver damage", "liver failure", "cirrhosis", "hepatitis", "jaundice"],
+      "hi": ["पीलिया", "जिगर की बीमारी", "लिवर की बीमारी", "हेपेटाइटिस", "कामला"],
+      "kn": ["ಕಾಮಾಲೆ", "ಯಕೃತ್ ರೋಗ", "ಲಿವರ್ ಕಾಯಿಲೆ", "ಹೆಪಟೈಟಿಸ್"]
+    },
+    "tuberculosis": {
+      "label": "Tuberculosis",
+      "en": ["tuberculosis", "tb", "scrofula", "scrofulous", "scrofulous glands"],
+      "hi": ["टीबी", "तपेदिक", "क्षय रोग"],
+      "kn": ["ಕ್ಷಯ", "ಟಿಬಿ"]
+    },
+    "hiv_sti": {
+      "label": "HIV, AIDS or a sexually transmitted infection",
+      "en": ["hiv", "aids", "hiv/aids", "sexually transmitted infection", "sexually transmitted infections", "sexually transmitted disease", "std", "sti", "venereal", "syphilis", "gonorrhoea", "gonorrhea", "chlamydia", "herpes", "genital herpes", "genital warts", "genital wart"],
+      "hi": ["एचआईवी", "एड्स", "यौन रोग", "गुप्त रोग", "सिफलिस", "उपदंश", "सूजाक", "गोनोरिया"],
+      "kn": ["ಎಚ್‌ಐವಿ", "ಎಚ್ಐವಿ", "ಏಡ್ಸ್", "ಲೈಂಗಿಕ ರೋಗ", "ಗುಪ್ತ ರೋಗ", "ಸಿಫಿಲಿಸ್", "ಗೊನೊರಿಯಾ"]
+    },
+    "malaria": {
+      "label": "Malaria",
+      "en": ["malaria"],
+      "hi": ["मलेरिया"],
+      "kn": ["ಮಲೇರಿಯಾ"]
+    },
+    "typhoid": {
+      "label": "Typhoid",
+      "en": ["typhoid", "enteric fever"],
+      "hi": ["टाइफाइड", "मियादी बुखार", "मोतीझरा"],
+      "kn": ["ಟೈಫಾಯ್ಡ್"]
+    },
+    "dengue": {
+      "label": "Dengue",
+      "en": ["dengue"],
+      "hi": ["डेंगू"],
+      "kn": ["ಡೆಂಗ್ಯೂ", "ಡೆಂಗಿ"]
+    },
+    "cholera": {
+      "label": "Cholera",
+      "en": ["cholera"],
+      "hi": ["हैजा", "कॉलरा"],
+      "kn": ["ಕಾಲರಾ"]
+    },
+    "pneumonia": {
+      "label": "Pneumonia",
+      "en": ["pneumonia"],
+      "hi": ["निमोनिया"],
+      "kn": ["ನ್ಯುಮೋನಿಯಾ", "ನ್ಯೂಮೋನಿಯಾ"]
+    },
+    "leprosy": {
+      "label": "Leprosy",
+      "en": ["leprosy", "hansen's disease"],
+      "hi": ["कुष्ठ रोग", "कोढ़"],
+      "kn": ["ಕುಷ್ಠ ರೋಗ", "ಕುಷ್ಠರೋಗ"]
+    },
+    "measles_smallpox": {
+      "label": "Measles or smallpox",
+      "en": ["measles", "smallpox", "small pox"],
+      "hi": ["खसरा", "चेचक"],
+      "kn": ["ದಡಾರ", "ಸಿಡುಬು"]
+    },
+    "dementia_parkinson": {
+      "label": "Alzheimer's or Parkinson's disease",
+      "en": ["alzheimer", "alzheimer's", "alzheimer's disease", "alzheimers", "dementia", "parkinson", "parkinson's", "parkinson's disease", "parkinsons", "huntington's chorea"],
+      "hi": ["अल्जाइमर", "पार्किंसन", "भूलने की बीमारी"],
+      "kn": ["ಅಲ್ಝೈಮರ್", "ಪಾರ್ಕಿನ್ಸನ್", "ಮರೆವಿನ ಕಾಯಿಲೆ"]
+    },
+    "suicidal": {
+      "label": "Thoughts of suicide",
+      "extra": "suicidal",
+      "en": ["suicide", "suicidal", "suicidal thoughts", "kill myself", "want to die", "end my life", "self harm", "self-harm"],
+      "hi": ["आत्महत्या", "खुदकुशी", "मरना चाहता", "मरना चाहती", "जीना नहीं चाहता", "जीना नहीं चाहती"],
+      "kn": ["ಆತ್ಮಹತ್ಯೆ", "ಸಾಯಬೇಕು ಅನಿಸುತ್ತಿದೆ"]
+    },
+    "bleeding": {
+      "label": "Severe or uncontrolled bleeding",
+      "en": ["severe bleeding", "uncontrolled bleeding", "heavy bleeding", "haemorrhage", "hemorrhage", "post-natal haemorrhage", "bleeding that will not stop", "vomiting blood", "blood in vomit"],
+      "hi": ["बहुत खून बहना", "खून नहीं रुक रहा", "रक्तस्राव"],
+      "kn": ["ಅತಿಯಾದ ರಕ್ತಸ್ರಾವ", "ರಕ್ತ ನಿಲ್ಲುತ್ತಿಲ್ಲ", "ರಕ್ತಸ್ರಾವ"]
+    },
+    "poisoning": {
+      "label": "Poisoning",
+      "extra": "bites_poisoning",
+      "en": ["poisoning", "poisoned", "food poisoning", "poison", "pesticide", "swallowed poison", "poisonous bites"],
+      "hi": ["ज़हर", "जहर", "विषाक्तता", "कीटनाशक पी लिया"],
+      "kn": ["ವಿಷ", "ವಿಷಪ್ರಾಶನ", "ಕೀಟನಾಶಕ"]
+    },
+    "bites": {
+      "label": "Snake, scorpion or dog bite",
+      "extra": "bites_poisoning",
+      "en": ["snake bite", "snakebite", "snake", "scorpion bite", "scorpion sting", "scorpion", "dog bite", "dog bites", "rabies", "animal bite"],
+      "hi": ["साँप", "सांप", "साँप का काटना", "सांप काटा", "बिच्छू", "बिच्छू का डंक", "कुत्ते का काटना", "कुत्ता काटा", "रेबीज़"],
+      "kn": ["ಹಾವು", "ಹಾವು ಕಡಿತ", "ಚೇಳು", "ಚೇಳು ಕಡಿತ", "ನಾಯಿ ಕಡಿತ", "ರೇಬೀಸ್"]
+    }
+  }
+}

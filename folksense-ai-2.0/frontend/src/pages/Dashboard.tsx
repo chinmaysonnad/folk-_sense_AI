@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import CropCard from "../components/CropCard";
+import FieldScene from "../components/FieldScene";
 import TodayPanel from "../components/TodayPanel";
 import {
   Badge,
@@ -8,17 +10,19 @@ import {
   Empty,
   Provenance,
   Spinner,
-  Stat,
   useAsync,
+  useToast,
 } from "../components/ui";
 import api from "../lib/api";
 import { fmtDateShort, fmtDateTime, num, pct, sourceLabel } from "../lib/format";
-import { makeT } from "../lib/i18n";
-import { seasonLabel, useStore } from "../lib/store";
+import { useI18n } from "../lib/i18n";
+import { useStore } from "../lib/store";
 
 export default function Dashboard() {
-  const { farmer, season } = useStore();
-  const t = makeT(farmer?.language || "en");
+  const { farmer, reloadFarmers } = useStore();
+  const { t } = useI18n();
+  const toast = useToast();
+  const [locating, setLocating] = useState(false);
 
   const crops = useAsync(() => api.crops(farmer.id, "active"), [farmer.id]);
   const alerts = useAsync(() => api.alerts(farmer.id), [farmer.id]);
@@ -39,87 +43,147 @@ export default function Dashboard() {
 
   const weather = forecast.data;
   const weatherDays = (weather?.daily ?? []).slice(0, 5);
+  const rainValues = weatherDays.map((d: any) => d.rainfall_mm).filter((v: any) => typeof v === "number");
+  // never count a missing day as zero rain
+  const rainTotal =
+    rainValues.length === weatherDays.length && rainValues.length > 0
+      ? rainValues.reduce((a: number, b: number) => a + b, 0)
+      : null;
+  const temps = weatherDays.map((d: any) => d.temp_max_c).filter((v: any) => typeof v === "number");
+  const hottest = temps.length ? Math.max(...temps) : null;
+  const place = farmer.village || farmer.district;
+
+  /* Save the phone's position to the farmer profile so the forecast (and the
+     alerts built from it) use the real field location instead of the
+     district centre. */
+  const saveMyLocation = () => {
+    if (!("geolocation" in navigator)) {
+      toast("This browser has no location support.", "error");
+      return;
+    }
+    if (!window.isSecureContext) {
+      toast("Location only works over HTTPS or on localhost.", "error");
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          await api.updateFarmer(farmer.id, {
+            latitude: Number(pos.coords.latitude.toFixed(6)),
+            longitude: Number(pos.coords.longitude.toFixed(6)),
+          });
+          await reloadFarmers();
+          await forecast.reload();
+          toast("Location saved to your profile — forecast updated");
+        } catch (err: any) {
+          toast(err?.detail || "Could not save the location", "error");
+        } finally {
+          setLocating(false);
+        }
+      },
+      (err) => {
+        setLocating(false);
+        const message =
+          err.code === 1
+            ? "Location permission was blocked. Allow it in the browser and retry."
+            : err.code === 2
+              ? "The device could not get a position fix. Go outdoors and retry."
+              : "Getting the location timed out. Retry.";
+        toast(message, "error");
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    );
+  };
 
   return (
     <div className="stack" style={{ gap: 22 }}>
-      <section className="hero">
-        <h1>
-          {t("dashboard.greeting")} — {farmer.village || farmer.district}
-        </h1>
-        <p>
-          {seasonLabel(season)} · {farmer.region} ·{" "}
-          {overview.loading ? "…" : `${overview.data?.active_crops ?? 0} active crops`}
-        </p>
-        <div className="hero-actions">
-          <Link className="btn btn-solid" to="/crops/new">
-            + {t("action.addCrop")}
-          </Link>
-          <Link className="btn" to="/observe">
-            ✎ {t("action.record")}
-          </Link>
-          <Link className="btn" to="/alerts">
-            ⚑ {t("nav.alerts")} {alerts.data?.unread ? `(${alerts.data.unread})` : ""}
-          </Link>
+      <section className="dash-hero">
+        <FieldScene variant="hero" />
+        <div className="dash-hero-body">
+          <h1>
+            {t("Your farm at a glance")}
+            {place && (
+              <>
+                {" "}
+                — <span className="accent">{place}</span>
+              </>
+            )}
+          </h1>
+          <p>
+            {overview.loading
+              ? "…"
+              : t("{n} active crops", { n: overview.data?.active_crops ?? 0 })}
+          </p>
+          <div className="hero-actions">
+            <Link className="btn btn-lime" to="/crops/new">
+              + {t("Add crop")}
+            </Link>
+            <Link className="btn btn-glass" to="/ask">
+              💬 {t("Ask FolkSense")}
+            </Link>
+            <Link className="btn btn-glass" to="/alerts">
+              ⚑ {t("Alerts")} {alerts.data?.unread ? `(${alerts.data.unread})` : ""}
+            </Link>
+          </div>
+        </div>
+
+        <div className="dash-stats">
+          <div className="dash-stat">
+            <small>{t("Active crops")}</small>
+            <b>{overview.loading ? "…" : overview.data?.active_crops ?? 0}</b>
+            <span>{farmer.region}</span>
+          </div>
+          <div className="dash-stat">
+            <small>{t("Unread alerts")}</small>
+            <b className="accent">{alerts.loading ? "…" : alerts.data?.unread ?? 0}</b>
+            <span>{t("{n} total alerts", { n: alertList.length })}</span>
+          </div>
+          <div className="dash-stat">
+            <small>{t("Rain next 5 days")}</small>
+            <b className="accent">
+              {forecast.loading ? "…" : rainTotal === null ? "—" : `${num(rainTotal)} mm`}
+            </b>
+            <span>{weather?.location?.label ?? "Open-Meteo"}</span>
+          </div>
+          <div className="dash-stat">
+            <small>{t("Hottest day ahead")}</small>
+            <b>{forecast.loading ? "…" : hottest === null ? "—" : `${num(hottest, 0)}°C`}</b>
+            <span>{t("Forecast")}</span>
+          </div>
         </div>
       </section>
 
       <TodayPanel farmer={farmer} crops={activeCrops} forecast={weather} />
-
-      <div className="grid grid-4">
-        <Stat
-          label={t("dashboard.activeCrops")}
-          value={overview.loading ? "…" : overview.data?.active_crops ?? 0}
-          note={`${farmer.region}`}
-        />
-        <Stat
-          label={t("dashboard.pendingObs")}
-          value={overview.loading ? "…" : overview.data?.pending_observations ?? 0}
-          note={`${overview.data?.evaluated_observations ?? 0} evaluated`}
-        />
-        <Stat
-          label={t("dashboard.unreadAlerts")}
-          value={alerts.loading ? "…" : alerts.data?.unread ?? 0}
-          note={`${alertList.length} total alerts`}
-        />
-        <Stat
-          label={t("dashboard.overallHit")}
-          value={overview.loading ? "…" : pct(overview.data?.overall_hit_rate)}
-          note={
-            overview.data?.scored_observations
-              ? `${overview.data.scored_observations} scored observations`
-              : "Needs evaluated observations"
-          }
-        />
-      </div>
 
       <div className="split">
         <div className="stack" style={{ gap: 20 }}>
           <section>
             <div className="section-head">
               <div>
-                <div className="section-title">{t("nav.crops")}</div>
+                <div className="section-title">{t("Crops")}</div>
                 <div className="section-sub">
-                  Estimated stage, days since sowing and expected harvest window.
+                  {t("Estimated stage, days since sowing and expected harvest window.")}
                 </div>
               </div>
               <Link className="btn btn-sm" to="/crops">
-                {t("action.viewAll")}
+                {t("View all")}
               </Link>
             </div>
 
-            {crops.loading && <Spinner label="Loading crops…" />}
+            {crops.loading && <Spinner label={t("Loading crops…")} />}
             {crops.error && <Banner kind="error">{crops.error}</Banner>}
             {!crops.loading && activeCrops.length === 0 && (
               <Card>
                 <Empty
-                  title={t("empty.crops")}
+                  title={t("No crops yet. Add your first crop to build its timeline.")}
                   action={
                     <Link className="btn btn-primary" to="/crops/new">
-                      + {t("action.addCrop")}
+                      + {t("Add crop")}
                     </Link>
                   }
                 >
-                  The crop lifecycle engine needs a crop, variety and sowing date.
+                  {t("The crop lifecycle engine needs a crop, variety and sowing date.")}
                 </Empty>
               </Card>
             )}
@@ -131,10 +195,12 @@ export default function Dashboard() {
           </section>
 
           <Card
-            title={t("label.tasks")}
-            sub="Derived from the current stage of each crop and the curated schedule."
+            title={t("Monitoring tasks")}
+            sub={t("Derived from the current stage of each crop and the curated schedule.")}
           >
-            {activeCrops.length === 0 && <div className="small muted">No active crops yet.</div>}
+            {activeCrops.length === 0 && (
+              <div className="small muted">{t("No active crops yet.")}</div>
+            )}
             <div className="stack" style={{ gap: 10 }}>
               {activeCrops.flatMap((crop: any) =>
                 (crop.timeline.upcoming_tasks ?? []).slice(0, 2).map((task: any, i: number) => (
@@ -148,11 +214,11 @@ export default function Dashboard() {
                       </div>
                     </div>
                     {task.overdue ? (
-                      <Badge tone="badge-red">Overdue</Badge>
+                      <Badge tone="badge-red">{t("Overdue")}</Badge>
                     ) : task.is_current_stage ? (
-                      <Badge tone="badge-amber">Now</Badge>
+                      <Badge tone="badge-amber">{t("Now")}</Badge>
                     ) : (
-                      <Badge tone="badge-gray">Upcoming</Badge>
+                      <Badge tone="badge-gray">{t("Upcoming")}</Badge>
                     )}
                   </div>
                 )),
@@ -163,7 +229,7 @@ export default function Dashboard() {
 
         <div className="stack" style={{ gap: 20 }}>
           <Card
-            title={t("dashboard.weatherContext")}
+            title={t("Forecast at your field")}
             sub={
               weather ? (
                 <span className="row" style={{ gap: 6 }}>
@@ -175,11 +241,37 @@ export default function Dashboard() {
               )
             }
           >
+            <div className="loc-row">
+              {weather?.location?.label ? (
+                <span className="loc-tag" title={t("Where this forecast is for")}>
+                  <span className="loc-dot" />
+                  {weather.location.label}
+                </span>
+              ) : (
+                <span />
+              )}
+              <button
+                type="button"
+                className="btn btn-sm btn-lime"
+                onClick={saveMyLocation}
+                disabled={locating}
+              >
+                {locating ? <span className="spinner" /> : "◎"} {t("Use my current location")}
+              </button>
+            </div>
+            {weather?.location?.source && weather.location.source !== "gps" && (
+              <div className="tiny muted" style={{ marginBottom: 10 }}>
+                {t(
+                  "No GPS saved for you yet, so this uses the nearest known centre. Use your current location for a forecast at your own field.",
+                )}
+              </div>
+            )}
             {forecast.loading && <Spinner />}
             {forecast.error && (
               <Banner kind="warn">
-                Forecast unavailable right now. Missing weather is never treated as zero
-                rainfall.
+                {t(
+                  "Forecast unavailable right now. Missing weather is never treated as zero rainfall.",
+                )}
               </Banner>
             )}
             {weather && (
@@ -201,31 +293,34 @@ export default function Dashboard() {
                 </div>
                 {weather.missing_days?.length > 0 && (
                   <div className="tiny" style={{ marginTop: 8, color: "var(--amber)" }}>
-                    Missing days: {weather.missing_days.join(", ")}
+                    {t("Missing days")}: {weather.missing_days.join(", ")}
                   </div>
                 )}
                 <div className="tiny muted" style={{ marginTop: 10 }}>
-                  Source: {weather.daily?.[0]?.source ?? "Open-Meteo"} · retrieved{" "}
-                  {fmtDateTime(new Date().toISOString())}
+                  {t("Source")}: {weather.daily?.[0]?.source ?? "Open-Meteo"} ·{" "}
+                  {t("retrieved")} {fmtDateTime(new Date().toISOString())}
                 </div>
               </>
             )}
           </Card>
 
           <Card
-            title={t("label.alerts")}
-            sub={`${alerts.data?.by_severity?.high ?? 0} high · ${
-              alerts.data?.by_severity?.medium ?? 0
-            } medium`}
+            title={t("Alerts")}
+            sub={t("{n} high · {m} medium", {
+              n: alerts.data?.by_severity?.high ?? 0,
+              m: alerts.data?.by_severity?.medium ?? 0,
+            })}
             actions={
               <Link className="btn btn-sm" to="/alerts">
-                {t("action.viewAll")}
+                {t("View all")}
               </Link>
             }
           >
             {alerts.loading && <Spinner />}
             {!alerts.loading && topAlerts.length === 0 && (
-              <div className="small muted">{t("empty.alerts")}</div>
+              <div className="small muted">
+                {t("No alerts right now. Your crops and forecast are being watched.")}
+              </div>
             )}
             <div className="stack" style={{ gap: 10 }}>
               {topAlerts.map((alert: any) => (
@@ -262,13 +357,11 @@ export default function Dashboard() {
             </div>
           </Card>
 
-          {!overview.loading && !overview.data?.has_demo_dataset && (
-            <Banner kind="demo">
-              Want to see how reliability is calculated? Load the clearly labelled historical
-              demo set from the{" "}
-              <Link to="/observations">observations page</Link>.
-            </Banner>
-          )}
+          <Banner kind="info">
+            {t("Got a pest, disease or weather worry?")}{" "}
+            <Link to="/ask">{t("Ask FolkSense")}</Link>{" "}
+            {t("for prevention tips and when it usually strikes in your area.")}
+          </Banner>
         </div>
       </div>
     </div>

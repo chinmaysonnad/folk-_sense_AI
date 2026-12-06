@@ -1,0 +1,49 @@
+{
+  "reviewed": false,
+  "note": "Added by the team, not from the source tables. Must be reviewed by a qualified pharmacist or Ayurveda doctor.",
+  "medicine_classes": {
+    "blood_thinner": ["warfarin","acenocoumarol","aspirin","clopidogrel","heparin","apixaban","rivaroxaban","dabigatran"],
+    "diabetes": ["metformin","insulin","glimepiride","gliclazide","glipizide","sitagliptin","vildagliptin","pioglitazone","teneligliptin"],
+    "blood_pressure": ["amlodipine","telmisartan","losartan","atenolol","metoprolol","enalapril","ramipril"],
+    "diuretic": ["hydrochlorothiazide","furosemide","torsemide","spironolactone"],
+    "thyroid": ["levothyroxine","thyroxine","eltroxin","thyronorm","carbimazole"],
+    "sedative_epilepsy": ["phenytoin","carbamazepine","valproate","levetiracetam","clonazepam","diazepam","alprazolam","phenobarbital"],
+    "immunosuppressant_cancer": ["methotrexate","tacrolimus","cyclosporine","azathioprine","prednisolone","chemotherapy"],
+    "heart": ["digoxin"],
+    "mental_health": ["fluoxetine","sertraline","escitalopram","amitriptyline","lithium"],
+    "tb_hiv": ["rifampicin","isoniazid","antiretroviral"],
+    "nsaid": ["ibuprofen","diclofenac","naproxen","aspirin"],
+    "paracetamol": ["paracetamol","acetaminophen","crocin","dolo","calpol"]
+  },
+  "hard_stop_classes": ["blood_thinner","sedative_epilepsy","immunosuppressant_cancer","heart","mental_health","tb_hiv"],
+  "herb_vs_class": {
+    "garlic": ["blood_thinner","diabetes","blood_pressure"],
+    "mulethi": ["blood_pressure","diuretic","heart"],
+    "ashwagandha": ["thyroid","sedative_epilepsy","diabetes","blood_pressure","immunosuppressant_cancer"],
+    "guggulu": ["blood_thinner","thyroid"],
+    "senna": ["diuretic","heart"],
+    "amaltas": ["diuretic","heart"],
+    "neem": ["diabetes"],
+    "brahmi": ["thyroid","sedative_epilepsy"],
+    "tulsi": ["blood_thinner","diabetes"],
+    "ghee_kunwar": ["diabetes","diuretic"],
+    "ananas": ["blood_thinner"],
+    "dalchini": ["diabetes","blood_thinner"]
+  },
+  "default_rule": "Any plant whose uses mention diabetes, blood pressure or cholesterol counts as interacting with the diabetes, blood_pressure and diuretic classes.",
+  "unknown_medicine_rule": "If the person is on medicines but cannot name them, treat as unknown: no herbs, general advice and a doctor or pharmacist only.",
+  "allergy_groups": {
+    "apiaceae": {"keywords":["celery","carrot","coriander","cumin","fennel","parsley","dhania"],"plants":["dhaniya","chora","matosha"]},
+    "allium": {"keywords":["garlic","onion","lashun","pyaj"],"plants":["garlic","pyaj"]},
+    "latex_fruit": {"keywords":["latex","fig","banana","kiwi"],"plants":["fig"]},
+    "tree_nut": {"keywords":["walnut","nuts","tree nut","akhrot"],"plants":["akhrot"]},
+    "pineapple": {"keywords":["pineapple","ananas"],"plants":["ananas"]},
+    "cinnamon": {"keywords":["cinnamon","dalchini"],"plants":["dalchini","tamalpatra"]},
+    "ginger_family": {"keywords":["ginger","cardamom","elaichi","turmeric"],"plants":["elaichi","badi_elaichi","kulanjan","ketaki_costus"]},
+    "mint_family": {"keywords":["mint","basil","tulsi"],"plants":["tulsi"]},
+    "stone_fruit_rose": {"keywords":["apricot","cherry","peach","plum","raspberry"],"plants":["wild_apricot","wild_himalayan_cherry","himalayan_raspberry"]},
+    "legume": {"keywords":["peanut","soy","legume","horse gram"],"plants":["gahat"]},
+    "daisy_family": {"keywords":["ragweed","daisy","chrysanthemum"],"plants":["brahmkamal"]}
+  },
+  "allergy_rules": "Also exclude any plant whose names or botanical name the person mentions as an allergy. If the person is not sure about allergies, suggest no herbs."
+}

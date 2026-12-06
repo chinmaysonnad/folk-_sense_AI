@@ -1,0 +1,263 @@
+[
+  {
+    "id": "NAK_KANANI_KRITTIKA",
+    "nakshatra_name": "Krittika",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "05-11",
+    "approx_end_mmdd": "05-24",
+    "notes": "Kanani Appendix 1 (p. 18): Kritika 10-11 May."
+  },
+  {
+    "id": "NAK_KANANI_ROHINI",
+    "nakshatra_name": "Rohini",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "05-25",
+    "approx_end_mmdd": "06-07",
+    "notes": "Kanani Appendix 1 (p. 18): Rohini 24-25 May."
+  },
+  {
+    "id": "NAK_KANANI_MRIGASHIRA",
+    "nakshatra_name": "Mrigashira",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "06-08",
+    "approx_end_mmdd": "06-21",
+    "notes": "Kanani Appendix 1 (p. 18): Mrigshirsh 7-8 June."
+  },
+  {
+    "id": "NAK_KANANI_ADRA",
+    "nakshatra_name": "Adra",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "06-22",
+    "approx_end_mmdd": "07-05",
+    "notes": "Kanani Appendix 1 (p. 18): Adra 21-22 June."
+  },
+  {
+    "id": "NAK_KANANI_PUNARVASU",
+    "nakshatra_name": "Punarvasu",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "07-06",
+    "approx_end_mmdd": "07-19",
+    "notes": "Kanani Appendix 1 (p. 18): Punarvasu 5-6 July."
+  },
+  {
+    "id": "NAK_KANANI_PUSHYA",
+    "nakshatra_name": "Pushya",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "07-20",
+    "approx_end_mmdd": "08-02",
+    "notes": "Kanani Appendix 1 (p. 18): Pushya 19-20 July."
+  },
+  {
+    "id": "NAK_KANANI_ASHLESHA",
+    "nakshatra_name": "Ashlesha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "08-03",
+    "approx_end_mmdd": "08-16",
+    "notes": "Kanani Appendix 1 (p. 18): Ashlesha 2-3 August."
+  },
+  {
+    "id": "NAK_KANANI_MAGHA",
+    "nakshatra_name": "Magha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "08-17",
+    "approx_end_mmdd": "08-30",
+    "notes": "Kanani Appendix 1 (p. 18): Magha 16-17 August."
+  },
+  {
+    "id": "NAK_KANANI_PURVA_PHALGUNI",
+    "nakshatra_name": "Purva Phalguni",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "08-31",
+    "approx_end_mmdd": "09-12",
+    "notes": "Kanani Appendix 1 (p. 18): Purba Falguni 30-31 August."
+  },
+  {
+    "id": "NAK_KANANI_UTTARA_PHALGUNI",
+    "nakshatra_name": "Uttara Phalguni",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "09-13",
+    "approx_end_mmdd": "09-26",
+    "notes": "Kanani Appendix 1 (p. 18): Uttra Falguni 12-13 September."
+  },
+  {
+    "id": "NAK_KANANI_HASTA",
+    "nakshatra_name": "Hasta",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "09-27",
+    "approx_end_mmdd": "10-10",
+    "notes": "Kanani Appendix 1 (p. 18): Hasta 26-27 September."
+  },
+  {
+    "id": "NAK_KANANI_CHITRA",
+    "nakshatra_name": "Chitra",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "10-11",
+    "approx_end_mmdd": "10-23",
+    "notes": "Kanani Appendix 1 (p. 18): Chitra 10-11 October."
+  },
+  {
+    "id": "NAK_KANANI_SWATI",
+    "nakshatra_name": "Swati",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "10-24",
+    "approx_end_mmdd": "11-05",
+    "notes": "Kanani Appendix 1 (p. 18): Swati 23-24 October."
+  },
+  {
+    "id": "NAK_KANANI_VISHAKHA",
+    "nakshatra_name": "Vishakha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "11-06",
+    "approx_end_mmdd": "11-18",
+    "notes": "Kanani Appendix 1 (p. 18): Vishakha 5-6 November."
+  },
+  {
+    "id": "NAK_KANANI_ANURADHA",
+    "nakshatra_name": "Anuradha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "11-19",
+    "approx_end_mmdd": "12-02",
+    "notes": "Kanani Appendix 1 (p. 18): Anuradha 18-19 November."
+  },
+  {
+    "id": "NAK_KANANI_JYESHTHA",
+    "nakshatra_name": "Jyeshtha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "12-03",
+    "approx_end_mmdd": "12-15",
+    "notes": "Kanani Appendix 1 (p. 18): Jayeshtha 2-3 December."
+  },
+  {
+    "id": "NAK_KANANI_MULA",
+    "nakshatra_name": "Mula",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "12-16",
+    "approx_end_mmdd": "12-28",
+    "notes": "Kanani Appendix 1 (p. 18): Mool 15-16 December."
+  },
+  {
+    "id": "NAK_KANANI_PURVA_ASHADHA",
+    "nakshatra_name": "Purva Ashadha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "12-29",
+    "approx_end_mmdd": "01-10",
+    "notes": "Kanani Appendix 1 (p. 18): Purvashadha 28-29 December (spans Dec-Jan)."
+  },
+  {
+    "id": "NAK_KANANI_UTTARA_ASHADHA",
+    "nakshatra_name": "Uttara Ashadha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "01-11",
+    "approx_end_mmdd": "01-23",
+    "notes": "Kanani Appendix 1 (p. 18): Uttarashadha 10-11 January."
+  },
+  {
+    "id": "NAK_KANANI_SHRAVANA",
+    "nakshatra_name": "Shravana",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "01-24",
+    "approx_end_mmdd": "02-05",
+    "notes": "Kanani Appendix 1 (p. 18): Shrawan 23-24 January."
+  },
+  {
+    "id": "NAK_KANANI_DHANISHTA",
+    "nakshatra_name": "Dhanishta",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "02-06",
+    "approx_end_mmdd": "02-18",
+    "notes": "Kanani Appendix 1 (p. 18): Dharishtha 5-6 February."
+  },
+  {
+    "id": "NAK_KANANI_SHATABHISHA",
+    "nakshatra_name": "Shatabhisha",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "02-19",
+    "approx_end_mmdd": "03-04",
+    "notes": "Kanani Appendix 1 (p. 18): Satatitha 18-19 February."
+  },
+  {
+    "id": "NAK_KANANI_PURVA_BHADRAPADA",
+    "nakshatra_name": "Purva Bhadrapada",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "03-05",
+    "approx_end_mmdd": "03-17",
+    "notes": "Kanani Appendix 1 (p. 18): Purva Bhadrapad 4-5 March."
+  },
+  {
+    "id": "NAK_KANANI_UTTARA_BHADRAPADA",
+    "nakshatra_name": "Uttara Bhadrapada",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "03-18",
+    "approx_end_mmdd": "03-30",
+    "notes": "Kanani Appendix 1 (p. 18): Uttara Bhadrapad 17-18 March."
+  },
+  {
+    "id": "NAK_KANANI_REVATI",
+    "nakshatra_name": "Revati",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "03-31",
+    "approx_end_mmdd": "04-13",
+    "notes": "Kanani Appendix 1 (p. 18): Revati 30-31 March."
+  },
+  {
+    "id": "NAK_KANANI_ASHWINI",
+    "nakshatra_name": "Ashwini",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "04-14",
+    "approx_end_mmdd": "04-26",
+    "notes": "Kanani Appendix 1 (p. 18): Aswini 13-14 April."
+  },
+  {
+    "id": "NAK_KANANI_BHARANI",
+    "nakshatra_name": "Bharani",
+    "source_name": "Kanani Appendix 1",
+    "source_quality": "primary_study",
+    "approx_start_mmdd": "04-27",
+    "approx_end_mmdd": "05-10",
+    "notes": "Kanani Appendix 1 (p. 18): Bharani 26-27 April."
+  },
+  {
+    "id": "NAK_BETTER_INDIA_MAGHA",
+    "nakshatra_name": "Magha",
+    "source_name": "The Better India",
+    "source_quality": "secondary_report",
+    "approx_start_mmdd": "08-17",
+    "approx_end_mmdd": "08-29",
+    "notes": "The Better India (Amulya B, 13 Jul 2017): Magha ~17-29 Aug."
+  },
+  {
+    "id": "NAK_BETTER_INDIA_UTTARA",
+    "nakshatra_name": "Uttara Phalguni",
+    "source_name": "The Better India",
+    "source_quality": "secondary_report",
+    "approx_start_mmdd": "09-13",
+    "approx_end_mmdd": "09-26",
+    "notes": "The Better India (Amulya B, 13 Jul 2017): Uttara ~13-26 Sep."
+  }
+]

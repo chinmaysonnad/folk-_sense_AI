@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sky_red",
+    "science_support": "partial",
+    "science_note": "A red sky happens when the sun is low and its light passes through more air; dust, haze and smoke scatter away the shorter blue light and leave red. The old rule that a red evening sky means fair weather comes from mid-latitude weather, where storms move west to east. It is less reliable in India, especially during monsoon, so treat it as a weak sign here. A red sky with dry air and low humidity usually points to dust or haze, not rain."
+  },
+  {
+    "id": "halo_sun_moon",
+    "science_support": "strong",
+    "science_note": "Halos are made by sunlight or moonlight passing through ice crystals in high, thin cirrostratus clouds. These clouds often come ahead of a warm front or low-pressure system, so rain commonly follows within a day or so."
+  },
+  {
+    "id": "partridge_feather_clouds",
+    "science_support": "partial",
+    "science_note": "Rippled, feather-like clouds (cirrocumulus or altocumulus, called a mackerel sky) often appear when moist air is rising ahead of an approaching weather system. They commonly come before a change in weather, though not always rain."
+  },
+  {
+    "id": "clouds_overnight",
+    "science_support": "partial",
+    "science_note": "Cloud that stays overnight means the air is moist, and clouds also keep the night warmer. It shows the air mass is humid, which raises the chance of rain, but it does not guarantee it."
+  },
+  {
+    "id": "morning_thunder",
+    "science_support": "partial",
+    "science_note": "Thunder needs strong rising air. Morning thunder can come from storms that built up overnight or from an approaching weather system, so it is a sign of unstable air but not a firm rain forecast."
+  }
+]

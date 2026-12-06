@@ -21,3 +21,9 @@ storage/
 .DS_Store
 .idea/
 .vscode/
+
+# any env file anywhere
+.env
+**/.env
+**/.env.local
+!**/.env.example

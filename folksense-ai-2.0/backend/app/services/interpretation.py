@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -38,11 +39,33 @@ def _is_ascii(text: str) -> bool:
     return all(ord(ch) < 128 for ch in text)
 
 
+# Browser speech-to-text spells the same Hindi/Marathi word in several ways:
+# nukta letters precomposed or not (ड़ / ड़), chandrabindu or anusvara or no
+# nasal mark at all (चींटियाँ / चींटियां / चीटियां), and stray zero-width
+# joiners. Text and keywords are folded to one form before matching.
+_DEVANAGARI_DROP = {"़", "ँ", "ं", "‌", "‍"}
+
+# Very short keywords that are also the start of unrelated common words
+# (बिल -> बिलकुल "absolutely", दव -> दवा "medicine") must match a whole word.
+_WHOLE_WORD_ONLY = {"बिल", "दव"}
+
+_INDIC_LETTER = "ऀ-ॿಀ-೿"
+
+
+def normalise_indic(text: str) -> str:
+    decomposed = unicodedata.normalize("NFD", text or "")
+    return "".join(ch for ch in decomposed if ch not in _DEVANAGARI_DROP)
+
+
 def _pattern_hit(pattern: str, text: str) -> bool:
     p = pattern.lower()
     if _is_ascii(p):
         return re.search(rf"(?<![a-z]){re.escape(p)}(?![a-z])", text) is not None
-    return p in text
+    # Indian-language keywords match at the start of a word, so inflected
+    # forms (ಕಪ್ಪೆಗಳು, मेंढकों, मुंग्यांनी) still count.
+    folded_p, folded_t = normalise_indic(p), normalise_indic(text)
+    tail = rf"(?![{_INDIC_LETTER}])" if p in _WHOLE_WORD_ONLY else ""
+    return re.search(rf"(?<![{_INDIC_LETTER}]){re.escape(folded_p)}{tail}", folded_t) is not None
 
 
 def _score_indicator(indicator: dict, text: str) -> tuple[int, list[str]]:
@@ -194,7 +217,7 @@ def gemini_interpretation(text: str, language: str = "en") -> dict[str, Any]:
     }
     url = GEMINI_URL.format(model=settings.gemini_model)
     with httpx.Client(timeout=25.0) as client:
-        resp = client.post(url, params={"key": settings.gemini_api_key}, json=body)
+        resp = client.post(url, headers={"x-goog-api-key": settings.gemini_api_key}, json=body)
     if resp.status_code != 200:
         raise RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:200]}")
     payload = resp.json()
@@ -251,6 +274,59 @@ def gemini_interpretation(text: str, language: str = "en") -> dict[str, Any]:
         ).isoformat(),
         "note": "Gemini interpretation. Confirm or correct every field before saving.",
     }
+
+
+def translate_to_english(text: str, language: str = "en") -> str:
+    """Render a recorded observation in English alongside its original language.
+
+    English input is returned unchanged. For the other languages the LLM is used
+    when a key is configured; without a key an empty string is returned and the
+    caller falls back to the confirmed English structure fields.
+    """
+    raw = (text or "").strip()
+    if not raw or language == "en":
+        return raw
+    if not settings.gemini_api_key:
+        return ""
+    prompt = (
+        "Translate this field observation from a farmer into simple, natural English. "
+        "Keep the same meaning, one or two sentences, no quotes, no commentary. "
+        f"The text is in {LANGUAGE_NAMES.get(language, language)}.\n"
+        f'"""{raw}"""'
+    )
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1},
+    }
+    try:
+        url = GEMINI_URL.format(model=settings.gemini_model)
+        with httpx.Client(timeout=20.0) as client:
+            resp = client.post(url, headers={"x-goog-api-key": settings.gemini_api_key}, json=body)
+        if resp.status_code != 200:
+            raise RuntimeError(f"Gemini HTTP {resp.status_code}")
+        parts = (resp.json().get("candidates") or [{}])[0].get("content", {}).get("parts") or []
+        out = "".join(p.get("text", "") for p in parts).strip().strip('"').strip()
+        return out[:600]
+    except Exception as exc:  # noqa: BLE001 - translation is best effort
+        logger.warning("English translation failed: %s", exc)
+        return ""
+
+
+def english_rendering(
+    text: str, language: str, draft: dict[str, Any] | None = None
+) -> str:
+    """English version of the farmer's words, with an honest offline fallback."""
+    if language == "en":
+        return (text or "").strip()
+    translated = translate_to_english(text, language)
+    if translated:
+        return translated
+    if draft:
+        # Without a key, the offline extractor's English indicator and behaviour
+        # still describe what was reported, so the record is readable in English.
+        parts = [draft.get("indicator_name") or "", draft.get("behaviour") or ""]
+        return " — ".join(p.strip() for p in parts if p and p.strip())[:600]
+    return ""
 
 
 def interpret(text: str, language: str = "en") -> dict[str, Any]:

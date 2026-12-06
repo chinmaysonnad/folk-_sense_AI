@@ -12,11 +12,13 @@ import {
 } from "../components/ui";
 import api from "../lib/api";
 import { fmtDate, fmtDateShort, fmtRange, num, pct, todayISO } from "../lib/format";
+import { useI18n } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 export default function CropDetail() {
   const { cropId } = useParams();
   const { farmer } = useStore();
+  const { t } = useI18n();
   const toast = useToast();
 
   const cropRes = useAsync(() => api.crop(cropId as string), [cropId]);
@@ -53,9 +55,9 @@ export default function CropDetail() {
     crop?.timeline?.farmer_stage_update?.stage_date,
   ]);
 
-  if (cropRes.loading) return <Spinner label="Loading the crop timeline…" />;
+  if (cropRes.loading) return <Spinner label={t("Loading the crop timeline…")} />;
   if (cropRes.error) return <Banner kind="error">{cropRes.error}</Banner>;
-  if (!crop || !timeline) return <Banner kind="warn">Crop not found.</Banner>;
+  if (!crop || !timeline) return <Banner kind="warn">{t("Crop not found.")}</Banner>;
 
   const cropAlerts = (alertsRes.data?.alerts ?? []).filter((a: any) => a.crop_id === crop.id);
   const weather = forecast.data;
@@ -92,10 +94,10 @@ export default function CropDetail() {
         </div>
         <div className="row">
           <Link className="btn" to="/crops">
-            ← All crops
+            ← {t("All crops")}
           </Link>
-          <Link className="btn btn-primary" to="/observe">
-            ✎ Record observation
+          <Link className="btn btn-primary" to="/ask">
+            💬 {t("Ask FolkSense")}
           </Link>
         </div>
       </div>
@@ -105,7 +107,7 @@ export default function CropDetail() {
       <div className="split">
         <div className="stack" style={{ gap: 16 }}>
           <Card
-            title="Estimated growth timeline"
+            title={t("Estimated growth timeline")}
             sub={`${timeline.days_since_sowing} days since sowing · catalogue: ${crop.variety.duration_min_days}–${crop.variety.duration_max_days} days`}
           >
             <div className="progress" style={{ marginBottom: 16 }}>
@@ -151,7 +153,7 @@ export default function CropDetail() {
           </Card>
 
           <Card
-            title="Weather at this field"
+            title={t("Weather at this field")}
             sub={
               weather ? (
                 <span className="row" style={{ gap: 6 }}>
@@ -172,12 +174,12 @@ export default function CropDetail() {
                 <table className="table">
                   <thead>
                     <tr>
-                      <th>Date</th>
-                      <th>Rain</th>
-                      <th>Chance</th>
-                      <th>Max temp</th>
-                      <th>Min temp</th>
-                      <th>Type</th>
+                      <th>{t("Date")}</th>
+                      <th>{t("Rain")}</th>
+                      <th>{t("Chance")}</th>
+                      <th>{t("Max temp")}</th>
+                      <th>{t("Min temp")}</th>
+                      <th>{t("Type")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -200,7 +202,7 @@ export default function CropDetail() {
                         </td>
                         <td>
                           <Badge tone={day.is_forecast ? "badge-blue" : "badge-amber"}>
-                            {day.is_forecast ? "forecast" : "measured"}
+                            {day.is_forecast ? t("forecast") : t("measured")}
                           </Badge>
                         </td>
                       </tr>
@@ -211,17 +213,17 @@ export default function CropDetail() {
             )}
             {weather?.missing_days?.length > 0 && (
               <div className="tiny" style={{ marginTop: 8, color: "var(--amber)" }}>
-                Missing days: {weather.missing_days.join(", ")}
+                {t("Missing days")}: {weather.missing_days.join(", ")}
               </div>
             )}
           </Card>
 
           <Card
-            title="Alerts for this crop"
+            title={t("Alerts for this crop")}
             sub={`${cropAlerts.length} alert(s) generated from forecast, verified records and your crop stage`}
             actions={
               <Link className="btn btn-sm" to="/alerts">
-                Open alerts
+                {t("Open alerts")}
               </Link>
             }
           >
@@ -255,7 +257,7 @@ export default function CropDetail() {
         </div>
 
         <div className="stack" style={{ gap: 16 }}>
-          <Card title="Estimated harvest window">
+          <Card title={t("Estimated harvest window")}>
             <div className="stat-value" style={{ fontSize: 24 }}>
               {fmtRange(timeline.harvest_window.start, timeline.harvest_window.end)}
             </div>
@@ -273,7 +275,7 @@ export default function CropDetail() {
             </div>
           </Card>
 
-          <Card title="Current stage">
+          <Card title={t("Current stage")}>
             <div className="stat-value" style={{ fontSize: 20 }}>
               {current?.name ?? "—"}
             </div>
@@ -297,10 +299,13 @@ export default function CropDetail() {
             </div>
           </Card>
 
-          <Card title="Update the field record" sub="You know the field best: correct the stage or date.">
-            <Field label="Observed stage">
+          <Card
+            title={t("Update the field record")}
+            sub={t("You know the field best: correct the stage or date.")}
+          >
+            <Field label={t("Observed stage")}>
               <select value={stageName} onChange={(e) => setStageName(e.target.value)}>
-                <option value="">No correction (use calculated stage)</option>
+                <option value="">{t("No correction (use calculated stage)")}</option>
                 {stages.map((s: any) => (
                   <option key={s.seq} value={s.name}>
                     {s.name}
@@ -308,7 +313,7 @@ export default function CropDetail() {
                 ))}
               </select>
             </Field>
-            <Field label="Stage observed on">
+            <Field label={t("Stage observed on")}>
               <input
                 type="date"
                 value={stageDate}
@@ -328,7 +333,7 @@ export default function CropDetail() {
                   )
                 }
               >
-                {savingStage ? <span className="spinner" /> : "Save stage"}
+                {savingStage ? <span className="spinner" /> : t("Save stage")}
               </button>
               {timeline.farmer_stage_update?.stage_name && (
                 <button
@@ -338,14 +343,14 @@ export default function CropDetail() {
                     patch({ observed_stage_name: "" }, setSavingStage, "Stage correction cleared")
                   }
                 >
-                  Clear correction
+                  {t("Clear correction")}
                 </button>
               )}
             </div>
 
             <div className="divider" />
 
-            <Field label="Correct the planting date">
+            <Field label={t("Correct the planting date")}>
               <input
                 type="date"
                 value={plantingDate}
@@ -360,7 +365,7 @@ export default function CropDetail() {
                 patch({ planting_date: plantingDate }, setSavingPlanting, "Planting date updated")
               }
             >
-              {savingPlanting ? <span className="spinner" /> : "Save planting date"}
+              {savingPlanting ? <span className="spinner" /> : t("Save planting date")}
             </button>
 
             <div className="divider" />
@@ -370,7 +375,7 @@ export default function CropDetail() {
                 className="btn btn-sm"
                 onClick={() => patch({ status: "harvested" }, setSavingPlanting, "Crop marked harvested")}
               >
-                Mark harvested
+                {t("Mark harvested")}
               </button>
               <button
                 className="btn btn-sm btn-danger"
@@ -378,12 +383,12 @@ export default function CropDetail() {
                   patch({ status: "abandoned" }, setSavingPlanting, "Crop archived")
                 }
               >
-                Archive crop
+                {t("Archive crop")}
               </button>
             </div>
           </Card>
 
-          <Card title="Upcoming monitoring" sub="From the curated stage schedule">
+          <Card title={t("Upcoming monitoring")} sub={t("From the curated stage schedule")}>
             {(timeline.upcoming_tasks ?? []).length === 0 && (
               <div className="small muted">No tasks scheduled for the current stage.</div>
             )}
@@ -401,7 +406,7 @@ export default function CropDetail() {
             </div>
           </Card>
 
-          <Card title="Catalogue source">
+          <Card title={t("Catalogue source")}>
             <div className="small">{crop.variety.source}</div>
             <div className="tiny muted" style={{ marginTop: 8 }}>
               Suitable zones: {(crop.variety.regions ?? []).join(", ") || "not specified"}

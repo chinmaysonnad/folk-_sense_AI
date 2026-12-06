@@ -1,0 +1,201 @@
+{
+  "status": "general self-care guidance, needs review by a health professional",
+  "note": "Steps use only common, low-risk household measures from general public-health advice (WHO, NHS, MoHFW). No prescription medicines and no plant preparations. Serious problems are doctor_only.",
+  "care": {
+    "aches": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Rest the sore part, but keep moving gently so it does not stiffen.",
+        "For a new strain or sprain (first 2 days), use a cold pack.",
+        "For stiff or long-standing aches, use warmth instead.",
+        "Avoid lifting heavy loads until the pain eases."
+      ],
+      "remedies": [
+        {"name": "Cold pack", "how": "Wrap ice or a cold cloth in a thin towel. Hold on the sore area for 15–20 minutes, 3–4 times a day. Never put ice straight on the skin."},
+        {"name": "Warm compress", "how": "Soak a cloth in warm (not hot) water, wring it out and place it on the area for 15–20 minutes. Test the heat on your wrist first."}
+      ],
+      "doctor_if": "Pain after a fall or injury with swelling you cannot put weight on, or pain lasting more than 2 weeks."
+    },
+    "bronchial_cough": {
+      "authority": "General public-health guidance (WHO / NHS)",
+      "steps": [
+        "Rest and drink plenty of warm fluids through the day.",
+        "Stay away from smoke, cooking-fire smoke and dust.",
+        "Cover your mouth when coughing and wash hands often.",
+        "Sleep with your head slightly raised if the cough is worse at night."
+      ],
+      "remedies": [
+        {"name": "Honey in warm water", "how": "Mix 1 teaspoon of honey in a cup of warm water or warm lemon water, up to 3 times a day. Do not give honey to babies under 1 year."},
+        {"name": "Warm salt-water gargle", "how": "Dissolve half a teaspoon of salt in a glass of warm water. Gargle and spit out, 3–4 times a day. Not for young children who may swallow it."},
+        {"name": "Steam", "how": "Breathe the steam from a bowl of hot water for 5–10 minutes with a towel over your head. Keep children away from hot water to avoid burns."}
+      ],
+      "doctor_if": "Cough lasting more than 3 weeks, fast or difficult breathing, chest pain, high fever, or coughing up blood."
+    },
+    "conjunctivitis_eye": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Wash your hands before and after touching your eyes.",
+        "Do not share towels, pillows or eye make-up.",
+        "Stop using contact lenses until the eye is better.",
+        "Never put plant juice, powder or any home preparation into the eye."
+      ],
+      "remedies": [
+        {"name": "Clean the eyelids", "how": "Boil water and let it cool. Dip clean cotton in it and gently wipe from the inner corner outwards. Use a new piece for each eye."},
+        {"name": "Cool compress", "how": "Place a clean, cool, damp cloth over closed eyes for a few minutes to ease itching. Use a separate cloth for each eye."}
+      ],
+      "doctor_if": "Eye pain, blurred vision, sensitivity to light, a red eye after injury, or no improvement in 3 days."
+    },
+    "constipation_digestive": {
+      "authority": "General public-health guidance (NHS / NIDDK)",
+      "steps": [
+        "Drink more clean water through the day.",
+        "Add fibre slowly: fruit, vegetables, pulses and whole grains such as ragi, jowar or brown rice.",
+        "Walk or move gently every day.",
+        "Go to the toilet when you feel the urge; do not hold it."
+      ],
+      "remedies": [
+        {"name": "Fruit", "how": "Eat fibre-rich fruit such as papaya, guava or banana daily, with the skin where it is edible and washed."},
+        {"name": "Warm water in the morning", "how": "Drink 1–2 glasses of warm water soon after waking up."}
+      ],
+      "doctor_if": "Blood in stool, severe belly pain, weight loss, or constipation lasting more than 3 weeks."
+    },
+    "diarrhoea_dysentery": {
+      "authority": "WHO Oral Rehydration guidance",
+      "steps": [
+        "The main danger is losing water. Start drinking ORS as soon as loose motions begin.",
+        "Keep eating light food (rice, curd, banana, dal water). For babies, keep breastfeeding.",
+        "Wash hands with soap after the toilet and before eating or cooking.",
+        "Drink only boiled or clean water until well."
+      ],
+      "remedies": [
+        {"name": "ORS (oral rehydration salts)", "how": "Mix one full ORS packet in 1 litre of clean drinking water (boiled and cooled). Sip often. Adults: a cup after each loose motion. Children: a quarter to half a cup after each motion. Make fresh ORS every 24 hours."},
+        {"name": "Zinc for children", "how": "ORS with zinc tablets is the WHO treatment for children. Ask at the nearest health centre or pharmacy for zinc and the right amount for the child's age."}
+      ],
+      "doctor_if": "Blood in stool, high fever, very little urine, dizziness, sunken eyes, or diarrhoea lasting more than 2 days. Take babies and the elderly early."
+    },
+    "fever": {
+      "authority": "General public-health guidance (WHO)",
+      "steps": [
+        "Rest and drink plenty of clean fluids.",
+        "Wear light clothing and keep the room airy.",
+        "Check the temperature with a thermometer morning and evening.",
+        "If you live in a malaria or dengue area, get a blood test early."
+      ],
+      "remedies": [
+        {"name": "Lukewarm sponging", "how": "Wipe the body with a cloth dipped in lukewarm (not cold) water for 10–15 minutes to bring comfort. Do not use cold water or alcohol."},
+        {"name": "Fluids", "how": "Drink water, ORS, coconut water or thin soups often, even if not thirsty."}
+      ],
+      "doctor_if": "Fever above 39°C (102°F), lasting more than 3 days, or with stiff neck, rash, confusion, severe headache, or fits. Babies under 3 months with any fever need a doctor."
+    },
+    "head_lice": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Check everyone in the house and treat only those who have live lice.",
+        "Wash pillow covers, combs and towels in hot water.",
+        "Do not share combs, towels or caps.",
+        "Never use seed powders or kerosene on the head; they can burn skin and injure eyes."
+      ],
+      "remedies": [
+        {"name": "Wet combing", "how": "Wash hair, add plenty of conditioner, and comb through from roots to tips with a fine-tooth lice comb, section by section, wiping the comb each time. Repeat on days 1, 5, 9 and 13."}
+      ],
+      "doctor_if": "Skin is broken or infected, combing does not work after 2 weeks, or any product gets into the eyes."
+    },
+    "headache_migraine": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Rest in a quiet, dark room.",
+        "Drink water; headaches are often caused by not drinking enough.",
+        "Eat regular meals and do not skip sleep.",
+        "Note what brings on headaches (sun, hunger, screens) and avoid it."
+      ],
+      "remedies": [
+        {"name": "Cold or warm cloth", "how": "Place a cool damp cloth on the forehead, or a warm one on the back of the neck, for 10–15 minutes."},
+        {"name": "Water", "how": "Drink 1–2 glasses of water at the start of the headache."}
+      ],
+      "doctor_if": "A sudden, very severe headache, or headache with fever, stiff neck, confusion, weakness or vision loss — get urgent care."
+    },
+    "rheumatism_joints": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Keep joints moving with gentle daily exercise or walking.",
+        "Rest a joint when it is hot and swollen.",
+        "Keep a healthy weight to reduce strain on knees and hips."
+      ],
+      "remedies": [
+        {"name": "Warmth for stiffness", "how": "Use a warm compress or warm bath for 15–20 minutes on stiff joints, especially in the morning."},
+        {"name": "Cold for a swollen joint", "how": "Wrap a cold pack in a towel and hold it on the swollen joint for 15 minutes."}
+      ],
+      "doctor_if": "A joint suddenly becomes red, hot and very painful, especially with fever, or joint pain lasts more than a few weeks."
+    },
+    "skin_eruptions_infections": {
+      "authority": "General public-health guidance",
+      "steps": [
+        "Keep the skin clean and dry; wash gently with mild soap and water.",
+        "Do not scratch or burst spots; keep nails short.",
+        "Wear loose cotton clothes and change them daily.",
+        "Do not apply plant pastes to broken skin."
+      ],
+      "remedies": [
+        {"name": "Gentle washing", "how": "Wash the area twice a day with clean water and mild soap, then pat dry with a clean towel."},
+        {"name": "Cool compress for itching", "how": "Hold a clean cool damp cloth on the itchy area for a few minutes."}
+      ],
+      "doctor_if": "Spreading redness, pus, fever, painful swelling, or a rash that does not improve in a week."
+    },
+    "swelling": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Rest the swollen part.",
+        "Raise it above the level of the heart when sitting or lying.",
+        "Avoid tight clothes or bands around the area."
+      ],
+      "remedies": [
+        {"name": "Cold pack", "how": "Wrap ice or a cold cloth in a towel and hold it on the swelling for 15–20 minutes every 2–3 hours in the first 2 days."}
+      ],
+      "doctor_if": "Swelling after an injury where you cannot move the part, swelling of the face or throat, swelling with breathlessness, or one leg suddenly swollen and painful."
+    },
+    "toothache": {
+      "authority": "General public-health guidance (NHS)",
+      "steps": [
+        "Brush gently twice a day and clean between teeth.",
+        "Avoid very hot, very cold and sugary food.",
+        "Chew on the other side of the mouth."
+      ],
+      "remedies": [
+        {"name": "Warm salt-water rinse", "how": "Dissolve half a teaspoon of salt in a glass of warm water. Rinse the mouth and spit out, 3–4 times a day."},
+        {"name": "Cold pack outside the cheek", "how": "Hold a cold pack wrapped in a cloth against the cheek for 15 minutes."}
+      ],
+      "doctor_if": "Swelling of the face or jaw, fever, pus, or pain lasting more than 2 days — see a dentist."
+    },
+    "ulcers_wounds": {
+      "authority": "General first-aid guidance (WHO / St John Ambulance)",
+      "steps": [
+        "Wash your hands first.",
+        "Stop bleeding by pressing on the wound with a clean cloth for 10 minutes.",
+        "Keep the wound clean and covered; change the dressing daily or when wet.",
+        "Do not put soil, ash, cow dung or plant pastes on wounds."
+      ],
+      "remedies": [
+        {"name": "Cleaning a small cut", "how": "Rinse under clean running water for a few minutes, gently remove dirt, pat dry and cover with a clean dressing or bandage."}
+      ],
+      "doctor_if": "Deep or gaping wounds, animal bites, wounds from rusty or dirty objects (tetanus injection), spreading redness, pus, or a wound or ulcer not healing in 2 weeks. People with diabetes should show any foot wound to a doctor."
+    }
+  },
+  "doctor_only": {
+    "asthma": "Asthma needs medicines prescribed by a doctor. If breathing is very difficult, lips turn blue, or the person cannot speak in full sentences, go to the hospital now.",
+    "cancer_tumour": "Any lump, unexplained weight loss or abnormal bleeding needs a doctor's examination. Do not delay with home remedies.",
+    "cholera": "Cholera can kill within hours. Start ORS immediately (1 packet in 1 litre clean water) and go to a health centre now.",
+    "ear_suppuration": "Discharge from the ear needs a doctor. Do not put oil, plant juice or anything else into the ear.",
+    "haemorrhage_bleeding": "Heavy bleeding is an emergency. Press firmly on the area with a clean cloth and go to the hospital now.",
+    "malaria": "Malaria needs a blood test and medicines from a doctor or health centre. Go today if you have fever in a malaria area.",
+    "pneumonia": "Pneumonia needs a doctor and often antibiotics. Go now if breathing is fast or difficult.",
+    "psoriasis": "Psoriasis is long-term and needs a skin doctor. Keep the skin moisturised and avoid scratching.",
+    "scabies": "Scabies needs a prescribed cream for everyone in the house at the same time. Wash all clothes and bedding in hot water on the day of treatment.",
+    "scrofulous_glands": "Swollen neck glands can be tuberculosis. Get tested at a health centre; TB treatment is free under the national programme.",
+    "smallpox_measles": "Fever with a rash needs a doctor. Keep the person away from others, give fluids, and check vaccination for children.",
+    "spasms_convulsions": "Fits are an emergency. Lay the person on their side, keep them away from hard objects, put nothing in their mouth, and get medical help.",
+    "sterility": "Please see a doctor; both partners can be checked and many causes can be treated.",
+    "syphilis": "Syphilis needs a blood test and antibiotics from a doctor. Testing and treatment are free at government health centres.",
+    "tapeworms": "Worm infections need a medicine from a doctor or health centre. Wash hands before eating and eat only well-cooked meat.",
+    "urinary": "Burning or pain when passing urine, or blood in urine, needs a doctor. Drink plenty of water meanwhile."
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "REM_SITAPHAL_LICE",
+    "name": "Sitaphal (custard apple) seed powder for head lice",
+    "plant_or_material": "Annona squamosa (Sitaphal / custard apple)",
+    "part": "Seed",
+    "use_category": "Head lice",
+    "region": "national",
+    "region_origin": "India (traditional folk remedy)",
+    "evidence_label": "partly_supported",
+    "has_safety_risk": true,
+    "evidence_summary": "In-vitro lice-killing activity reported (Southeast Asian J Trop Med Public Health 2006;37(3):532-5; Recoletos Multidisciplinary Research Journal 2015, Vol 3 No 2). No clinical trial located.",
+    "safety_note": "Documented serious eye injury (Indian J Ophthalmol 2016;64(8):611-3, DOI 10.4103/0301-4738.191514); seek medical care for any eye exposure.",
+    "source_type": "peer_reviewed",
+    "source_quality": "primary_study",
+    "sources_json": [
+      {
+        "citation": "Southeast Asian J Trop Med Public Health 2006;37(3):532-5",
+        "url": null,
+        "source_quality": "primary_study"
+      },
+      {
+        "citation": "Recoletos Multidisciplinary Research Journal 2015, Vol 3 No 2",
+        "url": null,
+        "source_quality": "primary_study"
+      },
+      {
+        "citation": "Indian J Ophthalmol 2016;64(8):611-3, DOI 10.4103/0301-4738.191514",
+        "url": "https://doi.org/10.4103/0301-4738.191514",
+        "source_quality": "primary_study"
+      }
+    ]
+  },
+  {
+    "id": "REM_COCONUT_LEAVES_MIGRAINE",
+    "name": "Crushed/ground coconut leaves for migraine",
+    "plant_or_material": "Cocos nucifera (coconut)",
+    "part": "Leaves",
+    "use_category": "Migraine",
+    "region": "national",
+    "region_origin": "India (farmer-reported folk remedy)",
+    "evidence_label": "not_yet_tested",
+    "has_safety_risk": false,
+    "evidence_summary": "No published source located.",
+    "safety_note": "Sudden, severe or unusual headache needs medical assessment.",
+    "source_type": "farmer_reported",
+    "source_quality": "secondary_report",
+    "sources_json": []
+  },
+  {
+    "id": "REM_COCONUT_FROND_BATH",
+    "name": "Coconut frond bath for headache",
+    "plant_or_material": "Cocos nucifera (coconut)",
+    "part": "Frond",
+    "use_category": "Headache",
+    "region": "national",
+    "region_origin": "Traditional folk remedy",
+    "evidence_label": "not_yet_tested",
+    "has_safety_risk": false,
+    "evidence_summary": "Fact-check (Dubawa, 2024) found insufficient evidence.",
+    "safety_note": "Sudden, severe or unusual headache needs medical assessment.",
+    "source_type": "fact_check",
+    "source_quality": "secondary_report",
+    "sources_json": [
+      {
+        "citation": "Dubawa (2024), \"Can coconut, plantain leaf baths cure headaches?\"",
+        "url": "https://dubawa.org/can-coconut-and-plantain-leaf-baths-cure-headaches/",
+        "source_quality": "secondary_report"
+      }
+    ]
+  },
+  {
+    "id": "REM_TENDER_COCONUT_HEADACHE",
+    "name": "Tender coconut water with sugar for headache",
+    "plant_or_material": "Cocos nucifera (tender coconut water) with sugar",
+    "part": "Endosperm / water",
+    "use_category": "Headache",
+    "region": "national",
+    "region_origin": "India (ethnomedicinal belief)",
+    "evidence_label": "not_yet_tested",
+    "has_safety_risk": false,
+    "evidence_summary": "Listed as an ethnomedicinal belief in a review (J Ethnic Foods 2022, Table 2); no efficacy evidence reviewed.",
+    "safety_note": "Sudden, severe or unusual headache needs medical assessment.",
+    "source_type": "review_mention",
+    "source_quality": "secondary_report",
+    "sources_json": [
+      {
+        "citation": "J Ethnic Foods (2022) review listing ethnomedicinal belief (Table 2)",
+        "url": "https://journalofethnicfoods.biomedcentral.com/articles/10.1186/s42779-022-00150-7/tables/2",
+        "source_quality": "secondary_report"
+      }
+    ]
+  }
+]

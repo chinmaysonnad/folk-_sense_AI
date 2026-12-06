@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FolkSense AI">
-  <rect width="64" height="64" rx="16" fill="#0d3125"/>
-  <circle cx="32" cy="32" r="20" fill="#1b6247"/>
-  <path d="M32 18c8 0 13 6 13 14 0 8-6 14-13 14-2-8-2-20 0-28z" fill="#7fd1a4"/>
-  <path d="M24 46c4-10 4-18 0-26" stroke="#e9f7ee" stroke-width="3" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="FolkSense">
+  <rect width="32" height="32" rx="8.65" fill="#0F1D13"/>
+  <path d="M7.5 24.5C7.5 14.2 14.2 7.5 24.5 7.5C24.5 17.8 17.8 24.5 7.5 24.5Z" fill="#D4F25A"/>
+  <path d="M8.6 23.4L13.2 18.8L15.6 20L20.6 13.2" stroke="#0F1D13" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="20.6" cy="13.2" r="1.55" fill="#0F1D13"/>
 </svg>

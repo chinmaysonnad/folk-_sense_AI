@@ -1,0 +1,440 @@
+{
+  "status": "draft, needs review",
+  "mappings": [
+    {
+      "remedy_id": "REM_BOOK_00C9CACD",
+      "plant_or_material": "Alfuli (Cassia sophera)",
+      "use_category": "skin eruptions",
+      "problems": [
+        "skin_eruptions_infections"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_014671C4",
+      "plant_or_material": "Betel (Piper betle)",
+      "use_category": "aches (wording partly unclear in source)",
+      "problems": [
+        "aches"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_0805AC56",
+      "plant_or_material": "Mauling (Citrus medica)",
+      "use_category": "conjunctivitis / eye complaints",
+      "problems": [
+        "conjunctivitis_eye"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_0A4722A5",
+      "plant_or_material": "Pumpkin / kunvallo (Cucurbita pepo)",
+      "use_category": "tapeworms",
+      "problems": [
+        "tapeworms"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_176775DE",
+      "plant_or_material": "Rice gruel (pez)",
+      "use_category": "food for the sick; constipation diet (as written)",
+      "problems": [
+        "constipation_digestive"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_206F0DE3",
+      "plant_or_material": "Vodd / alligator wood / Goan ipecacuanha (identification uncertain)",
+      "use_category": "diarrhoea and dysentery (as written)",
+      "problems": [
+        "diarrhoea_dysentery"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_25353D7A",
+      "plant_or_material": "Banana (flowers)",
+      "use_category": "diarrhoea (reading to confirm)",
+      "problems": [
+        "diarrhoea_dysentery"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_2918951E",
+      "plant_or_material": "Rosewood (Hibiscus populneus as printed)",
+      "use_category": "psoriasis",
+      "problems": [
+        "psoriasis"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_2AF607E5",
+      "plant_or_material": "Neem / margosa (Melia azadirachta)",
+      "use_category": "fetid ulcers",
+      "problems": [
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_2F91BE5F",
+      "plant_or_material": "Kazudi (Clitoria ternatea)",
+      "use_category": "urinary bladder and urethra (as written)",
+      "problems": [
+        "urinary"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_3312C367",
+      "plant_or_material": "Emblic myrobalan (Phyllanthus emblica)",
+      "use_category": "conjunctivitis with pus",
+      "problems": [
+        "conjunctivitis_eye"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_3486B316",
+      "plant_or_material": "Undri (Hydrocotyle asiatica) with pongiro (Erythrina indica)",
+      "use_category": "syphilis (as written)",
+      "problems": [
+        "syphilis"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_376C50D6",
+      "plant_or_material": "Babulia / pimpoll babalia (Acacia arabica)",
+      "use_category": "cleaning ulcers and wounds",
+      "problems": [
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_3A2A27D8",
+      "plant_or_material": "Kuddo (Holarrhena antidysenterica)",
+      "use_category": "diarrhoea and dysentery (as written)",
+      "problems": [
+        "diarrhoea_dysentery"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_3CD35C07",
+      "plant_or_material": "Jatamansi (Nardostachys jatamansi) and onion",
+      "use_category": "spasms and convulsions (as written)",
+      "problems": [
+        "spasms_convulsions"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_3F08AF08",
+      "plant_or_material": "Savo uro (Sapium insigne)",
+      "use_category": "pneumonia (as written)",
+      "problems": [
+        "pneumonia"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_4392AC93",
+      "plant_or_material": "Tumbo (Leucas lanifolia)",
+      "use_category": "scabies",
+      "problems": [
+        "scabies"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_442C8301",
+      "plant_or_material": "Noruol (Viburnum foetidum)",
+      "use_category": "post-natal haemorrhage",
+      "problems": [
+        "haemorrhage_bleeding"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_47DDE1D8",
+      "plant_or_material": "Batho (Pandanus odoratissimus)",
+      "use_category": "suppuration of the ear and urinary tract",
+      "problems": [
+        "ear_suppuration",
+        "urinary"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_4DFEA529",
+      "plant_or_material": "Paripath (Fumaria vaillantii)",
+      "use_category": "remittent fever",
+      "problems": [
+        "fever"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_5CFEB22D",
+      "plant_or_material": "Moringa (Moringa concanensis)",
+      "use_category": "scabies",
+      "problems": [
+        "scabies"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_5FFE5B1D",
+      "plant_or_material": "Talkilo (Cassia tora)",
+      "use_category": "skin diseases",
+      "problems": [
+        "skin_eruptions_infections"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_611FF085",
+      "plant_or_material": "Karanje (Pongamia glabra)",
+      "use_category": "skin diseases",
+      "problems": [
+        "skin_eruptions_infections"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_68BDFAAE",
+      "plant_or_material": "Bael (Aegle marmelos)",
+      "use_category": "fever (as written)",
+      "problems": [
+        "fever"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_6E284966",
+      "plant_or_material": "Betel (Piper betle)",
+      "use_category": "fetid ulcers",
+      "problems": [
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_703C2DA7",
+      "plant_or_material": "Karitt (Cucumis trigonis as printed)",
+      "use_category": "rheumatism of joints",
+      "problems": [
+        "rheumatism_joints"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_7326900C",
+      "plant_or_material": "Tamarind (Tamarindus indica)",
+      "use_category": "constipation; digestive (as written)",
+      "problems": [
+        "constipation_digestive"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_76408307",
+      "plant_or_material": "Pongiro (Erythrina indica)",
+      "use_category": "venereal swellings, tumours and open wounds (as written)",
+      "problems": [
+        "cancer_tumour",
+        "swelling",
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_8116A512",
+      "plant_or_material": "Pimpoll / peepal (Ficus religiosa)",
+      "use_category": "sterility (as written)",
+      "problems": [
+        "sterility"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_814393EC",
+      "plant_or_material": "Kumbha (tree, identification unclear)",
+      "use_category": "asthma",
+      "problems": [
+        "asthma"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_88CFC3BB",
+      "plant_or_material": "Rice cooked without salt",
+      "use_category": "colic, diarrhoea and dysentery (as written)",
+      "problems": [
+        "diarrhoea_dysentery"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_8CEE90CB",
+      "plant_or_material": "Ran-erond (Jatropha glandulifera)",
+      "use_category": "chronic ulcers",
+      "problems": [
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_8DEAF5DB",
+      "plant_or_material": "Rice (decoction)",
+      "use_category": "gastrointestinal inflammation; lung inflammation; genito-urinary and skin infections (as written)",
+      "problems": [
+        "bronchial_cough",
+        "diarrhoea_dysentery",
+        "skin_eruptions_infections",
+        "urinary"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_957738B1",
+      "plant_or_material": "Aghasta (Sesbania grandiflora) with dhutro (Datura stramonium)",
+      "use_category": "swelling (as written)",
+      "problems": [
+        "swelling"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_9D8985DB",
+      "plant_or_material": "Babulia (Acacia arabica)",
+      "use_category": "tumour heading in source (not a cancer treatment)",
+      "problems": [
+        "cancer_tumour"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_A919BDD6",
+      "plant_or_material": "Betel (Piper betle)",
+      "use_category": "bronchial catarrh, chest (as written)",
+      "problems": [
+        "bronchial_cough"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_B4DCFB32",
+      "plant_or_material": "Alangium (Alangium lamarkii)",
+      "use_category": "malaria and related diseases (as written)",
+      "problems": [
+        "malaria"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_B8ED83E8",
+      "plant_or_material": "Coconut oil",
+      "use_category": "bronchial complaints, coughs, skin complaints, burns, wounds (as written)",
+      "problems": [
+        "bronchial_cough",
+        "skin_eruptions_infections",
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_C36C9F1B",
+      "plant_or_material": "Jaggery with ginger",
+      "use_category": "expectorant (as written)",
+      "problems": [
+        "bronchial_cough"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_C60182AD",
+      "plant_or_material": "Pepper (pokllem-mirim, Piper trissicum as printed)",
+      "use_category": "toothache and cholera (as written)",
+      "problems": [
+        "cholera",
+        "toothache"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_C8FEDC04",
+      "plant_or_material": "Dhurva / dog-tooth plant (Panicum dactylum as printed)",
+      "use_category": "wounds",
+      "problems": [
+        "ulcers_wounds"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_CC443644",
+      "plant_or_material": "White hibiscus (Hibiscus rosa-sinensis)",
+      "use_category": "malaria and related diseases (as written)",
+      "problems": [
+        "malaria"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_CD75F341",
+      "plant_or_material": "Gunchiorio (plant not identified in source)",
+      "use_category": "bronchitis and pneumonia (as written)",
+      "problems": [
+        "bronchial_cough",
+        "pneumonia"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_DDB590F7",
+      "plant_or_material": "Rice flour with water",
+      "use_category": "skin inflammation: erythema, eczema, erysipelas (as written)",
+      "problems": [
+        "skin_eruptions_infections"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_E27845C3",
+      "plant_or_material": "Govardhan (bovine bezoar)",
+      "use_category": "smallpox and measles (as written)",
+      "problems": [
+        "smallpox_measles"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_E3033BA9",
+      "plant_or_material": "Santon-rukh (Alstonia scholaris)",
+      "use_category": "rheumatism of joints",
+      "problems": [
+        "rheumatism_joints"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_F488C389",
+      "plant_or_material": "Marjadvel (Ipomoea biloba)",
+      "use_category": "rheumatism of joints",
+      "problems": [
+        "rheumatism_joints"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_F69E8053",
+      "plant_or_material": "Neem / margosa (Melia azadirachta)",
+      "use_category": "scrofulous glands with pus",
+      "problems": [
+        "scrofulous_glands"
+      ]
+    },
+    {
+      "remedy_id": "REM_BOOK_FE52E5A9",
+      "plant_or_material": "Rambodd (Ficus glomerata)",
+      "use_category": "malaria and related diseases (as written)",
+      "problems": [
+        "malaria"
+      ]
+    },
+    {
+      "remedy_id": "REM_COCONUT_FROND_BATH",
+      "plant_or_material": "Cocos nucifera (coconut)",
+      "use_category": "Headache",
+      "problems": [
+        "headache_migraine"
+      ]
+    },
+    {
+      "remedy_id": "REM_COCONUT_LEAVES_MIGRAINE",
+      "plant_or_material": "Cocos nucifera (coconut)",
+      "use_category": "Migraine",
+      "problems": [
+        "headache_migraine"
+      ]
+    },
+    {
+      "remedy_id": "REM_SITAPHAL_LICE",
+      "plant_or_material": "Annona squamosa (Sitaphal / custard apple)",
+      "use_category": "Head lice",
+      "problems": [
+        "head_lice"
+      ]
+    },
+    {
+      "remedy_id": "REM_TENDER_COCONUT_HEADACHE",
+      "plant_or_material": "Cocos nucifera (tender coconut water) with sugar",
+      "use_category": "Headache",
+      "problems": [
+        "headache_migraine"
+      ]
+    }
+  ],
+  "unmapped_ids": []
+}

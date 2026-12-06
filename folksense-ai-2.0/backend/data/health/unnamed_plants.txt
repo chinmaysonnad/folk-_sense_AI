@@ -1,0 +1,36 @@
+# Plants with no common English or Hindi name in our data. Generated; do not edit by hand.
+# Add names to backend/data/health/common_names.json ("names": {"<botanical>": {"english": ..., "hindi": ...}})
+# or to the plant's entry in plants_*.json. Columns: id<TAB>local name<TAB>botanical name
+REM_BOOK_B4DCFB32	Alangium	Alangium lamarkii
+REM_SITAPHAL_LICE	Sitaphal, custard apple	Annona squamosa
+REM_BOOK_00C9CACD	Alfuli	Cassia sophera
+REM_BOOK_5FFE5B1D	Talkilo	Cassia tora
+REM_BOOK_0805AC56	Mauling	Citrus medica
+REM_BOOK_2F91BE5F	Kazudi	Clitoria ternatea
+REM_COCONUT_FROND_BATH	coconut	Cocos nucifera
+REM_COCONUT_LEAVES_MIGRAINE	coconut	Cocos nucifera
+REM_TENDER_COCONUT_HEADACHE	tender coconut water	Cocos nucifera
+REM_BOOK_703C2DA7	Karitt	Cucumis trigonis
+REM_BOOK_0A4722A5	Pumpkin, kunvallo	Cucurbita pepo
+REM_BOOK_957738B1	dhutro	Datura stramonium
+REM_BOOK_FE52E5A9	Rambodd	Ficus glomerata
+REM_BOOK_8116A512	Pimpoll, peepal	Ficus religiosa
+REM_BOOK_4DFEA529	Paripath	Fumaria vaillantii
+REM_BOOK_2918951E	Rosewood	Hibiscus populneus
+REM_BOOK_CC443644	White hibiscus	Hibiscus rosa-sinensis
+REM_BOOK_3A2A27D8	Kuddo	Holarrhena antidysenterica
+REM_BOOK_F488C389	Marjadvel	Ipomoea biloba
+REM_BOOK_8CEE90CB	Ran-erond	Jatropha glandulifera
+REM_BOOK_4392AC93	Tumbo	Leucas lanifolia
+REM_BOOK_5CFEB22D	Moringa	Moringa concanensis
+REM_BOOK_47DDE1D8	Batho	Pandanus odoratissimus
+REM_BOOK_C8FEDC04	Dhurva, dog-tooth plant	Panicum dactylum
+REM_BOOK_3312C367	Emblic myrobalan	Phyllanthus emblica
+REM_BOOK_014671C4	Betel	Piper betle
+REM_BOOK_6E284966	Betel	Piper betle
+REM_BOOK_A919BDD6	Betel	Piper betle
+REM_BOOK_C60182AD	Pepper, pokllem-mirim	Piper trissicum
+REM_BOOK_611FF085	Karanje	Pongamia glabra
+REM_BOOK_957738B1	Aghasta	Sesbania grandiflora
+REM_BOOK_7326900C	Tamarind	Tamarindus indica
+REM_BOOK_442C8301	Noruol	Viburnum foetidum

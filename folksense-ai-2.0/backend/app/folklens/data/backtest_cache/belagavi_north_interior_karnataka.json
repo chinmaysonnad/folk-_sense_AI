@@ -1,0 +1,675 @@
+{
+ "location": "Belagavi, North Interior Karnataka",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 376,
+   "hit_rate": 0.3945435466946485,
+   "baseline_hit_rate": 0.3955503672612801,
+   "ci_low": 0.3639957559115419,
+   "ci_high": 0.4259380955671218,
+   "p_value": 0.5632183908045977,
+   "p_adjusted": 0.9386973180076629,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.3955503672612801,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.3405036726128017,
+     "daily_rain_rate_outside_window": 0.337668777175986
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 43,
+    "hit_rate": 0.3524590163934426,
+    "baseline_hit_rate": 0.38159016393442624,
+    "n_years_possible": 10,
+    "ci_low": 0.27337265753669693,
+    "ci_high": 0.4405531000207167,
+    "p_value": 0.8690654672663668,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.28688524590163933,
+     "daily_rain_rate_outside_window": 0.31742738589211617
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 150,
+     "hit_rate": 0.40431266846361186,
+     "ci_low": 0.35560240958893297,
+     "ci_high": 0.45498417754212683,
+     "p_value": 0.6286856571714143,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 211,
+     "hit_rate": 0.3714788732394366,
+     "ci_low": 0.33272899222624713,
+     "ci_high": 0.4119554867531275,
+     "p_value": 0.5327336331834083,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 66,
+   "n_condition_met": 52,
+   "n_hits": 25,
+   "hit_rate": 0.4807692307692308,
+   "baseline_hit_rate": 0.49983653846153847,
+   "ci_low": 0.35104114445455514,
+   "ci_high": 0.6131431723194395,
+   "p_value": 0.823088455772114,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.49983653846153847,
+    "n_years_possible": 66,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 66,
+     "consequent_median_mm": 359.1,
+     "baseline_consequent_rate": 0.5
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 8,
+    "n_hits": 1,
+    "hit_rate": 0.125,
+    "baseline_hit_rate": 0.2011875,
+    "n_years_possible": 10,
+    "ci_low": 0.02241749145005667,
+    "ci_high": 0.4708881822128535,
+    "p_value": 0.9760119940029985,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 359.1,
+     "baseline_consequent_rate": 0.2
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 25,
+     "n_hits": 15,
+     "hit_rate": 0.6,
+     "ci_low": 0.40739457358967,
+     "ci_high": 0.7659669762225203,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 28,
+     "n_hits": 9,
+     "hit_rate": 0.32142857142857145,
+     "ci_low": 0.1793324692249496,
+     "ci_high": 0.5066115681914238,
+     "p_value": 0.9205397301349325,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 383,
+   "hit_rate": 0.4023109243697479,
+   "baseline_hit_rate": 0.3958923319327731,
+   "ci_low": 0.37161441451613264,
+   "ci_high": 0.43379264511331195,
+   "p_value": 0.26486756621689156,
+   "p_adjusted": 0.6621689155422289,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.3958923319327731,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.3476890756302521,
+     "daily_rain_rate_outside_window": 0.33714721586575136
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 49,
+    "hit_rate": 0.3983739837398374,
+    "baseline_hit_rate": 0.3789959349593496,
+    "n_years_possible": 10,
+    "ci_low": 0.31619881954425927,
+    "ci_high": 0.4867047402820232,
+    "p_value": 0.30484757621189407,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.3252032520325203,
+     "daily_rain_rate_outside_window": 0.31465005931198103
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 154,
+     "hit_rate": 0.41509433962264153,
+     "ci_low": 0.3660752573837625,
+     "ci_high": 0.4658536861268963,
+     "p_value": 0.36731634182908546,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 213,
+     "hit_rate": 0.375,
+     "ci_low": 0.33615135350657754,
+     "ci_high": 0.4155280712541841,
+     "p_value": 0.4512743628185907,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 47,
+   "n_hits": 0,
+   "hit_rate": 0.0,
+   "baseline_hit_rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.07555760416399632,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 4,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 17,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.1843181350088518,
+     "p_value": 1.0,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 26,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.1287289218592153,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Belagavi, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 15.8497,
+   "lon": 74.4977,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 71,
+   "hit_rate": 0.922077922077922,
+   "baseline_hit_rate": 0.6151233766233767,
+   "ci_low": 0.8402438428027608,
+   "ci_high": 0.9637990449458338,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.002498750624687656,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.6151233766233767,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 0.5928499999999999,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": 0.005997001499250375,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 41,
+     "hit_rate": 0.8913043478260869,
+     "ci_low": 0.7696217135574916,
+     "ci_high": 0.9526685414190106,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.851919+00:00"
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "IND_ADRA_NEXT3",
+    "name": "Rain in Adra nakshatra predicts rain in next three nakshatras",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "If it rains during Adra (Ardra) nakshatra, it will rain during the following three nakshatras: Punarvasu, Pushya, and Ashlesha.",
+    "rule_json": {
+      "type": "nakshatra_sequence",
+      "antecedent": {
+        "nakshatra": "Adra",
+        "condition": "any_rain_day",
+        "min_rain_days": 1
+      },
+      "consequent": {
+        "nakshatras": ["Punarvasu", "Pushya", "Ashlesha"],
+        "condition": "all_have_rain_day",
+        "min_rain_days_each": 1
+      }
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "Test uses solar nakshatra (sun longitude, Lahiri sidereal) and daily precipitation archive (>= configured rain_day_threshold_mm)."
+  },
+  {
+    "id": "IND_PUNARVASU_PUSHYA",
+    "name": "Rain in Punarvasu nakshatra predicts rain in Pushya",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "If it rains during Punarvasu nakshatra, it will rain during Pushya nakshatra.",
+    "rule_json": {
+      "type": "nakshatra_sequence",
+      "antecedent": {
+        "nakshatra": "Punarvasu",
+        "condition": "any_rain_day",
+        "min_rain_days": 1
+      },
+      "consequent": {
+        "nakshatras": ["Pushya"],
+        "condition": "all_have_rain_day",
+        "min_rain_days_each": 1
+      }
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "Test uses solar nakshatra (sun longitude, Lahiri sidereal) and daily precipitation archive."
+  },
+  {
+    "id": "IND_ROHINI_72",
+    "name": "Rain at start of Rohini predicts 72 dry days",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "Rain accompanied by lightning and thunder at the start of Rohini nakshatra indicates no rain for the next 72 days.",
+    "rule_json": {
+      "type": "nakshatra_dry_spell",
+      "antecedent": {
+        "nakshatra": "Rohini",
+        "start_days": 3,
+        "condition": "rain_day_at_start",
+        "requires_lightning_thunder_in_belief": true
+      },
+      "consequent": {
+        "dry_days_following": 72,
+        "condition": "no_rain_days"
+      }
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "Condition is rare. Daily precipitation archives do not contain lightning/thunder observations, so archive backtesting evaluates rain at the start of Rohini (first 3 days) as a precipitation proxy."
+  },
+  {
+    "id": "IND_ASHADH_2_5",
+    "name": "Rain on Ashadh 2nd and 5th days predicts wetter late Ashadh / early Shravan",
+    "category": "tithi",
+    "entry_kind": "indicator",
+    "belief_text": "Rain on the 2nd and 5th day of Ashadh indicates more rain in the 2nd fortnight of Ashadh and 1st fortnight of Shravan.",
+    "rule_json": {
+      "type": "lunar_tithi_fortnight",
+      "lunar_calendar": "amanta",
+      "antecedent": {
+        "lunar_month": "Ashadh",
+        "paksha": "Shukla",
+        "tithis": [2, 5],
+        "condition": "rain_on_both_tithis"
+      },
+      "consequent": {
+        "windows": [
+          {"lunar_month": "Ashadh", "paksha": "Krishna"},
+          {"lunar_month": "Shravan", "paksha": "Shukla"}
+        ],
+        "condition": "above_historical_median_rainfall"
+      }
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "Uses Amanta lunar months (standard in Gujarat/Saurashtra). Antecedent checks Shukla Dwitiya (2) and Panchami (5) of Ashadh; consequent compares total rainfall across Ashadh Krishna Paksha + Shravan Shukla Paksha against the historical median for that combined fortnight window."
+  },
+  {
+    "id": "IND_AMALTAS_45",
+    "name": "Amaltas (Cassia fistula) flowering ~45 days before monsoon onset",
+    "category": "phenology",
+    "entry_kind": "indicator",
+    "belief_text": "Golden Shower tree (Cassia fistula / Amaltas) flowers approximately 45 days before the onset of the monsoon.",
+    "rule_json": {
+      "type": "phenology_lead_time",
+      "species": "Cassia fistula",
+      "lead_days_approx": 45,
+      "source_data": {
+        "table_years": "1996-2003",
+        "citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+        "observations": [],
+        "transcription_status": "not_yet_transcribed"
+      }
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Not testable from weather archive alone because flowering dates are required. The paper's 1996-2003 table is the only seed source reference; individual table rows are not yet transcribed."
+  },
+  {
+    "id": "IND_HOLI_WIND",
+    "name": "Wind direction on Holi predicts season rainfall",
+    "category": "wind",
+    "entry_kind": "indicator",
+    "belief_text": "Wind direction observed on Holi indicates the character of the upcoming monsoon season rainfall.",
+    "rule_json": {
+      "type": "festival_wind_observation",
+      "festival": "Holi",
+      "lunar_month": "Phalguna",
+      "paksha": "Shukla",
+      "tithi": 15,
+      "requires_farmer_observation": true
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Needs farmer-reported local wind direction observations on Holi; not testable from precipitation archive alone."
+  },
+  {
+    "id": "IND_AKSHAYA_WIND",
+    "name": "Wind direction on Akshaya Tritiya predicts season rainfall",
+    "category": "wind",
+    "entry_kind": "indicator",
+    "belief_text": "Wind direction observed on Akshaya Tritiya indicates the character of the upcoming monsoon season rainfall.",
+    "rule_json": {
+      "type": "festival_wind_observation",
+      "festival": "Akshaya Tritiya",
+      "lunar_month": "Vaishakha",
+      "paksha": "Shukla",
+      "tithi": 3,
+      "requires_farmer_observation": true
+    },
+    "region": "saurashtra",
+    "region_origin": "Saurashtra, Gujarat",
+    "source_citation": "Kanani, \"Validation of Traditional Meteorological Principles in Saurashtra\", Gujarat Agricultural University",
+    "source_url": "https://www.millenniumassessment.org/documents/bridging/papers/kanani.pr.pdf",
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Needs farmer-reported local wind direction observations on Akshaya Tritiya; not testable from precipitation archive alone."
+  },
+  {
+    "id": "CRIDA_BIO_PLACEHOLDER",
+    "name": "CRIDA bio-indicators placeholder group",
+    "category": "phenology",
+    "entry_kind": "indicator",
+    "belief_text": "Placeholder row group for biological and ecological rain forecasting indicators documented by CRIDA in Andhra Pradesh.",
+    "rule_json": {
+      "type": "placeholder_group",
+      "group": "crida_bio_indicators",
+      "placeholder": true
+    },
+    "region": "andhra_pradesh",
+    "region_origin": "Andhra Pradesh",
+    "source_citation": "CRIDA, \"Indigenous Rain Forecasting in Andhra Pradesh\" (2008)",
+    "source_url": null,
+    "source_type": "institutional_report",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Placeholder group awaiting individual indicator entries from the CRIDA 2008 publication."
+  },
+  {
+    "id": "IND_AMAVASYA_RAIN",
+    "name": "Rain on or within N days of Amavasya (New Moon)",
+    "category": "tithi",
+    "entry_kind": "indicator",
+    "belief_text": "Rain tends to occur on or within N days of Amavasya (new moon).",
+    "rule_json": {
+      "type": "moon_phase_rain",
+      "phase": "new_moon",
+      "tithi_target": 30,
+      "window_days_param": "MOON_PHASE_WINDOW_DAYS"
+    },
+    "region": "national",
+    "region_origin": "India (farmer-reported)",
+    "source_citation": "Farmer-reported tradition (no published source located)",
+    "source_url": null,
+    "source_type": "farmer_reported",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "No published source located; stored with source_type='farmer_reported' and evidence_label='not_yet_tested'. Archive test compares rain-day occurrence within +/- N days of new moon."
+  },
+  {
+    "id": "IND_PURNIMA_RAIN",
+    "name": "Rain on or within N days of Purnima (Full Moon)",
+    "category": "tithi",
+    "entry_kind": "indicator",
+    "belief_text": "Rain tends to occur on or within N days of Purnima (full moon).",
+    "rule_json": {
+      "type": "moon_phase_rain",
+      "phase": "full_moon",
+      "tithi_target": 15,
+      "window_days_param": "MOON_PHASE_WINDOW_DAYS"
+    },
+    "region": "national",
+    "region_origin": "India (farmer-reported)",
+    "source_citation": "Farmer-reported tradition (no published source located)",
+    "source_url": null,
+    "source_type": "farmer_reported",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "No published source located; stored with source_type='farmer_reported' and evidence_label='not_yet_tested'. Archive test compares rain-day occurrence within +/- N days of full moon."
+  },
+  {
+    "id": "IND_MALE_NAKSHATRA_SEQUENCE",
+    "name": "Malnad monsoon runs in nakshatra-named rain phases",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "In Malnad, the monsoon is understood to progress through distinct nakshatra-named rain phases (male).",
+    "rule_json": {
+      "type": "nakshatra_monsoon_framework",
+      "requires_phase_specific_rules": true
+    },
+    "region": "malnad",
+    "region_origin": "Malnad, Karnataka",
+    "source_citation": "Deccan Herald, \"Malnad: The land that lives by rain, shaped by monsoon wisdom\" (unverified: site blocks automated access)",
+    "source_url": null,
+    "source_type": "news_feature",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "General seasonal calendar belief from Malnad; citation date unverified (site blocks automated access)."
+  },
+  {
+    "id": "IND_MAGHA_HUBBA_NORMAL",
+    "name": "Normal Magha and Hubba rains prevent summer water shortage",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "If Magha and Hubba rains are normal, there will be no water shortage during the following summer.",
+    "rule_json": {
+      "type": "nakshatra_water_adequacy",
+      "nakshatras": [
+        {
+          "nakshatra_name_kannada": "Magha",
+          "nakshatra_standard": "Magha"
+        },
+        {
+          "nakshatra_name_kannada": "Hubba",
+          "nakshatra_standard": "TODO_confirm"
+        }
+      ],
+      "consequent": "no_summer_water_shortage"
+    },
+    "region": "malnad",
+    "region_origin": "Malnad, Karnataka",
+    "source_citation": "Deccan Herald, \"Malnad: The land that lives by rain, shaped by monsoon wisdom\" (unverified: site blocks automated access)",
+    "source_url": null,
+    "source_type": "news_feature",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Hubba's standard nakshatra mapping is unconfirmed (nakshatra_name_kannada='Hubba', nakshatra_standard='TODO_confirm'); kept testable_from_archive=false until confirmed. Better India lists Pubba between Magha and Uttara, so Hubba may be Purva Phalguni; unconfirmed."
+  },
+  {
+    "id": "IND_UTTARA_RAIN_RELIABLE",
+    "name": "Uttara rain (~13-26 Sep) almost always occurs",
+    "category": "nakshatra",
+    "entry_kind": "indicator",
+    "belief_text": "Rain during Uttara nakshatra (~13-26 September) almost always occurs.",
+    "rule_json": {
+      "type": "nakshatra_occurrence",
+      "nakshatra": "Uttara Phalguni",
+      "approx_window": "Sep 13-26",
+      "condition": "any_rain_day",
+      "min_rain_days": 1
+    },
+    "region": "malnad",
+    "region_origin": "Malnad / Western Ghats",
+    "source_citation": "Amulya B (13 Jul 2017), \"No Fishing, Stars That Bring Rain & Other Legends Around the Breathtaking Monsoons in Western Ghats\", The Better India",
+    "source_url": "https://thebetterindia.com/108306/monsoons-western-ghats-stories-beliefs-rains-nature/",
+    "source_type": "news_feature",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": true,
+    "notes": "Evaluates occurrence of at least one rainy day during solar Uttara Phalguni nakshatra (~13-26 Sep) in historical precipitation archives."
+  },
+  {
+    "id": "IND_MRIGASHIRA_ARDRA_DELAY_RAGI",
+    "name": "Delayed Mrigashira/Ardra rain triggers shift to short-duration crops",
+    "category": "nakshatra",
+    "entry_kind": "decision_rule",
+    "belief_text": "When Mrigashira or Ardra rains are delayed, farmers shift from long-duration ragi varieties to short-duration crops.",
+    "rule_json": {
+      "type": "decision_rule",
+      "trigger_nakshatras": ["Mrigashira", "Adra"],
+      "trigger_condition": "delayed_rain",
+      "crop_context": "ragi",
+      "recommended_adaptation": "shift_to_short_duration_crops"
+    },
+    "region": "south_interior",
+    "region_origin": "Tumakuru, South Interior Karnataka",
+    "source_citation": "Harshita Kale (22 Nov 2025), \"Decoding ragi's cropping conditions: How farmers study soil, rains and temperature\", Akshaya Kalpa / Good Food Movement",
+    "source_url": null,
+    "source_type": "news_feature",
+    "source_quality": "secondary_report",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Stored as a farmer decision_rule (entry_kind='decision_rule'), not a backtestable rain prediction indicator."
+  },
+  {
+    "id": "IND_RED_SKY_NO_RAIN",
+    "name": "Red sky or clouds indicate no rain",
+    "category": "rainfall",
+    "entry_kind": "indicator",
+    "belief_text": "Reddish sky or clouds indicate that rain will not occur.",
+    "rule_json": {
+      "type": "observation_sky",
+      "observation": "red_sky_or_clouds",
+      "prediction": "no_rain",
+      "requires_field_observation": true
+    },
+    "region": "wayanad_kerala",
+    "region_origin": "Wayanad, Kerala",
+    "source_citation": "Anju & Bonny, Indian Journal of Traditional Knowledge (IJTK) 18(3), 2019",
+    "source_url": null,
+    "source_type": "peer_reviewed",
+    "source_quality": "primary_study",
+    "evidence_label": "not_yet_tested",
+    "testable_from_archive": false,
+    "notes": "Visual sky/cloud observation-based indicator; not testable from daily precipitation archive alone."
+  }
+]

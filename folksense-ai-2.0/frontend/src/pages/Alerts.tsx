@@ -13,7 +13,7 @@ import {
 } from "../components/ui";
 import api from "../lib/api";
 import { fmtDateShort, fmtRange, num, pct, sourceLabel } from "../lib/format";
-import { SEVERITY_LABEL } from "../lib/i18n";
+import { severityLabel, useI18n } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 const SEVERITY_TONE: Record<string, string> = {
@@ -24,6 +24,7 @@ const SEVERITY_TONE: Record<string, string> = {
 
 export default function Alerts() {
   const { farmer } = useStore();
+  const { t, lang } = useI18n();
   const toast = useToast();
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -89,42 +90,43 @@ export default function Alerts() {
     <div className="stack" style={{ gap: 18 }}>
       <div className="row-between">
         <div>
-          <h1>Farm alerts</h1>
+          <h1>{t("Farm alerts")}</h1>
           <div className="small muted">
-            Each alert names its primary source and keeps official forecasts apart from folk
-            evidence.
+            {t(
+              "Each alert names its primary source and keeps official forecasts apart from folk evidence.",
+            )}
           </div>
         </div>
         <div className="row">
           <button className="btn" onClick={refresh} disabled={busy === "refresh"}>
-            {busy === "refresh" ? <span className="spinner" /> : "↻"} Re-run alert rules
+            {busy === "refresh" ? <span className="spinner" /> : "↻"} {t("Re-run alert rules")}
           </button>
-          <Link className="btn btn-primary" to="/observe">
-            Report what happened
+          <Link className="btn btn-primary" to="/ask">
+            💬 {t("Ask FolkSense")}
           </Link>
         </div>
       </div>
 
       <Banner kind="info">
-        <strong>Source legend.</strong> {data.data?.legend?.official_forecast ?? ""} ·{" "}
+        <strong>{t("Source legend.")}</strong> {data.data?.legend?.official_forecast ?? ""} ·{" "}
         {data.data?.legend?.model_forecast ?? ""} · {data.data?.legend?.folk_evidence ?? ""}
       </Banner>
 
       <div className="grid grid-4">
         <div className="stat">
-          <div className="stat-label">All alerts</div>
+          <div className="stat-label">{t("All alerts")}</div>
           <div className="stat-value">{alerts.length}</div>
         </div>
         <div className="stat">
-          <div className="stat-label">High</div>
+          <div className="stat-label">{t("High")}</div>
           <div className="stat-value">{data.data?.by_severity?.high ?? 0}</div>
         </div>
         <div className="stat">
-          <div className="stat-label">Medium</div>
+          <div className="stat-label">{t("Medium")}</div>
           <div className="stat-value">{data.data?.by_severity?.medium ?? 0}</div>
         </div>
         <div className="stat">
-          <div className="stat-label">Unread</div>
+          <div className="stat-label">{t("Unread")}</div>
           <div className="stat-value">{data.data?.unread ?? 0}</div>
         </div>
       </div>
@@ -134,28 +136,33 @@ export default function Alerts() {
           value={filter}
           onChange={setFilter}
           items={[
-            { value: "all", label: `All (${alerts.length})` },
+            { value: "all", label: `${t("All")} (${alerts.length})` },
             {
               value: "high",
-              label: `High (${alerts.filter((a: any) => a.severity === "high").length})`,
+              label: `${t("High")} (${alerts.filter((a: any) => a.severity === "high").length})`,
             },
             {
               value: "medium",
-              label: `Medium (${alerts.filter((a: any) => a.severity === "medium").length})`,
+              label: `${t("Medium")} (${
+                alerts.filter((a: any) => a.severity === "medium").length
+              })`,
             },
-            { value: "low", label: `Low (${alerts.filter((a: any) => a.severity === "low").length})` },
+            {
+              value: "low",
+              label: `${t("Low")} (${alerts.filter((a: any) => a.severity === "low").length})`,
+            },
           ]}
         />
         <span className="spacer" />
         <span className="tiny muted">Generated {data.data?.generated_at ? "just now" : ""}</span>
       </div>
 
-      {data.loading && <Spinner label="Loading alerts…" />}
+      {data.loading && <Spinner label={t("Loading alerts…")} />}
       {data.error && <Banner kind="error">{data.error}</Banner>}
 
       {!data.loading && filtered.length === 0 && (
         <Card>
-          <Empty title="No alerts in this view">
+          <Empty title={t("No alerts in this view")}>
             Alerts appear only when a configured rule is met by the current forecast, verified
             records or crop stage.
           </Empty>
@@ -180,9 +187,11 @@ export default function Alerts() {
               <div className="row-between" style={{ alignItems: "flex-start" }}>
                 <div>
                   <div className="row" style={{ gap: 6, marginBottom: 6 }}>
-                    <Badge tone={SEVERITY_TONE[alert.severity]}>{SEVERITY_LABEL[alert.severity]}</Badge>
+                    <Badge tone={SEVERITY_TONE[alert.severity]}>
+                      {severityLabel(lang, alert.severity)}
+                    </Badge>
                     <Provenance source={alert.primary_source} />
-                    {!alert.viewed && <Badge tone="badge-blue">new</Badge>}
+                    {!alert.viewed && <Badge tone="badge-blue">{t("new")}</Badge>}
                     <span className="tiny muted">
                       {alert.crop_name} {alert.crop_variety ? `· ${alert.crop_variety}` : ""}
                     </span>
@@ -194,7 +203,7 @@ export default function Alerts() {
                   </div>
                 </div>
                 <button className="btn btn-sm" onClick={() => toggle(alert)}>
-                  {open ? "Close" : "Details"}
+                  {open ? t("Close") : t("Details")}
                 </button>
               </div>
 
@@ -214,10 +223,10 @@ export default function Alerts() {
                         <table className="table">
                           <thead>
                             <tr>
-                              <th>Date</th>
-                              <th>Rain</th>
-                              <th>Chance</th>
-                              <th>Max °C</th>
+                              <th>{t("Date")}</th>
+                              <th>{t("Rain")}</th>
+                              <th>{t("Chance")}</th>
+                              <th>{t("Max °C")}</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -258,7 +267,7 @@ export default function Alerts() {
                     </div>
 
                     <div className="source-box">
-                      <h4>Folk indicator evidence · supporting context only</h4>
+                      <h4>{t("Folk indicator evidence · supporting context only")}</h4>
                       {folk.length === 0 && (
                         <div className="small muted">
                           No local indicator has enough evaluated evidence for this zone yet.
@@ -296,7 +305,7 @@ export default function Alerts() {
 
                       {pests && (
                         <div style={{ marginTop: 10 }}>
-                          <div className="label">Verified pest records</div>
+                          <div className="label">{t("Verified pest records")}</div>
                           {(pests.records ?? []).map((p: any) => (
                             <div className="tiny" key={`${p.pest_name}-${p.observed_on}`}>
                               {p.pest_name} · {p.severity} · {fmtDateShort(p.observed_on)} ·{" "}
@@ -312,21 +321,21 @@ export default function Alerts() {
                   </div>
 
                   <div className="source-box">
-                    <h4>Was this useful? Tell us what happened</h4>
+                    <h4>{t("Was this useful? Tell us what happened")}</h4>
                     <div className="row" style={{ marginBottom: 8 }}>
                       <button
                         className="btn btn-sm"
                         disabled={busy === alert.id}
                         onClick={() => sendFeedback(alert.id, true)}
                       >
-                        👍 Useful
+                        👍 {t("Useful")}
                       </button>
                       <button
                         className="btn btn-sm"
                         disabled={busy === alert.id}
                         onClick={() => sendFeedback(alert.id, false)}
                       >
-                        👎 Not useful
+                        👎 {t("Not useful")}
                       </button>
                       <select
                         className="input input-sm"
@@ -339,15 +348,15 @@ export default function Alerts() {
                           }))
                         }
                       >
-                        <option value="">Outcome in the field…</option>
-                        <option value="event_occurred">The event happened</option>
-                        <option value="no_event">It did not happen</option>
-                        <option value="unsure">Not sure</option>
+                        <option value="">{t("Outcome in the field…")}</option>
+                        <option value="event_occurred">{t("The event happened")}</option>
+                        <option value="no_event">{t("It did not happen")}</option>
+                        <option value="unsure">{t("Not sure")}</option>
                       </select>
                     </div>
                     <textarea
                       className="input"
-                      placeholder="What actually happened in the field? (optional)"
+                      placeholder={t("What actually happened in the field? (optional)")}
                       value={fb.field_report ?? ""}
                       onChange={(e) =>
                         setFeedback((prev) => ({
@@ -362,12 +371,12 @@ export default function Alerts() {
                       disabled={busy === alert.id}
                       onClick={() => sendFeedback(alert.id, fb.useful ?? null)}
                     >
-                      {busy === alert.id ? <span className="spinner" /> : "Save feedback"}
+                      {busy === alert.id ? <span className="spinner" /> : t("Save feedback")}
                     </button>
 
                     {(alert.feedback ?? []).length > 0 && (
                       <div style={{ marginTop: 10 }}>
-                        <div className="label">Previous feedback</div>
+                        <div className="label">{t("Previous feedback")}</div>
                         {alert.feedback.map((f: any) => (
                           <div className="tiny muted" key={f.id}>
                             {f.useful === true ? "useful" : f.useful === false ? "not useful" : "feedback"}

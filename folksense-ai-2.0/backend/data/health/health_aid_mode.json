@@ -1,0 +1,57 @@
+{
+  "reviewed": false,
+  "note": "Added by the team, not from the source tables. Must be reviewed by a pharmacist or Ayurveda doctor.",
+  "kitchen_level_plants": ["elaichi", "dhaniya", "tulsi", "dalchini", "bael"],
+  "kitchen_level_note": "Offered in no-aid mode even in pregnancy, but only as ordinary food-level use. No concentrated preparations.",
+  "no_aid_red_flags": {
+    "persistent_vomiting": {
+      "when": "vomiting or nausea lasting more than 2 days, or unable to keep fluids down",
+      "message": "This needs medical care. Plants will not be enough. Please get to the nearest health centre or hospital as soon as you can, or ask an ASHA worker. Call 108 if you cannot travel. 108 works from anywhere."
+    },
+    "pregnancy_vomiting": {
+      "when": "pregnant or breastfeeding with vomiting lasting more than 1 day",
+      "message": "Vomiting in pregnancy for more than a day can quickly cause dehydration. Please get medical care today if you can."
+    },
+    "dehydration_signs": ["very little urine", "very dark urine", "dizziness", "very dry mouth", "sunken eyes", "fast heartbeat", "extreme weakness"]
+  },
+  "home_rehydration": {
+    "source": "WHO/UNICEF home rehydration recipe (team to verify)",
+    "text": "Mix 6 level teaspoons of sugar and half a level teaspoon of salt in 1 litre of clean, boiled and cooled water. Take small sips often. Make a fresh batch each day. Do not add extra salt or sugar.",
+    "text_hi": "1 लीटर साफ़, उबालकर ठंडा किए पानी में 6 समतल छोटे चम्मच चीनी और 1/2 समतल छोटा चम्मच नमक मिलाएँ। थोड़ी-थोड़ी देर में छोटे घूँट लें। हर दिन नया घोल बनाएँ। अधिक नमक या चीनी न डालें।",
+    "text_kn": "1 ಲೀಟರ್ ಶುದ್ಧ, ಕುದಿಸಿ ತಣ್ಣಗಾಗಿಸಿದ ನೀರಿನಲ್ಲಿ 6 ಸಮತಟ್ಟಾದ ಟೀ ಚಮಚ ಸಕ್ಕರೆ ಮತ್ತು 1/2 ಸಮತಟ್ಟಾದ ಟೀ ಚಮಚ ಉಪ್ಪು ಬೆರೆಸಿ. ಆಗಾಗ ಸಣ್ಣ ಗುಟುಕುಗಳಲ್ಲಿ ಕುಡಿಯಿರಿ. ಪ್ರತಿದಿನ ಹೊಸದಾಗಿ ತಯಾರಿಸಿ. ಹೆಚ್ಚುವರಿ ಉಪ್ಪು ಅಥವಾ ಸಕ್ಕರೆ ಸೇರಿಸಬೇಡಿ.",
+    "translations_reviewed": false,
+    "use_for": ["vomiting", "diarrhoea", "dehydration"],
+    "not_for": ["baby under 1 year", "person who cannot swallow"]
+  },
+  "medicine_aliases": {
+    "pan d": {"generic": "pantoprazole + domperidone", "class": "acid_antiemetic"},
+    "pan 40": {"generic": "pantoprazole", "class": "acid_antiemetic"},
+    "pantocid": {"generic": "pantoprazole", "class": "acid_antiemetic"},
+    "pantop": {"generic": "pantoprazole", "class": "acid_antiemetic"},
+    "omez": {"generic": "omeprazole", "class": "acid_antiemetic"},
+    "rantac": {"generic": "ranitidine", "class": "acid_antiemetic"},
+    "domstal": {"generic": "domperidone", "class": "acid_antiemetic"},
+    "ondem": {"generic": "ondansetron", "class": "acid_antiemetic"},
+    "emeset": {"generic": "ondansetron", "class": "acid_antiemetic"},
+    "zofer": {"generic": "ondansetron", "class": "acid_antiemetic"},
+    "vomikind": {"generic": "ondansetron", "class": "acid_antiemetic"},
+    "combiflam": {"generic": "ibuprofen + paracetamol", "class": "nsaid"},
+    "brufen": {"generic": "ibuprofen", "class": "nsaid"},
+    "voveran": {"generic": "diclofenac", "class": "nsaid"},
+    "azithral": {"generic": "azithromycin", "class": "antibiotic"},
+    "augmentin": {"generic": "amoxicillin + clavulanate", "class": "antibiotic"},
+    "ciplox": {"generic": "ciprofloxacin", "class": "antibiotic"},
+    "glycomet": {"generic": "metformin", "class": "diabetes"},
+    "amlokind": {"generic": "amlodipine", "class": "blood_pressure"},
+    "telma": {"generic": "telmisartan", "class": "blood_pressure"},
+    "ecosprin": {"generic": "aspirin", "class": "blood_thinner"},
+    "clopitab": {"generic": "clopidogrel", "class": "blood_thinner"}
+  },
+  "extra_class_rules": {
+    "acid_antiemetic": {
+      "herb_exclusions": ["mulethi", "senna", "amaltas"],
+      "note": "Some of these tablets affect heart rhythm and salt balance, so avoid herbs that also do."
+    },
+    "antibiotic": {"herb_exclusions": [], "note": "No known herb restrictions in our data, but tell a pharmacist before adding any herb."}
+  }
+}

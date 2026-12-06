@@ -1,0 +1,28 @@
+{
+  "reviewed": false,
+  "note": "Starter list. Must be reviewed and extended by a pharmacist. Information only: no doses, no prescription medicines, no antibiotics, no steroids.",
+  "items": [
+    {
+      "id": "paracetamol",
+      "name": "Paracetamol",
+      "for": ["fever","headache","body ache","mild pain"],
+      "adults_only": true,
+      "exclude_if_allergy": ["paracetamol","acetaminophen"],
+      "exclude_if_condition": ["liver disease","hepatitis","jaundice","heavy alcohol use"],
+      "exclude_if_taking": ["paracetamol"],
+      "refer_pharmacist_if_taking_class": ["blood_thinner"],
+      "note": "Check the pack for the dose and the maximum in 24 hours. Many cold and flu tablets already contain paracetamol, so do not combine them."
+    },
+    {
+      "id": "ors",
+      "name": "Oral rehydration salts (ORS)",
+      "for": ["diarrhoea","vomiting","dehydration"],
+      "adults_only": false,
+      "exclude_if_allergy": [],
+      "exclude_if_condition": [],
+      "exclude_if_taking": [],
+      "refer_pharmacist_if_taking_class": [],
+      "note": "Replaces fluids and salts lost. Mix and take exactly as the packet says. See a doctor if it lasts more than 2 days, there is blood, or for a child or an elder."
+    }
+  ]
+}

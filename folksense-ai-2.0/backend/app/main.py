@@ -15,7 +15,7 @@ from . import worker
 from .config import settings
 from .database import SessionLocal, init_db
 from .routers import auth as auth_router
-from .routers import crops, farmers, insights, observations
+from .routers import admin, crops, farmers, folklens, health_chat, insights, observations, sign_observations
 from .seed import bootstrap
 from .services import auth as auth_service
 
@@ -32,6 +32,14 @@ FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "di
 async def lifespan(app: FastAPI):
     init_db()
     logger.info("database ready (%s)", settings.sqlalchemy_url.split("://")[0])
+    # Asking for Supabase without its keys must not silently fall back to the
+    # built-in password store.
+    if (settings.auth_provider or "").strip().lower() == "supabase" and not settings.supabase_auth_enabled:
+        raise RuntimeError(
+            "AUTH_PROVIDER=supabase needs both SUPABASE_URL and SUPABASE_ANON_KEY "
+            "in backend/.env."
+        )
+    logger.info("auth provider: %s", settings.auth_provider_name)
 
     if settings.auto_seed:
         db = SessionLocal()
@@ -42,6 +50,35 @@ async def lifespan(app: FastAPI):
             logger.exception("bootstrap failed: %s", exc)
         finally:
             db.close()
+
+    # Belief check catalogue (separate SQLite file built from seed data).
+    try:
+        from .folklens import service as folklens_service
+
+        folklens_service.ensure_catalog()
+    except Exception as exc:  # noqa: BLE001 - the rest of the app must still start
+        logger.exception("FolkLens catalogue setup failed: %s", exc)
+
+    # Human-health plant catalogue (backend/data/health/plants_*.json).
+    try:
+        from .services import health_plants
+
+        db = SessionLocal()
+        try:
+            health_plants.ensure_loaded(db)
+        finally:
+            db.close()
+    except Exception as exc:  # noqa: BLE001 - the rest of the app must still start
+        logger.warning("health plant catalogue not loaded: %s", exc.__class__.__name__)
+
+    # Plants with no common English / Hindi name -> backend/data/health/unnamed_plants.txt
+    try:
+        from .folklens import service as folklens_service
+        from .services import plant_names
+
+        plant_names.write_unnamed_report(folklens_service.all_remedies())
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("unnamed plant report not written: %s", exc.__class__.__name__)
 
     if settings.worker_enabled:
         worker.start_scheduler()
@@ -113,7 +150,11 @@ app.include_router(auth_router.router)
 app.include_router(farmers.router)
 app.include_router(crops.router)
 app.include_router(observations.router)
+app.include_router(sign_observations.router)
 app.include_router(insights.router)
+app.include_router(folklens.router)
+app.include_router(admin.router)
+app.include_router(health_chat.router)
 
 
 @app.exception_handler(ValueError)

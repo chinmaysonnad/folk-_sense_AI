@@ -11,11 +11,12 @@ import {
 } from "../components/ui";
 import api from "../lib/api";
 import { fmtDateTime, num } from "../lib/format";
-import { LANGUAGE_OPTIONS } from "../lib/i18n";
+import { LANGUAGE_OPTIONS, useI18n, type Lang } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 export default function Profile() {
   const { farmer, farmers, setFarmer, meta, reloadFarmers } = useStore();
+  const { t, lang, setLang } = useI18n();
   const toast = useToast();
   const [form, setForm] = useState({
     name: "",
@@ -46,6 +47,25 @@ export default function Profile() {
   }, [farmer.id]);
 
   const update = (key: string, value: any) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  /** Applying a language saves it to the profile so every screen follows it. */
+  const changeLanguage = async (code: string) => {
+    update("language", code);
+    setLang(code as Lang);
+    setError(null);
+    try {
+      const res = await api.updateFarmer(farmer.id, { language: code });
+      await reloadFarmers();
+      setFarmer(res.farmer);
+      setLang((res.farmer?.language ?? code) as Lang);
+      toast(t("The whole website is now in {language}", { language: labelFor(code) }));
+    } catch (err: any) {
+      setError(err?.detail || "Could not change the language");
+    }
+  };
+
+  const labelFor = (code: string) =>
+    LANGUAGE_OPTIONS.find((option) => option.code === code)?.native ?? code;
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -101,18 +121,47 @@ export default function Profile() {
     <div className="stack" style={{ gap: 18 }}>
       <div className="row-between">
         <div>
-          <h1>Profile & system</h1>
+          <h1>{t("Profile & system")}</h1>
           <div className="small muted">
             Farmer ID {farmer.farmer_code} · {farmer.region}
           </div>
         </div>
         <Link className="btn" to="/onboarding">
-          + New farmer profile
+          + {t("New farmer profile")}
         </Link>
       </div>
 
+      <Card
+        title={t("Website language")}
+        sub={t("Changing the language updates the whole website.")}
+      >
+        {error && (
+          <div style={{ marginBottom: 12 }}>
+            <Banner kind="error">{error}</Banner>
+          </div>
+        )}
+        <div className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+          {LANGUAGE_OPTIONS.map((option) => (
+            <button
+              key={option.code}
+              type="button"
+              className={`btn ${lang === option.code ? "btn-primary" : ""}`}
+              onClick={() => changeLanguage(option.code)}
+            >
+              {option.native}
+              <span className="tiny muted" style={{ marginLeft: 6 }}>
+                {option.label}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="tiny muted" style={{ marginTop: 10 }}>
+          {t("Applies to every screen immediately and is saved to your profile.")}
+        </div>
+      </Card>
+
       <div className="split">
-        <Card title="Farmer profile" sub="Language controls the interface labels and voice recognition.">
+        <Card title={t("Farmer profile")} sub={t("Language controls the interface labels and voice recognition.")}>
           {error && (
             <div style={{ marginBottom: 12 }}>
               <Banner kind="error">{error}</Banner>
@@ -120,11 +169,11 @@ export default function Profile() {
           )}
           <form onSubmit={save}>
             <div className="grid grid-2">
-              <Field label="Name or farmer ID">
+              <Field label={t("Name or farmer ID")}>
                 <input value={form.name} onChange={(e) => update("name", e.target.value)} />
               </Field>
-              <Field label="Preferred language">
-                <select value={form.language} onChange={(e) => update("language", e.target.value)}>
+              <Field label={t("Website language")}>
+                <select value={form.language} onChange={(e) => changeLanguage(e.target.value)}>
                   {LANGUAGE_OPTIONS.map((l) => (
                     <option key={l.code} value={l.code}>
                       {l.label}
@@ -132,10 +181,10 @@ export default function Profile() {
                   ))}
                 </select>
               </Field>
-              <Field label="Village">
+              <Field label={t("Village")}>
                 <input value={form.village} onChange={(e) => update("village", e.target.value)} />
               </Field>
-              <Field label="District">
+              <Field label={t("District")}>
                 <select value={form.district} onChange={(e) => update("district", e.target.value)}>
                   <option value="">Select district</option>
                   {(meta?.districts ?? []).map((d: string) => (
@@ -145,21 +194,21 @@ export default function Profile() {
                   ))}
                 </select>
               </Field>
-              <Field label="Latitude">
+              <Field label={t("Latitude")}>
                 <input
                   value={form.latitude}
                   onChange={(e) => update("latitude", e.target.value)}
                   inputMode="decimal"
                 />
               </Field>
-              <Field label="Longitude">
+              <Field label={t("Longitude")}>
                 <input
                   value={form.longitude}
                   onChange={(e) => update("longitude", e.target.value)}
                   inputMode="decimal"
                 />
               </Field>
-              <Field label="Phone">
+              <Field label={t("Phone")}>
                 <input value={form.phone} onChange={(e) => update("phone", e.target.value)} />
               </Field>
             </div>
@@ -170,16 +219,16 @@ export default function Profile() {
                 onChange={(e) => update("audio_consent", e.target.checked)}
                 style={{ marginTop: 3 }}
               />
-              <span>Keep original voice recordings when recording observations.</span>
+              <span>{t("Keep original voice recordings when recording observations.")}</span>
             </label>
             <button className="btn btn-primary" type="submit" disabled={saving}>
-              {saving ? <span className="spinner" /> : "Save profile"}
+              {saving ? <span className="spinner" /> : t("Save profile")}
             </button>
           </form>
 
           <div className="divider" />
           <div className="label" style={{ marginBottom: 6 }}>
-            Switch profile
+            {t("Switch profile")}
           </div>
           <div className="stack" style={{ gap: 6 }}>
             {farmers.map((f) => (
@@ -199,7 +248,7 @@ export default function Profile() {
 
         <div className="stack" style={{ gap: 14 }}>
           <Card
-            title="System status"
+            title={t("System status")}
             sub="Providers, worker and safeguards"
             actions={
               <button className="btn btn-sm" onClick={() => status.reload()}>
@@ -246,7 +295,7 @@ export default function Profile() {
             )}
           </Card>
 
-          <Card title="Manual cycles" sub="The worker runs these automatically; run them now to demo.">
+          <Card title={t("Manual cycles")} sub="The worker runs these automatically; run them now to demo.">
             <div className="row">
               <button
                 className="btn btn-sm"
@@ -269,7 +318,7 @@ export default function Profile() {
             show the validation maths, never to imply real farmer evidence.
           </Banner>
 
-          <Card title="Safeguards in force">
+          <Card title={t("Safeguards in force")}>
             <ul className="list-plain small">
               <li>Curated crop durations only — no AI-invented schedules</li>
               <li>Harvest shown as a window with an explicit estimate disclaimer</li>

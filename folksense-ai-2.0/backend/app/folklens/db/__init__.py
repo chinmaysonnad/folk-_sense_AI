@@ -1,0 +1,1 @@
+﻿"""FolkLens SQLite catalogue."""

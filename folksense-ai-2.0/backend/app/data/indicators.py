@@ -338,6 +338,30 @@ INDICATORS: list[dict[str, Any]] = [
     ),
 ]
 
+# Everyday spoken words that browser speech-to-text produces for Hindi,
+# Marathi and Kannada, beyond the formal names above. Keywords match at the
+# start of a word after spelling folding (see interpretation.normalise_indic),
+# so a stem such as "चींटि" covers चींटियां / चींटियों.
+SPOKEN_PATTERNS: dict[str, list[str]] = {
+    "ants_move_eggs": ["चींटि", "चीटि", "चींटे", "ಇರುವೆ"],
+    "ant_mound_raised": ["बांबी", "मिट्टी का ढेर", "ಹುತ್ತ"],
+    "birds_low_flight": ["चिड़ियां", "परिंदे", "पंछी", "ಪಕ್ಷಿ"],
+    "peacock_call": ["मोर बोल", "ನವಿಲುಗಳು"],
+    "dragonfly_swarm": ["ड्रैगनफ्लाई", "ड्रैगन फ्लाई", "ड्रेगनफ्लाई", "हेलीकॉप्टर कीड़ा", "चतुर", "ಡ್ರ್ಯಾಗನ್"],
+    "frogs_croak": ["मेढक", "टर्र", "ಕಪ್ಪೆಗಳು"],
+    "termite_swarm": ["ಈಸಲು"],
+    "cattle_restless": ["मवेशी", "भैंस", "गाई", "म्हशी", "गुरं", "ಎಮ್ಮೆ", "ಎತ್ತುಗಳು"],
+    "spider_dew_webs": ["जाले", "ಇಬ್ಬನಿ"],
+    "wind_bamboo_whistle": ["सीटी", "शिट्टी", "ಸೀಟಿ"],
+    "early_flowering": ["बौर", "मंजर", "जल्दी फूल", "मोहोर", "ಹೂವು"],
+    "aphid_buildup": ["माहो", "चेपा", "ಹೇನು"],
+    "leaf_hopper_curl": ["पत्तियां मुड़", "पत्ते मुड़", "फुदके", "ಜಿಗಿಹುಳು"],
+}
+for _ind in INDICATORS:
+    for _word in SPOKEN_PATTERNS.get(_ind["code"], []):
+        if _word not in _ind["patterns"]:
+            _ind["patterns"].append(_word)
+
 INDICATOR_BY_CODE: dict[str, dict[str, Any]] = {i["code"]: i for i in INDICATORS}
 
 UNKNOWN_INDICATOR: dict[str, Any] = {

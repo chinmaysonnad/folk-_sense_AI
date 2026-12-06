@@ -1,0 +1,675 @@
+{
+ "location": "Sirsi (Uttara Kannada), Malnad",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 416,
+   "hit_rate": 0.43651626442812175,
+   "baseline_hit_rate": 0.4436699895068206,
+   "ci_low": 0.40534555526598803,
+   "ci_high": 0.4681967135346007,
+   "p_value": 0.7961019490254873,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.4436699895068206,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.3898216159496327,
+     "daily_rain_rate_outside_window": 0.39324128461362423
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 50,
+    "hit_rate": 0.4098360655737705,
+    "baseline_hit_rate": 0.4387950819672132,
+    "n_years_possible": 10,
+    "ci_low": 0.3266177539040643,
+    "ci_high": 0.49855909793657743,
+    "p_value": 0.879560219890055,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.3442622950819672,
+     "daily_rain_rate_outside_window": 0.376222946931515
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 166,
+     "hit_rate": 0.4474393530997305,
+     "ci_low": 0.39763881772020937,
+     "ci_high": 0.4983171949292461,
+     "p_value": 0.7066466766616691,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 238,
+     "hit_rate": 0.41901408450704225,
+     "ci_low": 0.3791148145228651,
+     "ci_high": 0.46000143250523395,
+     "p_value": 0.7801099450274862,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 66,
+   "n_condition_met": 63,
+   "n_hits": 31,
+   "hit_rate": 0.49206349206349204,
+   "baseline_hit_rate": 0.5,
+   "ci_low": 0.37266808813984664,
+   "ci_high": 0.6123711372504527,
+   "p_value": 0.8770614692653673,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.5,
+    "n_years_possible": 66,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 66,
+     "consequent_median_mm": 671.75,
+     "baseline_consequent_rate": 0.5
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 9,
+    "n_hits": 1,
+    "hit_rate": 0.1111111111111111,
+    "baseline_hit_rate": 0.09988888888888892,
+    "n_years_possible": 10,
+    "ci_low": 0.019890887638544907,
+    "ci_high": 0.434999705576656,
+    "p_value": 0.8990504747626187,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 671.75,
+     "baseline_consequent_rate": 0.1
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 25,
+     "n_hits": 16,
+     "hit_rate": 0.64,
+     "ci_low": 0.44518497748164865,
+     "ci_high": 0.7975211922554178,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 38,
+     "n_hits": 12,
+     "hit_rate": 0.3157894736842105,
+     "ci_low": 0.1908460367559618,
+     "ci_high": 0.4745575989060954,
+     "p_value": 0.9015492253873063,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 432,
+   "hit_rate": 0.453781512605042,
+   "baseline_hit_rate": 0.4440871848739496,
+   "ci_low": 0.4224049153787328,
+   "ci_high": 0.48552960745670326,
+   "p_value": 0.16391804097951024,
+   "p_adjusted": 0.4097951024487756,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.4440871848739496,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.40441176470588236,
+     "daily_rain_rate_outside_window": 0.3921815408085431
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 55,
+    "hit_rate": 0.44715447154471544,
+    "baseline_hit_rate": 0.43767073170731713,
+    "n_years_possible": 10,
+    "ci_low": 0.36221381855109314,
+    "ci_high": 0.5352960325585737,
+    "p_value": 0.4192903548225887,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.3617886178861789,
+     "daily_rain_rate_outside_window": 0.374962919015129
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 170,
+     "hit_rate": 0.4582210242587601,
+     "ci_low": 0.40820762478159656,
+     "ci_high": 0.5090907442474578,
+     "p_value": 0.4332833583208396,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 244,
+     "hit_rate": 0.4295774647887324,
+     "ci_low": 0.38947550979785367,
+     "ci_high": 0.4706255745744064,
+     "p_value": 0.45577211394302847,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 54,
+   "n_hits": 0,
+   "hit_rate": 0.0,
+   "baseline_hit_rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0664135880908964,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 4,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 21,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.154639018924847,
+     "p_value": 1.0,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 26,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.1287289218592153,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Sirsi (Uttara Kannada), Malnad",
+   "region": "malnad",
+   "lat": 14.6195,
+   "lon": 74.8354,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 75,
+   "hit_rate": 0.974025974025974,
+   "baseline_hit_rate": 0.6413181818181818,
+   "ci_low": 0.9101541722024686,
+   "ci_high": 0.9928478401921068,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.002498750624687656,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.6413181818181818,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 0.6703,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": 0.015992003998001,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 44,
+     "hit_rate": 0.9565217391304348,
+     "ci_low": 0.8546774097378094,
+     "ci_high": 0.9879945544014435,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.630388+00:00"
+  }
+ ]
+}

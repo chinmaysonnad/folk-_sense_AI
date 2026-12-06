@@ -1,0 +1,675 @@
+{
+ "location": "Raichur, North Interior Karnataka",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 75,
+   "n_hits": 66,
+   "hit_rate": 0.88,
+   "baseline_hit_rate": 0.8829733333333335,
+   "ci_low": 0.7874035979525128,
+   "ci_high": 0.9355662817605549,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.8829733333333335,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.8831168831168831
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 9,
+    "hit_rate": 0.9,
+    "baseline_hit_rate": 0.9,
+    "n_years_possible": 10,
+    "ci_low": 0.5958499732047615,
+    "ci_high": 0.9821237869049271,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.9
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 27,
+     "hit_rate": 0.9,
+     "ci_low": 0.7437891742081593,
+     "ci_high": 0.9654001112526658,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 44,
+     "n_hits": 37,
+     "hit_rate": 0.8409090909090909,
+     "ci_low": 0.7063379493775939,
+     "ci_high": 0.9207332298779876,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 253,
+   "hit_rate": 0.2654774396642183,
+   "baseline_hit_rate": 0.2659832109129066,
+   "ci_low": 0.23842335488160263,
+   "ci_high": 0.29441461333214214,
+   "p_value": 0.5312343828085957,
+   "p_adjusted": 0.9296601699150425,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.2659832109129066,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.19412381951731375,
+     "daily_rain_rate_outside_window": 0.1932260279197498
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 33,
+    "hit_rate": 0.27049180327868855,
+    "baseline_hit_rate": 0.29531147540983604,
+    "n_years_possible": 10,
+    "ci_low": 0.19957032944109504,
+    "ci_high": 0.3554252934259929,
+    "p_value": 0.824087956021989,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.20901639344262296,
+     "daily_rain_rate_outside_window": 0.22050978067575577
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 101,
+     "hit_rate": 0.2722371967654987,
+     "ci_low": 0.22945076327840588,
+     "ci_high": 0.31969195820256746,
+     "p_value": 0.623688155922039,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 145,
+     "hit_rate": 0.25528169014084506,
+     "ci_low": 0.22115100445389652,
+     "ci_high": 0.2927002637397072,
+     "p_value": 0.5407296351824088,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 65,
+   "n_condition_met": 19,
+   "n_hits": 11,
+   "hit_rate": 0.5789473684210527,
+   "baseline_hit_rate": 0.4906842105263157,
+   "ci_low": 0.3627590353425504,
+   "ci_high": 0.7685810871754576,
+   "p_value": 0.25087456271864067,
+   "p_adjusted": 0.861735798767283,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.4906842105263157,
+    "n_years_possible": 65,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 65,
+     "consequent_median_mm": 124.6,
+     "baseline_consequent_rate": 0.49230769230769234
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 3,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.7,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 124.6,
+     "baseline_consequent_rate": 0.7
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 7,
+     "n_hits": 4,
+     "hit_rate": 0.5714285714285714,
+     "ci_low": 0.2504583645276572,
+     "ci_high": 0.8417801447485302,
+     "p_value": 0.8050974512743628,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 11,
+     "n_hits": 8,
+     "hit_rate": 0.7272727272727273,
+     "ci_low": 0.43435469882387084,
+     "ci_high": 0.902539407099751,
+     "p_value": 0.15442278860569716,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 75,
+   "n_hits": 73,
+   "hit_rate": 0.9733333333333334,
+   "baseline_hit_rate": 0.9741133333333333,
+   "ci_low": 0.9078851181224086,
+   "ci_high": 0.9926563109938686,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.9741133333333333,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.974025974025974
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 9,
+    "hit_rate": 0.9,
+    "baseline_hit_rate": 0.9,
+    "n_years_possible": 10,
+    "ci_low": 0.5958499732047615,
+    "ci_high": 0.9821237869049271,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.9
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 29,
+     "hit_rate": 0.9666666666666667,
+     "ci_low": 0.8332960900859082,
+     "ci_high": 0.9940914096183874,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 44,
+     "n_hits": 42,
+     "hit_rate": 0.9545454545454546,
+     "ci_low": 0.8486500156237035,
+     "ci_high": 0.987444890050405,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 258,
+   "hit_rate": 0.2710084033613445,
+   "baseline_hit_rate": 0.2667295168067227,
+   "ci_low": 0.24373583308415464,
+   "ci_high": 0.3001215755095971,
+   "p_value": 0.36931534232883556,
+   "p_adjusted": 0.861735798767283,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.2667295168067227,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.1953781512605042,
+     "daily_rain_rate_outside_window": 0.1931350114416476
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 39,
+    "hit_rate": 0.3170731707317073,
+    "baseline_hit_rate": 0.2934593495934959,
+    "n_years_possible": 10,
+    "ci_low": 0.2414427051264536,
+    "ci_high": 0.40378370256085483,
+    "p_value": 0.2538730634682659,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.23577235772357724,
+     "daily_rain_rate_outside_window": 0.21856465005931197
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 96,
+     "hit_rate": 0.2587601078167116,
+     "ci_low": 0.2168279367882793,
+     "ci_high": 0.3056368392181954,
+     "p_value": 0.8715642178910544,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 154,
+     "hit_rate": 0.2711267605633803,
+     "ci_low": 0.2361965268681371,
+     "ci_high": 0.30913199734170826,
+     "p_value": 0.1539230384807596,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 31,
+   "n_hits": 0,
+   "hit_rate": 0.0,
+   "baseline_hit_rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.11025539546043596,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 3,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 14,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 1.3877787807814457e-17,
+     "ci_high": 0.2153108027376358,
+     "p_value": 1.0,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 13,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.22809537235419838,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Raichur, North Interior Karnataka",
+   "region": "north_interior",
+   "lat": 16.212,
+   "lon": 77.3439,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 70,
+   "hit_rate": 0.9090909090909091,
+   "baseline_hit_rate": 0.5561688311688312,
+   "ci_low": 0.8240388171888766,
+   "ci_high": 0.9552642893982226,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.0034982508745627187,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.5561688311688312,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 9,
+    "hit_rate": 0.9,
+    "baseline_hit_rate": 0.5600999999999999,
+    "n_years_possible": 10,
+    "ci_low": 0.5958499732047615,
+    "ci_high": 0.9821237869049271,
+    "p_value": 0.02348825587206397,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 27,
+     "hit_rate": 0.9,
+     "ci_low": 0.7437891742081593,
+     "ci_high": 0.9654001112526658,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 42,
+     "hit_rate": 0.9130434782608695,
+     "ci_low": 0.7967533592588116,
+     "ci_high": 0.9656641321052741,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.744847+00:00"
+  }
+ ]
+}

@@ -41,8 +41,13 @@ Farmer
 ## Quick start
 
 ```bash
+chmod +x run.sh   # first time only
 ./run.sh
 ```
+
+Needs Python 3.10+ and Node.js 18+. The first run creates `backend/.venv`, installs
+dependencies and copies `.env.example` to `.env`. On Windows, run it from Git Bash or WSL,
+or use the manual steps below.
 
 - Web app: <http://localhost:3000>
 - API docs: <http://localhost:8000/docs>
@@ -113,19 +118,27 @@ type the transcript — the audio reference is still attached (with consent).
 1. Open the app and **create an account** (or sign in) with your email and password. The
    account gets its own farmer profile, editable from **Profile**; add further profiles with
    **+ Create another profile** in the sidebar.
-2. **Fields → Register a field** with area, village, district and optional GPS.
+2. **Fields → Register a field** with area, village, district and optional coordinates. Either
+   press **Use my current location** (needs browser permission and HTTPS/localhost) or type
+   the latitude and longitude from Google Maps; leaving both empty uses the district centre.
 3. **Crops → Add crop**: crop, variety, field, area, sowing/transplanting date. The
    lifecycle engine returns the estimated stage, maturity and harvest window plus
    monitoring tasks. Correct the sowing date or observed stage any time from the crop page.
 4. **Record observation**: press the voice orb (browser transcription) or switch to text.
-   Kannada, Hindi and English are supported, e.g.
+   Kannada, Hindi, Marathi and English are supported, e.g.
    *“Ants were carrying eggs to higher ground near the bund”*.
 5. Review the AI interpretation — indicator, organism, behaviour, traditional hypothesis,
    prediction window, checkable rule — edit anything, tick the confirmation box and save.
-   The observation is stored as **pending** until its prediction window closes.
-6. **Observations** shows the original words, the confirmed structure, the evaluation
-   status and (once evaluated) the measured value, data source and verification state.
-   Use **Load demo historical set** to see the validation maths with labelled demo records.
+   The observation is stored as **pending** until its prediction window closes. The words are
+   kept in the language they were recorded in and shown again in English in brackets
+   (`original_text_en`, translated by the configured model; without a key the English
+   indicator and behaviour are used).
+6. **Observations** shows the original words with the English rendering, the confirmed
+   structure, the evaluation status and (once evaluated) the measured value, data source and
+   verification state. Each record also carries your own **Did this happen?** report
+   (yes / no / not sure), kept separate from the weather-based score and changeable at any
+   time — it is also asked on the saved screen right after recording. Use **Load demo
+   historical set** to see the validation maths with labelled demo records.
 7. **Reliability** shows, per indicator: sample size, correct predictions, false alarms,
    hit rate, local seasonal baseline, skill versus baseline, unverifiable and
    awaiting-pest counts, confidence wording and the exact rule.
@@ -143,7 +156,7 @@ harvest window. Every line stays inside the same safeguards - if a forecast day 
 missing it says so instead of showing zero rain, and harvest dates are the curated
 window, not a promise. **Copy summary** produces a plain-text message for WhatsApp or SMS
 to share with family or an extension officer; the interface labels follow the farmer's
-language (English, Kannada, Hindi).
+language (English, Kannada, Hindi, Marathi).
 
 Everything else supports that loop: register the field and crop once, record signs as
 they appear, confirm the interpretation, then read the validated statistics when you want
@@ -233,7 +246,7 @@ frontend/
   src/pages/           dashboard, crops, crop detail, record, observations,
                        reliability, alerts, fields, profile, onboarding
   src/components/      layout, crop card, UI kit
-  src/lib/             api client, i18n (en/kn/hi), formatting, store
+  src/lib/             api client, i18n (en/kn/hi/mr), formatting, store
 ```
 
 ## Notes and limits
@@ -253,6 +266,7 @@ frontend/
 - Creating an account sends a verification link (24 hours); **Forgot your password?** on the
   login page sends a single-use reset link (1 hour). Only SHA-256 hashes of both tokens are
   stored, each token is invalidated on use, and a password reset signs out every device.
-- This is application-level auth suitable for a trusted deployment; it does not include
-  email verification, password reset, rate limiting or two-factor login. Add those (or an
+- With `SUPABASE_URL` and `SUPABASE_ANON_KEY` set, sign-up, sign-in, confirmation emails and
+  password resets go through Supabase Auth instead; farmer data stays in this app's database.
+- Not yet included: rate limiting on sign-in and two-factor login. Add those (or an
   authenticating proxy) before exposing the app to the open internet.

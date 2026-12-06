@@ -123,11 +123,16 @@ def _folk_evidence(db: Session, farmer: Farmer, crop_key: str) -> list[dict]:
 def _forecast_context(
     db: Session, farmer: Farmer, farm, *, days: int = 6
 ) -> dict:
-    lat, lon = coords_for(
-        farm.latitude if farm else None,
-        farm.longitude if farm else None,
-        farmer.region,
-    )
+    # Field GPS first, then the farmer's saved GPS, then their district.
+    if farm is not None and farm.latitude is not None and farm.longitude is not None:
+        lat, lon = float(farm.latitude), float(farm.longitude)
+    else:
+        lat, lon = coords_for(
+            farmer.latitude,
+            farmer.longitude,
+            farmer.region,
+            (farm.district if farm else "") or farmer.district,
+        )
     try:
         records, missing = weather.get_forecast(db, lat, lon, days=days)
     except Exception as exc:  # noqa: BLE001

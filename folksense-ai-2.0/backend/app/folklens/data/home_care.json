@@ -1,0 +1,29 @@
+{
+  "status": "draft, needs review",
+  "home_care": {
+    "bronchial_cough": {
+      "authority": "General public-health guidance (WHO / NHS)",
+      "guidance": "Rest, stay hydrated with warm fluids, and avoid smoke exposure. Seek clinical care if breathing becomes difficult or fever persists."
+    },
+    "constipation_digestive": {
+      "authority": "General public-health guidance (NHS / NIDDK)",
+      "guidance": "Increase dietary fibre gradually, drink adequate clean water, and maintain gentle physical activity."
+    },
+    "diarrhoea_dysentery": {
+      "authority": "WHO Oral Rehydration guidance",
+      "guidance": "Prevent dehydration with oral rehydration salts (ORS) and clean fluids; seek urgent care if blood appears in stool or dehydration signs develop."
+    },
+    "fever": {
+      "authority": "General public-health guidance (WHO)",
+      "guidance": "Rest, drink clean fluids, and monitor temperature; seek medical care if fever is high or persists."
+    },
+    "headache_migraine": {
+      "authority": "General public-health guidance (NHS)",
+      "guidance": "Rest in a quiet, darkened room and stay hydrated. Seek urgent assessment for sudden, severe, or unusual headaches."
+    },
+    "skin_eruptions_infections": {
+      "authority": "General public-health guidance",
+      "guidance": "Keep the affected skin clean and dry, avoid scratching, and consult a clinician if spreading redness or pus develops."
+    }
+  }
+}

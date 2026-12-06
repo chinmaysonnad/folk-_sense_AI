@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { sourceLabel } from "../lib/format";
+import { LogoMark } from "./Logo";
 
 /* ------------------------------------------------------------------ toasts */
 
@@ -159,7 +160,7 @@ export function Spinner({ label }: { label?: string }) {
 export function LoadingScreen({ label = "Loading your farm…" }: { label?: string }) {
   return (
     <div className="loading-screen">
-      <div className="brand-mark">F</div>
+      <LogoMark size={48} />
       <div className="small">{label}</div>
     </div>
   );

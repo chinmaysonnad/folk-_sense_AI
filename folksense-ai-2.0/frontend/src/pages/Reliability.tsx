@@ -1,348 +1,270 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  Badge,
-  Banner,
-  Card,
-  Empty,
-  Spinner,
-  Tabs,
-  useAsync,
-} from "../components/ui";
+import { useState } from "react";
+import { fmtDay } from "../components/SignObservations";
+import { Banner, Card, Empty, Spinner, useAsync, useToast } from "../components/ui";
 import api from "../lib/api";
-import { fmtDateTime, num, pct } from "../lib/format";
-import { CONFIDENCE_LABEL, confidenceTone } from "../lib/i18n";
-import { seasonLabel, useStore } from "../lib/store";
+import { useI18n } from "../lib/i18n";
+import { useStore } from "../lib/store";
+
+type Score = {
+  k: number;
+  n: number;
+  early: boolean;
+  percent: number | null;
+  interval: [number, number] | null;
+  not_sure?: number;
+  unavailable?: number;
+  applies?: boolean;
+};
+
+type SignRow = {
+  code: string;
+  name: string;
+  source: string;
+  time_scale: string;
+  reports: number;
+  farmer: Score;
+  weather: Score;
+  zones: { zone: string; farmer: Score; weather: Score }[];
+  last_updated: string | null;
+};
+
+type Table = {
+  signs: SignRow[];
+  overall: {
+    farmer_percent: number | null;
+    farmer_signs: number;
+    weather_percent: number | null;
+    weather_signs: number;
+    signs_total: number;
+  };
+  label?: string;
+};
+
+/* Score with the sample-size rules: under the minimum only "x of y" and the
+   early-data label; from the minimum a percentage, a bar and a 95% Wilson
+   interval in the tooltip. */
+function ScoreCell({ score, kind, min }: { score: Score; kind: "farmer" | "weather"; min: number }) {
+  const { t } = useI18n();
+  if (kind === "weather" && score.applies === false) {
+    return <span className="tiny muted">{t("Not a weather sign")}</span>;
+  }
+  if (score.n === 0) return <span className="tiny muted">{t("No verdicts yet")}</span>;
+  const of = kind === "farmer"
+    ? t("({k} of {n} farmer reports)", { k: score.k, n: score.n })
+    : t("({k} of {n} weather checks)", { k: score.k, n: score.n });
+  if (score.percent === null) {
+    return (
+      <div>
+        <div className="small">{t("{k} of {n}", { k: score.k, n: score.n })}</div>
+        <div className="tiny muted">{t("Early data, not enough reports yet")} ({t("needs {m}", { m: min })})</div>
+      </div>
+    );
+  }
+  const tip = score.interval
+    ? t("95% range (Wilson): {lo}% to {hi}%", { lo: score.interval[0], hi: score.interval[1] })
+    : "";
+  return (
+    <div title={tip}>
+      <div className="row" style={{ gap: 8 }}>
+        <b>{score.percent}%</b>
+        <span className="tiny muted">{of}</span>
+      </div>
+      <div className="score-bar" role="img" aria-label={`${score.percent}% ${of}. ${tip}`}>
+        <i style={{ width: `${score.percent}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function SignTable({ table, min }: { table: Table; min: number }) {
+  const { t } = useI18n();
+  if (table.signs.length === 0) {
+    return <Empty title={t("No reports yet for these filters.")} />;
+  }
+  return (
+    <div className="table-wrap">
+      <table className="table">
+        <thead>
+          <tr>
+            <th>{t("Sign")}</th>
+            <th>{t("Reports")}</th>
+            <th>{t("Farmer accuracy")}</th>
+            <th>{t("Weather-check accuracy")}</th>
+            <th>{t("Last updated")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {table.signs.map((s) => (
+            <tr key={s.code}>
+              <td>
+                <b className="small">{s.name}</b>
+                <div className="tiny muted">
+                  {s.time_scale === "seasonal" ? t("Seasonal") : t("Short-term")}
+                  {s.source === "web" && <> · {t("Found online, reviewed")}</>}
+                  {(s.farmer.not_sure ?? 0) > 0 && <> · {t("{n} not sure", { n: s.farmer.not_sure ?? 0 })}</>}
+                </div>
+                {s.zones.length > 0 && (
+                  <details className="tiny">
+                    <summary>{t("By zone")}</summary>
+                    <ul className="muted">
+                      {s.zones.map((z) => (
+                        <li key={z.zone}>
+                          {z.zone}:{" "}
+                          {z.farmer.percent !== null
+                            ? t("farmers {p}% ({k} of {n})", { p: z.farmer.percent, k: z.farmer.k, n: z.farmer.n })
+                            : t("{k} of {n}", { k: z.farmer.k, n: z.farmer.n })}
+                          {z.weather.percent !== null &&
+                            ` · ${t("weather {p}% ({k} of {n})", { p: z.weather.percent, k: z.weather.k, n: z.weather.n })}`}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </td>
+              <td className="mono">{s.reports}</td>
+              <td>
+                <ScoreCell score={s.farmer} kind="farmer" min={min} />
+              </td>
+              <td>
+                <ScoreCell score={s.weather} kind="weather" min={min} />
+              </td>
+              <td className="tiny muted">{fmtDay(s.last_updated)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Overall({ table }: { table: Table }) {
+  const { t } = useI18n();
+  const o = table.overall;
+  return (
+    <div className="dash-stats" style={{ position: "static" }}>
+      <div className="dash-stat">
+        <small>{t("Overall FolkSense score")}</small>
+        <b className="accent">{o.farmer_percent === null ? "—" : `${o.farmer_percent}%`}</b>
+        <span>{t("average over {n} signs with enough farmer reports", { n: o.farmer_signs })}</span>
+      </div>
+      <div className="dash-stat">
+        <small>{t("Weather-check score")}</small>
+        <b>{o.weather_percent === null ? "—" : `${o.weather_percent}%`}</b>
+        <span>{t("average over {n} signs with enough weather checks", { n: o.weather_signs })}</span>
+      </div>
+      <div className="dash-stat">
+        <small>{t("Signs reported")}</small>
+        <b>{o.signs_total}</b>
+        <span>{t("Sorted by number of reports")}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function Reliability() {
-  const { farmer, meta } = useStore();
-  const [season, setSeason] = useState(meta?.current_season ?? "rabi");
-  const [dataset, setDataset] = useState("farmer");
-  const [expanded, setExpanded] = useState<string | null>(null);
-  const [detail, setDetail] = useState<any>(null);
-  const [detailLoading, setDetailLoading] = useState(false);
-  const autoSwitched = useRef(false);
-
-  const data = useAsync(
-    () => api.reliability(farmer.id, season),
-    [farmer.id, season],
+  const { farmer } = useStore();
+  const { t } = useI18n();
+  const toast = useToast();
+  const [zone, setZone] = useState("");
+  const [scale, setScale] = useState("");
+  const [showDemo, setShowDemo] = useState(false);
+  const [loadingDemo, setLoadingDemo] = useState(false);
+  const res = useAsync(
+    () => api.signReliability({ zone, scale, includeDemo: showDemo }),
+    [zone, scale, showDemo],
   );
+  const data = res.data;
+  const min = data?.thresholds?.min_verdicts ?? 10;
 
-  // On first load, if the farmer has no scored observations yet, open the
-  // clearly labelled demo set so the validation maths is visible immediately.
-  useEffect(() => {
-    if (autoSwitched.current || !data.data) return;
-    const farmerScored = (data.data.datasets?.farmer?.rows ?? []).reduce(
-      (sum: number, row: any) => sum + row.sample_size,
-      0,
-    );
-    const demoScored = (data.data.datasets?.demo_historical?.rows ?? []).reduce(
-      (sum: number, row: any) => sum + row.sample_size,
-      0,
-    );
-    if (farmerScored === 0 && demoScored > 0) setDataset("demo_historical");
-    autoSwitched.current = true;
-  }, [data.data]);
-
-  const rows =
-    dataset === "farmer"
-      ? data.data?.datasets?.farmer?.rows ?? []
-      : data.data?.datasets?.demo_historical?.rows ?? [];
-
-  const visible = [...rows].sort((a: any, b: any) => {
-    if (b.sample_size !== a.sample_size) return b.sample_size - a.sample_size;
-    return (b.hit_rate ?? -1) - (a.hit_rate ?? -1);
-  });
-
-  const openDetail = async (code: string) => {
-    if (expanded === code) {
-      setExpanded(null);
-      setDetail(null);
-      return;
-    }
-    setExpanded(code);
-    setDetail(null);
-    setDetailLoading(true);
+  const loadDemo = async () => {
+    setLoadingDemo(true);
     try {
-      const res = await api.indicatorDetail(code, farmer.id, season);
-      setDetail(res);
-    } catch {
-      setDetail(null);
+      await api.loadDemo(farmer.id);
+      setShowDemo(true);
+      await res.reload();
+      toast(t("Demo historical set loaded (labelled sample data)"));
+    } catch (err: any) {
+      toast(err?.detail || t("Could not load the demo set"), "error");
     } finally {
-      setDetailLoading(false);
+      setLoadingDemo(false);
     }
   };
 
   return (
-    <div className="stack" style={{ gap: 18 }}>
-      <div className="row-between">
+    <div className="stack" style={{ gap: 20 }}>
+      <div className="section-head">
         <div>
-          <h1>Indicator reliability</h1>
-          <div className="small muted">
-            Deterministic statistics over evaluated observations in {farmer.region} ·{" "}
-            {seasonLabel(season)}.
-          </div>
-        </div>
-        <div className="row">
-          <select
-            className="input input-sm"
-            style={{ width: 180 }}
-            value={season}
-            onChange={(e) => setSeason(e.target.value)}
-          >
-            {["kharif", "rabi", "summer"].map((s) => (
-              <option key={s} value={s}>
-                {seasonLabel(s)}
-              </option>
-            ))}
-          </select>
-          <button className="btn btn-sm" onClick={() => data.reload()}>
-            ↻ Recompute
-          </button>
+          <h1 className="section-title">{t("Reliability")}</h1>
+          <div className="section-sub">{t("How often each folk sign came true, from saved observations.")}</div>
         </div>
       </div>
 
-      <Banner kind="warn">
-        <strong>Read this first.</strong> A hit rate is only meaningful next to the seasonal
-        baseline and the sample size. Indicators are never called reliable on a handful of
-        records, and missing weather is excluded rather than counted as a miss.
+      <Banner kind="info">
+        {t(
+          "Scores show how often farmers say a sign came true and how often our weather data agrees. They are not scientific proof.",
+        )}
       </Banner>
 
-      <div className="row-between">
-        <Tabs
-          value={dataset}
-          onChange={(v) => {
-            setDataset(v);
-            setExpanded(null);
-          }}
-          items={[
-            {
-              value: "farmer",
-              label: `Your observations (${data.data?.datasets?.farmer?.rows?.reduce(
-                (sum: number, r: any) => sum + r.sample_size,
-                0,
-              ) ?? 0} scored)`,
-            },
-            {
-              value: "demo_historical",
-              label: `Demo historical (${data.data?.datasets?.demo_historical?.rows?.reduce(
-                (sum: number, r: any) => sum + r.sample_size,
-                0,
-              ) ?? 0} scored)`,
-            },
-          ]}
-        />
-        <span className="tiny muted">
-          Baseline: {data.data?.baseline_source ?? "—"}
-        </span>
+      <div className="row" style={{ gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <select className="input" value={zone} onChange={(e) => setZone(e.target.value)} aria-label={t("Zone")}>
+          <option value="">{t("All zones")}</option>
+          {(data?.zones ?? []).map((z: string) => (
+            <option key={z} value={z}>
+              {z}
+            </option>
+          ))}
+        </select>
+        <select className="input" value={scale} onChange={(e) => setScale(e.target.value)} aria-label={t("Kind of sign")}>
+          <option value="">{t("Short-term and seasonal")}</option>
+          <option value="short_term">{t("Short-term")}</option>
+          <option value="seasonal">{t("Seasonal")}</option>
+        </select>
+        <label className="row small" style={{ gap: 6 }}>
+          <input type="checkbox" checked={showDemo} onChange={(e) => setShowDemo(e.target.checked)} />
+          {t("Show demo scores (presenter view)")}
+        </label>
+        <button type="button" className="btn btn-sm" onClick={loadDemo} disabled={loadingDemo}>
+          {loadingDemo ? <span className="spinner" /> : "◇"} {t("Load demo historical set")}
+        </button>
       </div>
 
-      {dataset === "demo_historical" && (
-        <Banner kind="demo">
-          This tab is the clearly labelled historical demo set, evaluated against real archived
-          weather. It is not evidence from your own field.
-        </Banner>
-      )}
+      {res.loading && <Spinner label={t("Loading…")} />}
+      {res.error && <Banner kind="error">{res.error}</Banner>}
 
-      {data.loading && <Spinner label="Computing statistics…" />}
-      {data.error && <Banner kind="error">{data.error}</Banner>}
-
-      {!data.loading && visible.length === 0 && (
-        <Card>
-          <Empty title="No statistics yet" action={<Link className="btn" to="/observations">Load the demo set</Link>}>
-            Observations are scored after their prediction window closes. Pest claims wait for
-            verified pest records.
-          </Empty>
+      {data && (
+        <Card
+          title={t("Farmer reports")}
+          sub={t("Real saved observations only. Demo data and unreviewed signs found online are never counted.")}
+        >
+          <Overall table={data.real} />
+          <SignTable table={data.real} min={min} />
+          <p className="tiny muted" style={{ marginTop: 8 }}>
+            {t(
+              "Below {m} verdicts a sign shows “x of y” only. Not sure answers are counted separately and not scored. The same farmer reporting the same sign on the same day counts once.",
+              { m: min },
+            )}{" "}
+            {t("Weather check: a rainy day is {r} mm or more; heavy rain is a day of {d} mm or more or {s} mm in the window; drought is {n} days in a row without a rainy day.", {
+              r: data.thresholds.rainy_day_mm,
+              d: data.thresholds.heavy_rain_day_mm,
+              s: data.thresholds.heavy_rain_total_mm,
+              n: data.thresholds.drought_dry_spell_days,
+            })}
+          </p>
         </Card>
       )}
 
-      <div className="stack" style={{ gap: 10 }}>
-        {visible.map((row: any) => (
-          <Card key={row.indicator_code} className="card">
-            <div className="row-between" style={{ alignItems: "flex-start" }}>
-              <div style={{ maxWidth: 620 }}>
-                <div className="row" style={{ gap: 8 }}>
-                  <h3>{row.indicator_name}</h3>
-                  <Badge tone={confidenceTone(row.confidence_label)}>
-                    {CONFIDENCE_LABEL[row.confidence_label] ?? row.confidence_label}
-                  </Badge>
-                  <Badge tone={row.category === "pest" ? "badge-purple" : "badge-blue"}>
-                    {row.category}
-                  </Badge>
-                </div>
-                <div className="small muted" style={{ marginTop: 4 }}>
-                  {row.claim}
-                </div>
-                <div className="tiny muted" style={{ marginTop: 4 }}>
-                  {row.local_names?.kn} · {row.local_names?.hi}
-                </div>
-              </div>
-              <button className="btn btn-sm" onClick={() => openDetail(row.indicator_code)}>
-                {expanded === row.indicator_code ? "Hide detail" : "Detail"}
-              </button>
-            </div>
-
-            <div className="grid grid-4" style={{ marginTop: 12, gap: 10 }}>
-              <div className="stat" style={{ padding: "10px 12px" }}>
-                <div className="stat-label">Sample size</div>
-                <div className="stat-value" style={{ fontSize: 21 }}>
-                  {row.sample_size}
-                </div>
-                <div className="stat-note">
-                  {row.correct_predictions} correct · {row.false_alarms} false alarms
-                </div>
-              </div>
-              <div className="stat" style={{ padding: "10px 12px" }}>
-                <div className="stat-label">Hit rate</div>
-                <div className="stat-value" style={{ fontSize: 21 }}>
-                  {pct(row.hit_rate, 0)}
-                </div>
-                <div className="stat-note">of scored observations</div>
-              </div>
-              <div className="stat" style={{ padding: "10px 12px" }}>
-                <div className="stat-label">Seasonal baseline</div>
-                <div className="stat-value" style={{ fontSize: 21 }}>
-                  {pct(row.baseline_rate, 0)}
-                </div>
-                <div className="stat-note">
-                  {row.baseline_sample ? `${row.baseline_sample} historical windows` : "unavailable"}
-                </div>
-              </div>
-              <div className="stat" style={{ padding: "10px 12px" }}>
-                <div className="stat-label">Skill vs baseline</div>
-                <div className="stat-value" style={{ fontSize: 21 }}>
-                  {row.skill_score === null || row.skill_score === undefined
-                    ? "—"
-                    : `${row.skill_score > 0 ? "+" : ""}${Math.round(row.skill_score * 100)} pts`}
-                </div>
-                <div className="stat-note">
-                  {row.skill_score === null
-                    ? "needs baseline"
-                    : row.skill_score > 0
-                      ? "beats local climatology"
-                      : "no edge over climatology"}
-                </div>
-              </div>
-            </div>
-
-            <div className="stack" style={{ gap: 6, marginTop: 12 }}>
-              <div className="metric-row">
-                <span className="muted">Hit rate</span>
-                <div className="metric-track">
-                  <div
-                    className="metric-fill"
-                    style={{ width: `${Math.round((row.hit_rate ?? 0) * 100)}%` }}
-                  />
-                </div>
-                <span className="mono">{pct(row.hit_rate, 0)}</span>
-              </div>
-              <div className="metric-row">
-                <span className="muted">Baseline</span>
-                <div className="metric-track">
-                  <div
-                    className="metric-fill base"
-                    style={{ width: `${Math.round((row.baseline_rate ?? 0) * 100)}%` }}
-                  />
-                </div>
-                <span className="mono">{pct(row.baseline_rate, 0)}</span>
-              </div>
-            </div>
-
-            <div className="row-between tiny muted" style={{ marginTop: 10 }}>
-              <span>{row.confidence_text}</span>
-              <span>
-                {row.unverifiable_count} unverifiable · {row.awaiting_pest_count} awaiting pest
-                records
-              </span>
-            </div>
-
-            {expanded === row.indicator_code && (
-              <div className="card card-tight" style={{ marginTop: 12, background: "var(--paper-2)" }}>
-                {detailLoading && <Spinner label="Loading indicator detail…" />}
-                {detail && (
-                  <div className="stack" style={{ gap: 8 }}>
-                    <div className="small">
-                      <strong>Rule:</strong> {detail.indicator.rule.metric_label}{" "}
-                      {detail.indicator.rule.operator} {num(detail.indicator.rule.threshold, 1)}{" "}
-                      {detail.indicator.rule.unit} within {detail.indicator.window_hours}h
-                    </div>
-                    <div className="small muted">
-                      <strong>Traditional belief:</strong> {detail.indicator.hypothesis || "—"}
-                    </div>
-                    <div className="small muted">
-                      <strong>Baseline:</strong> {detail.baseline?.description ?? "—"}
-                    </div>
-                    <div className="tiny muted">
-                      Updated {fmtDateTime(row.computed_at)} · dataset {row.dataset} · {row.region}
-                    </div>
-                    <div className="small" style={{ marginTop: 4 }}>
-                      <strong>Recent evaluated outcomes</strong>
-                    </div>
-                    {(detail.recent_outcomes ?? []).length === 0 && (
-                      <div className="tiny muted">No evaluated outcomes for this indicator.</div>
-                    )}
-                    <div className="table-wrap">
-                      {(detail.recent_outcomes ?? []).slice(0, 8).length > 0 && (
-                        <table className="table">
-                          <thead>
-                            <tr>
-                              <th>Observed</th>
-                              <th>Measured</th>
-                              <th>Outcome</th>
-                              <th>Source</th>
-                              <th>Data</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {(detail.recent_outcomes ?? []).slice(0, 8).map((o: any) => (
-                              <tr key={o.id}>
-                                <td>{fmtDateTime(o.observed_at)}</td>
-                                <td className="mono">
-                                  {o.outcome?.measured_value === null
-                                    ? "—"
-                                    : num(o.outcome?.measured_value, 1)}
-                                </td>
-                                <td>
-                                  {o.outcome?.event_occurred === true
-                                    ? "occurred"
-                                    : o.outcome?.event_occurred === false
-                                      ? "not occurred"
-                                      : "unscored"}
-                                </td>
-                                <td className="small">{o.outcome?.data_source ?? "—"}</td>
-                                <td className="small">
-                                  {o.source_kind === "farmer" ? "yours" : "demo"}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      )}
-                    </div>
-                  </div>
-                )}
-                {!detailLoading && !detail && (
-                  <div className="small muted">Detail unavailable right now.</div>
-                )}
-              </div>
-            )}
+      {data?.demo && (
+        <section className="demo-section">
+          <Banner kind="demo">
+            <b>{t("Sample data for demonstration")}</b> ·{" "}
+            {t("Synthetic farmer answers; weather checks use real archived weather. Never real evidence, never used in chatbot answers.")}
+          </Banner>
+          <Card title={t("Sample data for demonstration")}>
+            <Overall table={data.demo} />
+            <SignTable table={data.demo} min={min} />
           </Card>
-        ))}
-      </div>
-
-      <Card title="Method notes" sub="How these numbers are produced">
-        <ul className="list-plain small">
-          {(data.data?.caveats ?? []).map((caveat: string) => (
-            <li key={caveat}>• {caveat}</li>
-          ))}
-          <li>
-            • Indicators are marked “insufficient evidence” below {data.data?.min_sample ?? 10}{" "}
-            scored observations.
-          </li>
-          <li>• Seasonal baselines come from measured archive weather for the same zone and season.</li>
-          <li>• Pest indicators are scored only against verified pest records.</li>
-        </ul>
-      </Card>
+        </section>
+      )}
     </div>
   );
 }

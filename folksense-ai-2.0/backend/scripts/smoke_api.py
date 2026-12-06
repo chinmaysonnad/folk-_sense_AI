@@ -11,11 +11,15 @@ from __future__ import annotations
 
 import os
 import sys
+import uuid
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 os.environ.setdefault("WORKER_ENABLED", "0")
 os.environ.setdefault("AUTO_SEED", "1")
+# Always use the built-in account store so the test never signs up a real
+# Supabase user, even when backend/.env points at Supabase.
+os.environ["AUTH_PROVIDER"] = "local"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -32,6 +36,20 @@ def check(condition, label: str) -> None:
 
 def main() -> int:
     with TestClient(app) as client:
+        print("account")
+        # Every /api route except auth, health and meta needs a session.
+        register = client.post(
+            "/api/auth/register",
+            json={
+                "email": f"smoke-{uuid.uuid4().hex[:10]}@example.com",
+                "password": "Smoke-test-pass-1",
+                "name": "Smoke Test",
+            },
+        )
+        check(register.status_code == 201, "account registered")
+        client.headers["Authorization"] = f"Bearer {register.json()['token']}"
+        check(client.get("/api/auth/me").status_code == 200, "session accepted")
+
         print("health / meta")
         health = client.get("/api/health")
         check(health.status_code == 200 and health.json()["status"] == "ok", "health ok")

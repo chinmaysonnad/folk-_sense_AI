@@ -1,0 +1,675 @@
+{
+ "location": "Tumakuru, South Interior Karnataka",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 74,
+   "n_hits": 67,
+   "hit_rate": 0.9054054054054054,
+   "baseline_hit_rate": 0.9092162162162163,
+   "ci_low": 0.8173774141493173,
+   "ci_high": 0.9534200620157751,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.9092162162162163,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.9090909090909091
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 9,
+    "hit_rate": 0.9,
+    "baseline_hit_rate": 0.9,
+    "n_years_possible": 10,
+    "ci_low": 0.5958499732047615,
+    "ci_high": 0.9821237869049271,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.9
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 28,
+     "hit_rate": 0.9333333333333333,
+     "ci_low": 0.7867654163738308,
+     "ci_high": 0.9815229762087295,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 44,
+     "n_hits": 38,
+     "hit_rate": 0.8636363636363636,
+     "ci_low": 0.7329054695148456,
+     "ci_high": 0.9359704550244412,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 326,
+   "hit_rate": 0.34207764952780695,
+   "baseline_hit_rate": 0.3500545645330535,
+   "ci_low": 0.31264575500230607,
+   "ci_high": 0.3727775748239516,
+   "p_value": 0.7641179410294853,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.3500545645330535,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.25236096537250785,
+     "daily_rain_rate_outside_window": 0.2603173392325883
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 42,
+    "hit_rate": 0.3442622950819672,
+    "baseline_hit_rate": 0.3728032786885246,
+    "n_years_possible": 10,
+    "ci_low": 0.2658673683825975,
+    "ci_high": 0.4321653757057835,
+    "p_value": 0.8385807096451774,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.26639344262295084,
+     "daily_rain_rate_outside_window": 0.27919383521043273
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 129,
+     "hit_rate": 0.3477088948787062,
+     "ci_low": 0.3010326013921752,
+     "ci_high": 0.3975066147459904,
+     "p_value": 0.6721639180409795,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 190,
+     "hit_rate": 0.3345070422535211,
+     "ci_low": 0.2969318653586187,
+     "ci_high": 0.3743056829161925,
+     "p_value": 0.8245877061469266,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 65,
+   "n_condition_met": 24,
+   "n_hits": 14,
+   "hit_rate": 0.5833333333333334,
+   "baseline_hit_rate": 0.49204166666666665,
+   "ci_low": 0.3883466586522876,
+   "ci_high": 0.7553239739018824,
+   "p_value": 0.18990504747626186,
+   "p_adjusted": 0.6646676661669165,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.49204166666666665,
+    "n_years_possible": 65,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 65,
+     "consequent_median_mm": 124.4,
+     "baseline_consequent_rate": 0.49230769230769234
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 3,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.7,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 124.4,
+     "baseline_consequent_rate": 0.7
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 7,
+     "n_hits": 6,
+     "hit_rate": 0.8571428571428571,
+     "ci_low": 0.4868721707256811,
+     "ci_high": 0.9743203756552565,
+     "p_value": 0.09245377311344327,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 13,
+     "n_hits": 8,
+     "hit_rate": 0.6153846153846154,
+     "ci_low": 0.355228915126657,
+     "ci_high": 0.8229029220223743,
+     "p_value": 0.3963018490754623,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 75,
+   "n_hits": 74,
+   "hit_rate": 0.9866666666666667,
+   "baseline_hit_rate": 0.9870466666666664,
+   "ci_low": 0.9282663444557845,
+   "ci_high": 0.9976424488609515,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.9870466666666664,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.987012987012987
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 44,
+     "n_hits": 43,
+     "hit_rate": 0.9772727272727273,
+     "ci_low": 0.8819229030178671,
+     "ci_high": 0.9959767479399467,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 328,
+   "hit_rate": 0.3445378151260504,
+   "baseline_hit_rate": 0.35025735294117644,
+   "ci_low": 0.31502971537476643,
+   "ci_high": 0.3752954977989733,
+   "p_value": 0.6866566716641679,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.35025735294117644,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.2605042016806723,
+     "daily_rain_rate_outside_window": 0.2597254004576659
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 44,
+    "hit_rate": 0.35772357723577236,
+    "baseline_hit_rate": 0.37068699186991877,
+    "n_years_possible": 10,
+    "ci_low": 0.2785047218233095,
+    "ci_high": 0.4455602619334859,
+    "p_value": 0.688655672163918,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.2926829268292683,
+     "daily_rain_rate_outside_window": 0.2772835112692764
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 122,
+     "hit_rate": 0.3288409703504043,
+     "ci_low": 0.28300401158154076,
+     "ci_high": 0.37818608089232675,
+     "p_value": 0.928535732133933,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 193,
+     "hit_rate": 0.3397887323943662,
+     "ci_low": 0.30203000532866536,
+     "ci_high": 0.37969996161822633,
+     "p_value": 0.7086456771614192,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 47,
+   "n_hits": 0,
+   "hit_rate": 0.0,
+   "baseline_hit_rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.07555760416399632,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 4,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 15,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.20388330103584862,
+     "p_value": 1.0,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 27,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.12455502974186705,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Tumakuru, South Interior Karnataka",
+   "region": "south_interior",
+   "lat": 13.3392,
+   "lon": 77.114,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 75,
+   "hit_rate": 0.974025974025974,
+   "baseline_hit_rate": 0.6711428571428572,
+   "ci_low": 0.9101541722024686,
+   "ci_high": 0.9928478401921068,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.0034982508745627187,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.6711428571428572,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 0.6742999999999999,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": 0.017491254372813594,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 44,
+     "hit_rate": 0.9565217391304348,
+     "ci_low": 0.8546774097378094,
+     "ci_high": 0.9879945544014435,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.475711+00:00"
+  }
+ ]
+}

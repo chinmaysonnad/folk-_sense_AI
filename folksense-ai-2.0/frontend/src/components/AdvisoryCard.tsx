@@ -1,3 +1,4 @@
+import { useI18n } from "../lib/i18n";
 import { Badge, Banner, Card } from "./ui";
 
 export type Advisory = {
@@ -24,10 +25,10 @@ export type Advisory = {
   };
 };
 
-const URGENCY: Record<string, { label: string; tone: string }> = {
-  high: { label: "Act today", tone: "badge-red" },
-  medium: { label: "Act this week", tone: "badge-amber" },
-  low: { label: "Prepare", tone: "badge-green" },
+const URGENCY: Record<string, { key: string; tone: string }> = {
+  high: { key: "Act today", tone: "badge-red" },
+  medium: { key: "Act this week", tone: "badge-amber" },
+  low: { key: "Prepare", tone: "badge-green" },
 };
 
 function Steps({ title, items }: { title: string; items?: string[] }) {
@@ -59,14 +60,18 @@ type Props = {
 };
 
 export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
-  const title = "Solution for this observation";
+  const { t } = useI18n();
+  const title = t("Solution for this observation");
 
   if (loading) {
     return (
-      <Card title={title} sub="Reading your words, the crop stage and the forecast…">
+      <Card
+        title={title}
+        sub={t("Reading your words, the crop stage and the forecast…")}
+      >
         <div className="row" style={{ gap: 10 }}>
           <span className="spinner" />
-          <span className="small muted">Preparing advice in your language…</span>
+          <span className="small muted">{t("Preparing advice in your language…")}</span>
         </div>
       </Card>
     );
@@ -78,7 +83,7 @@ export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
         <Banner kind="error">{error}</Banner>
         {onRetry && (
           <button className="btn btn-sm" type="button" style={{ marginTop: 10 }} onClick={onRetry}>
-            Try again
+            {t("Try again")}
           </button>
         )}
       </Card>
@@ -92,12 +97,14 @@ export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
   return (
     <Card
       title={title}
-      sub={`Written in ${data.language_name} from your own words and this field's forecast.`}
+      sub={t("Written in {lang} from your own words and this field's forecast.", {
+        lang: data.language_name,
+      })}
     >
       <div className="row" style={{ gap: 6, marginBottom: 10 }}>
-        <Badge tone={urgency.tone}>{urgency.label}</Badge>
+        <Badge tone={urgency.tone}>{t(urgency.key)}</Badge>
         <Badge tone="badge-blue">
-          {data.provider === "gemini" ? "AI solution" : "Offline guide"}
+          {data.provider === "gemini" ? t("AI solution") : t("Offline guide")}
         </Badge>
         {data.context?.crop && <Badge tone="badge-gray">{data.context.crop}</Badge>}
         {data.context?.days_since_sowing != null && (
@@ -111,14 +118,14 @@ export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
         </div>
       )}
 
-      <Steps title="What to do now" items={data.immediate_actions} />
-      <Steps title="Other treatment options" items={data.treatment} />
-      <Steps title="Likely causes" items={data.likely_causes} />
-      <Steps title="Prevention for next time" items={data.prevention} />
+      <Steps title={t("What to do now")} items={data.immediate_actions} />
+      <Steps title={t("Other treatment options")} items={data.treatment} />
+      <Steps title={t("Likely causes")} items={data.likely_causes} />
+      <Steps title={t("Prevention for next time")} items={data.prevention} />
 
       {data.watch_for && (
         <div style={{ marginTop: 14 }}>
-          <div className="label">Watch for</div>
+          <div className="label">{t("Watch for")}</div>
           <div className="small" style={{ marginTop: 4 }}>
             {data.watch_for}
           </div>
@@ -126,7 +133,7 @@ export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
       )}
       {data.when_to_consult && (
         <div style={{ marginTop: 14 }}>
-          <div className="label">When to ask an expert</div>
+          <div className="label">{t("When to ask an expert")}</div>
           <div className="small" style={{ marginTop: 4 }}>
             {data.when_to_consult}
           </div>
@@ -135,7 +142,7 @@ export default function AdvisoryCard({ data, loading, error, onRetry }: Props) {
 
       {data.context?.rain_next_3_days_mm != null && (
         <div className="tiny muted" style={{ marginTop: 14 }}>
-          Forecast used: {data.context.rain_next_3_days_mm} mm in the next 3 days
+          {t("Forecast used: {n} mm in the next 3 days", { n: data.context.rain_next_3_days_mm })}
           {data.context.forecast_source ? ` · ${data.context.forecast_source}` : ""}
         </div>
       )}

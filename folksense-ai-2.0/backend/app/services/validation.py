@@ -52,7 +52,7 @@ def _coords(obs: FolkObservation) -> tuple[float, float]:
     farm = obs.farm
     if farm is not None and farm.latitude is not None and farm.longitude is not None:
         return float(farm.latitude), float(farm.longitude)
-    return coords_for(None, None, obs.region)
+    return coords_for(None, None, obs.region, obs.district)
 
 
 def _compare(value: float, operator: str, threshold: float) -> bool:

@@ -30,12 +30,36 @@ class EmailRequest(BaseModel):
     email: str = Field(min_length=5, max_length=200)
 
 
+class EmailCodeVerify(BaseModel):
+    email: str = Field(min_length=5, max_length=200)
+    code: str = Field(min_length=4, max_length=12)
+
+
+class PhoneStart(BaseModel):
+    phone: str = Field(min_length=6, max_length=24)
+    # "login" texts a code only to a registered number; "register" creates one.
+    mode: Literal["login", "register"] = "login"
+    name: str = Field(default="", max_length=120)
+
+
+class PhoneVerify(BaseModel):
+    phone: str = Field(min_length=6, max_length=24)
+    code: str = Field(min_length=4, max_length=12)
+    # Profile details for a new account (ignored for an existing one).
+    name: str = Field(default="", max_length=120)
+    language: Language = "en"
+    village: str = Field(default="", max_length=120)
+    district: str = Field(default="", max_length=80)
+
+
 class TokenRequest(BaseModel):
-    token: str = Field(min_length=10, max_length=200)
+    # Also carries a Supabase access token (a JWT), which is long.
+    token: str = Field(min_length=10, max_length=4096)
 
 
 class PasswordResetConfirm(BaseModel):
-    token: str = Field(min_length=10, max_length=200)
+    # Also carries a Supabase access token (a JWT), which is long.
+    token: str = Field(min_length=10, max_length=4096)
     password: str = Field(min_length=8, max_length=200)
 
 
@@ -138,12 +162,22 @@ class AdvisoryRequest(BaseModel):
     language: Language | None = None
 
 
+class OccurrenceUpdate(BaseModel):
+    """The farmer's own report of whether the predicted event happened.
+
+    `None` clears the report.
+    """
+
+    occurred: bool | None = None
+
+
 class ObservationCreate(BaseModel):
     farmer_id: str
     farm_id: str | None = None
     crop_id: str | None = None
     input_mode: Literal["voice", "text"] = "text"
     original_text: str = Field(min_length=2, max_length=4000)
+    original_text_en: str = Field(default="", max_length=4000)
     transcript: str = ""
     language: Language = "en"
     observed_at: datetime | None = None

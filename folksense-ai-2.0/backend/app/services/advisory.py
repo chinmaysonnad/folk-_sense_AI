@@ -204,7 +204,7 @@ def gemini_advisory(obs: FolkObservation, ctx: dict[str, Any], language: str) ->
     }
     url = GEMINI_URL.format(model=settings.gemini_model)
     with httpx.Client(timeout=45.0) as client:
-        resp = client.post(url, params={"key": settings.gemini_api_key}, json=body)
+        resp = client.post(url, headers={"x-goog-api-key": settings.gemini_api_key}, json=body)
     if resp.status_code != 200:
         raise RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:200]}")
     candidates = resp.json().get("candidates") or []

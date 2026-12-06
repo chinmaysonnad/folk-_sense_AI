@@ -181,6 +181,9 @@ class FolkObservation(Base):
     input_mode: Mapped[str] = mapped_column(String(12), default="text")
     original_text: Mapped[str] = mapped_column(Text)
     transcript: Mapped[str] = mapped_column(Text, default="")
+    # The same statement in English, so a record can be read in both the
+    # language it was spoken in and in English.
+    original_text_en: Mapped[str] = mapped_column(Text, default="")
     language: Mapped[str] = mapped_column(String(8), default="en")
     audio_ref: Mapped[str | None] = mapped_column(String(300), nullable=True)
     audio_retained: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -193,7 +196,43 @@ class FolkObservation(Base):
     dataset_tag: Mapped[str] = mapped_column(String(60), default="")
     evaluation_status: Mapped[str] = mapped_column(String(32), default="pending", index=True)
     evaluation_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # What the farmer says actually happened, independent of the measured
+    # weather score. Changeable at any time from the Observations screen.
+    reported_occurred: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    reported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    # --- Folk-sign observations saved from the chatbot (services/sign_tracking).
+    # These rows have evaluation_status "sign_tracking" and no ObservationStructure,
+    # so the indicator evaluator never touches them. original_text holds the
+    # farmer's own words (text only, never audio).
+    sign_code: Mapped[str | None] = mapped_column(String(200), nullable=True, index=True)
+    # chat (saved automatically from Ask FolkSense) | catalogue | web | demo
+    sign_source: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    sign_name: Mapped[str] = mapped_column(String(200), default="")
+    # folk_collection | found_online | weather_science | no_evidence (null: the
+    # bot only asked a clarifying question so far)
+    answer_label: Mapped[str | None] = mapped_column(String(24), nullable=True)
+    reading_headline: Mapped[str] = mapped_column(Text, default="")
+    # rain | heavy_rain | no_rain | drought | good_harvest | poor_harvest | other
+    prediction_type: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    prediction_text: Mapped[str] = mapped_column(Text, default="")
+    time_scale: Mapped[str] = mapped_column(String(16), default="")
+    window_hours: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    check_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    check_date_source: Mapped[str] = mapped_column(String(120), default="")
+    forecast_snapshot: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    # yes | no | not_sure
+    farmer_verdict: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    farmer_verdict_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    farmer_verdict_first_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # hit | miss | unavailable (rain / heavy_rain / no_rain / drought only)
+    weather_verdict: Mapped[str | None] = mapped_column(String(12), nullable=True)
+    weather_detail: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    weather_checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # who counts as one reporter for de-duplication: the farmer id, or a
+    # synthetic "demo-NNN" for labelled demo rows
+    reporter_key: Mapped[str] = mapped_column(String(64), default="")
 
     farm: Mapped["Farm | None"] = relationship()
     crop: Mapped["FarmerCrop | None"] = relationship()
@@ -403,7 +442,15 @@ class Account(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     email: Mapped[str] = mapped_column(String(200), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(200))
+    # Empty when the password is held by Supabase Auth instead.
+    password_hash: Mapped[str] = mapped_column(String(200), default="")
+    # `sub` of the Supabase Auth user, when that provider handles credentials.
+    supabase_user_id: Mapped[str | None] = mapped_column(
+        String(64), nullable=True, unique=True, index=True
+    )
+    # E.164 phone number for accounts that sign in with an SMS code. Such
+    # accounts carry a placeholder email (see routers/auth.py PHONE_EMAIL_DOMAIN).
+    phone: Mapped[str | None] = mapped_column(String(20), nullable=True, index=True)
     name: Mapped[str] = mapped_column(String(120), default="")
     language: Mapped[str] = mapped_column(String(8), default="en")
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -458,3 +505,53 @@ class AppMeta(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )
+
+
+class HealthPlant(Base):
+    """A medicinal plant record for the human-health assistant (Remedies page).
+
+    Loaded from backend/data/health/plants_*.json (upsert by id), with
+    health_safety_overrides.json merged on top. Plant data only: no user
+    messages or health details are ever stored here or anywhere else.
+    """
+
+    __tablename__ = "health_plants"
+
+    id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    names: Mapped[dict] = mapped_column(JSON, default=dict)
+    botanical: Mapped[str] = mapped_column(String(200), default="")
+    parts: Mapped[list] = mapped_column(JSON, default=list)
+    uses: Mapped[list] = mapped_column(JSON, default=list)
+    cited: Mapped[str] = mapped_column(Text, default="")
+    name_clash_with: Mapped[list] = mapped_column(JSON, default=list)
+    risk: Mapped[str] = mapped_column(String(40), default="")
+    pregnancy_caution: Mapped[bool] = mapped_column(Boolean, default=False)
+    caution_note: Mapped[str] = mapped_column(Text, default="")
+    emergency_only_uses: Mapped[list] = mapped_column(JSON, default=list)
+    endangered_wild: Mapped[bool] = mapped_column(Boolean, default=False)
+    source_file: Mapped[str] = mapped_column(String(120), default="")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class WebLookup(Base):
+    """A chatbot web lookup: a sign that is not in the folk collection (Tier 2),
+    or the science check for a matched sign (query_key "science:<sign id>",
+    label SCIENCE_STRONG / SCIENCE_PARTIAL / SCIENCE_NONE / SCIENCE_UNKNOWN).
+
+    Saved for human review only: nothing here is added to the catalogue
+    automatically. status: unreviewed | approved | rejected.
+    """
+
+    __tablename__ = "web_lookups"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    query: Mapped[str] = mapped_column(String(300), index=True)
+    query_key: Mapped[str] = mapped_column(String(300), index=True)
+    language: Mapped[str] = mapped_column(String(8), default="en")
+    label: Mapped[str] = mapped_column(String(40))
+    summary: Mapped[str] = mapped_column(Text, default="")
+    science: Mapped[str] = mapped_column(Text, default="")
+    sources: Mapped[list] = mapped_column(JSON, default=list)
+    provider: Mapped[str] = mapped_column(String(40), default="")
+    status: Mapped[str] = mapped_column(String(20), default="unreviewed", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)

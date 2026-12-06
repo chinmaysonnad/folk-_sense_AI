@@ -1,0 +1,66 @@
+{
+  "reviewed": false,
+  "note": "Team-written household preparations and home care, NOT from the source tables. Food-level practices. Must be reviewed by an Ayurveda practitioner before the demo.",
+  "translations_reviewed": false,
+  "translations_note": "how_hi / how_kn / stop_if_hi / stop_if_kn are machine-assisted translations of how_en / stop_if_en with every number and unit unchanged. Not yet reviewed by a Hindi or Kannada speaker.",
+  "remedies": [
+    {
+      "id": "elaichi_nausea",
+      "plant_id": "elaichi",
+      "for": ["nausea", "vomiting", "vomiting sensation"],
+      "how_en": "Crush 1 or 2 cardamom pods. Chew the seeds slowly, or steep them in a cup of hot water for 5 minutes and sip it in small amounts.",
+      "how_hi": "1 या 2 इलायची कूट लें। बीज धीरे-धीरे चबाएँ, या उन्हें 1 कप गरम पानी में 5 मिनट भिगोकर रखें और थोड़ा-थोड़ा घूँट लें।",
+      "how_kn": "1 ಅಥವಾ 2 ಏಲಕ್ಕಿ ಕಾಯಿಗಳನ್ನು ಜಜ್ಜಿ. ಬೀಜಗಳನ್ನು ನಿಧಾನವಾಗಿ ಅಗಿಯಿರಿ, ಅಥವಾ 1 ಕಪ್ ಬಿಸಿ ನೀರಿನಲ್ಲಿ 5 ನಿಮಿಷ ನೆನೆಸಿ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಹೀರಿ.",
+      "pregnancy_ok": true,
+      "check_medicine_interactions": false,
+      "topical": false
+    },
+    {
+      "id": "dhaniya_gas",
+      "plant_id": "dhaniya",
+      "for": ["indigestion", "gas", "flatulence", "bloating", "stomach ache from gas"],
+      "how_en": "Soak 1 teaspoon of coriander seeds in a cup of water for a few hours, then strain and sip. Or boil them in a cup of water for 5 minutes and sip warm.",
+      "how_hi": "1 छोटा चम्मच धनिया के बीज 1 कप पानी में कुछ घंटे भिगो दें, फिर छानकर घूँट-घूँट पिएँ। या उन्हें 1 कप पानी में 5 मिनट उबालें और गुनगुना घूँट-घूँट पिएँ।",
+      "how_kn": "1 ಟೀ ಚಮಚ ಕೊತ್ತಂಬರಿ ಬೀಜವನ್ನು 1 ಕಪ್ ನೀರಿನಲ್ಲಿ ಕೆಲವು ಗಂಟೆ ನೆನೆಸಿ, ನಂತರ ಸೋಸಿ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕುಡಿಯಿರಿ. ಅಥವಾ 1 ಕಪ್ ನೀರಿನಲ್ಲಿ 5 ನಿಮಿಷ ಕುದಿಸಿ ಬೆಚ್ಚಗಿರುವಾಗ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕುಡಿಯಿರಿ.",
+      "pregnancy_ok": true,
+      "check_medicine_interactions": true,
+      "topical": false
+    },
+    {
+      "id": "tulsi_cold",
+      "plant_id": "tulsi",
+      "for": ["cough", "cold", "indigestion"],
+      "how_en": "Boil 5 or 6 fresh tulsi leaves in a cup of water for 5 minutes. Strain and sip warm.",
+      "how_hi": "5 या 6 ताज़ी तुलसी की पत्तियाँ 1 कप पानी में 5 मिनट उबालें। छानकर गुनगुना घूँट-घूँट पिएँ।",
+      "how_kn": "5 ಅಥವಾ 6 ತಾಜಾ ತುಳಸಿ ಎಲೆಗಳನ್ನು 1 ಕಪ್ ನೀರಿನಲ್ಲಿ 5 ನಿಮಿಷ ಕುದಿಸಿ. ಸೋಸಿ ಬೆಚ್ಚಗಿರುವಾಗ ಸ್ವಲ್ಪ ಸ್ವಲ್ಪ ಕುಡಿಯಿರಿ.",
+      "pregnancy_ok": false,
+      "check_medicine_interactions": true,
+      "topical": false
+    },
+    {
+      "id": "aloe_burn",
+      "plant_id": "ghee_kunwar",
+      "for": ["minor burn", "burn"],
+      "how_en": "First hold the burn under cool running water for 10 minutes. Then, for a small burn with no blisters, apply the clear gel from a fresh aloe leaf.",
+      "how_hi": "पहले जले हिस्से को 10 मिनट तक बहते ठंडे पानी के नीचे रखें। फिर, अगर जलन छोटी है और छाले नहीं हैं, तो ताज़ी एलोवेरा (घीकुंवार) पत्ती का साफ़ जेल लगाएँ।",
+      "how_kn": "ಮೊದಲು ಸುಟ್ಟ ಭಾಗವನ್ನು 10 ನಿಮಿಷ ಹರಿಯುವ ತಣ್ಣೀರಿನ ಕೆಳಗೆ ಹಿಡಿಯಿರಿ. ನಂತರ, ಗುಳ್ಳೆಗಳಿಲ್ಲದ ಸಣ್ಣ ಸುಟ್ಟಗಾಯಕ್ಕೆ ತಾಜಾ ಲೋಳೆಸರ ಎಲೆಯ ಸ್ಪಷ್ಟ ಜೆಲ್ ಹಚ್ಚಿ.",
+      "stop_if_en": "Blisters, a burn bigger than the person's palm, a burn on the face, hands or private parts, or any burn on a child: see a doctor.",
+      "stop_if_hi": "छाले हों, जलन व्यक्ति की हथेली से बड़ी हो, चेहरे, हाथों या गुप्तांगों पर जलन हो, या किसी बच्चे को कोई भी जलन हो: डॉक्टर को दिखाएँ।",
+      "stop_if_kn": "ಗುಳ್ಳೆಗಳಿದ್ದರೆ, ಸುಟ್ಟಗಾಯ ವ್ಯಕ್ತಿಯ ಅಂಗೈಗಿಂತ ದೊಡ್ಡದಾಗಿದ್ದರೆ, ಮುಖ, ಕೈ ಅಥವಾ ಗುಪ್ತಾಂಗಗಳ ಮೇಲೆ ಸುಟ್ಟಿದ್ದರೆ, ಅಥವಾ ಮಗುವಿಗೆ ಯಾವುದೇ ಸುಟ್ಟಗಾಯವಾಗಿದ್ದರೆ: ವೈದ್ಯರನ್ನು ಕಾಣಿ.",
+      "pregnancy_ok": true,
+      "check_medicine_interactions": false,
+      "topical": true
+    }
+  ],
+  "home_care": [
+    {
+      "id": "fever_home_care",
+      "for": ["fever"],
+      "how_en": "Rest, drink plenty of fluids and wear light clothes. A lukewarm (not cold) sponge on the body can bring comfort.",
+      "how_hi": "आराम करें, खूब तरल पदार्थ पिएँ और हल्के कपड़े पहनें। शरीर पर गुनगुने (ठंडे नहीं) पानी से स्पंज करने से आराम मिल सकता है।",
+      "how_kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ, ಸಾಕಷ್ಟು ದ್ರವ ಕುಡಿಯಿರಿ ಮತ್ತು ಹಗುರವಾದ ಬಟ್ಟೆ ಧರಿಸಿ. ದೇಹವನ್ನು ಉಗುರುಬೆಚ್ಚಗಿನ (ತಣ್ಣಗಲ್ಲದ) ನೀರಿನಿಂದ ಒರೆಸಿದರೆ ಆರಾಮ ಸಿಗಬಹುದು.",
+      "escalate_in_pregnancy": true,
+      "escalate_for_children_under_1": true
+    }
+  ]
+}

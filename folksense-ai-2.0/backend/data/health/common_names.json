@@ -1,0 +1,34 @@
+{
+  "reviewed": false,
+  "note": "Team-written. Verify with a local speaker or botanist.",
+  "names": {
+    "Hydrocotyle asiatica": {"english": "Gotu Kola (Indian pennywort)", "hindi": "Brahmi, Mandukparni", "botanical_current": "Centella asiatica"},
+    "Erythrina indica": {"english": "Indian coral tree", "hindi": "Pangara"},
+    "Cocos nucifera": {"english": "Coconut", "hindi": "Nariyal"},
+    "Piper betle": {"english": "Betel leaf", "hindi": "Paan"},
+    "Cassia sophera": {"english": "Senna sophera", "hindi": "Kasondi"},
+    "Citrus medica": {"english": "Citron", "hindi": "Bijora"},
+    "Cucurbita pepo": {"english": "Pumpkin", "hindi": "Kaddu"},
+    "Hibiscus populneus": {"english": "Portia tree", "hindi": "Paras pipal", "botanical_current": "Thespesia populnea"},
+    "Melia azadirachta": {"english": "Neem", "botanical_current": "Azadirachta indica"},
+    "Clitoria ternatea": {"english": "Butterfly pea", "hindi": "Aparajita"},
+    "Emblica officinalis": {"botanical_current": "Phyllanthus emblica"},
+    "Holarrhena antidysenterica": {"english": "Kurchi", "hindi": "Kutaj"},
+    "Pandanus odoratissimus": {"botanical_current": "Pandanus fascicularis"},
+    "Fumaria vaillantii": {"english": "Fumitory", "hindi": "Pitpapra"},
+    "Cassia tora": {"english": "Sickle senna", "hindi": "Chakvad"},
+    "Pongamia glabra": {"english": "Indian beech", "hindi": "Karanj", "botanical_current": "Pongamia pinnata"},
+    "Tamarindus indica": {"english": "Tamarind", "hindi": "Imli"},
+    "Ficus religiosa": {"english": "Sacred fig", "hindi": "Peepal"},
+    "Sesbania grandiflora": {"english": "Agati", "hindi": "Agasti"},
+    "Datura stramonium": {"english": "Thorn apple", "hindi": "Dhatura"},
+    "Panicum dactylum": {"english": "Bermuda grass", "hindi": "Doob", "botanical_current": "Cynodon dactylon"},
+    "Ficus glomerata": {"english": "Cluster fig", "hindi": "Gular", "botanical_current": "Ficus racemosa"},
+    "Annona squamosa": {"english": "Custard apple", "hindi": "Sitaphal"},
+    "Hibiscus rosa-sinensis": {"english": "Hibiscus", "hindi": "Gudhal"},
+    "Moringa concanensis": {"english": "Konkan moringa"}
+  },
+  "doctor_only_conditions_added": [
+    "syphilis", "gonorrhoea", "chlamydia", "genital herpes", "genital warts", "hiv", "aids", "sexually transmitted infection", "std", "sti", "tuberculosis", "typhoid", "dengue", "pneumonia"
+  ]
+}

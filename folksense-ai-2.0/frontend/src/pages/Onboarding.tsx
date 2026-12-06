@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Banner, Field, useToast } from "../components/ui";
+import { LogoMark, Wordmark } from "../components/Logo";
 import api from "../lib/api";
-import { LANGUAGE_OPTIONS } from "../lib/i18n";
+import { LANGUAGE_OPTIONS, useI18n } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 export default function Onboarding() {
   const { meta, farmers, setFarmer, reloadFarmers } = useStore();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -86,28 +88,28 @@ export default function Onboarding() {
       <aside className="onboarding-aside">
         <div>
           <div className="row" style={{ gap: 10, marginBottom: 26 }}>
-            <div className="brand-mark">F</div>
+            <LogoMark tone="glass" />
             <div>
-              <div className="brand-name" style={{ color: "#fff" }}>
-                FolkSense AI 2.0
+              <div style={{ color: "#fff" }}>
+                <Wordmark suffix="AI 2.0" />
               </div>
               <div className="brand-sub">Folk knowledge · crop lifecycle · alerts</div>
             </div>
           </div>
-          <h1>Your field knowledge, checked against the weather.</h1>
+          <h1>{t("Your field knowledge, checked against the weather.")}</h1>
           <p style={{ marginTop: 14 }}>
             Track each crop's stage and harvest window, record the signs you observe in
             Kannada, Hindi, Marathi or English, and see how often those signs actually held up -
             with official forecasts kept separate from folk evidence.
           </p>
-          <ul className="list-plain" style={{ marginTop: 22, maxWidth: 420, color: "#dcefe3" }}>
+          <ul className="list-plain" style={{ marginTop: 22, maxWidth: 420, color: "rgba(238, 242, 234, 0.88)" }}>
             <li>✓ Curated crop-variety durations, shown as a harvest window</li>
             <li>✓ Voice or text observations, confirmed by you before saving</li>
             <li>✓ Honest reliability: sample size, false alarms and seasonal baseline</li>
             <li>✓ Alerts that label forecast and folk evidence separately</li>
           </ul>
         </div>
-        <div className="tiny" style={{ color: "#a7c9b8", maxWidth: 420 }}>
+        <div className="tiny" style={{ color: "rgba(238, 242, 234, 0.6)", maxWidth: 420 }}>
           Harvest dates and stages are estimates from curated catalogue data, not guarantees.
           Folk indicators are never treated as a forecast until enough real observations have
           been evaluated.
@@ -118,15 +120,15 @@ export default function Onboarding() {
         <div className="onboarding-card">
           <div className="steps">
             <span className="step-dot active">1</span>
-            <span className="small muted">Profile</span>
+            <span className="small muted">{t("Profile")}</span>
             <span className="step-dot">2</span>
-            <span className="small muted">Field</span>
+            <span className="small muted">{t("Field")}</span>
             <span className="step-dot">3</span>
-            <span className="small muted">Crop</span>
+            <span className="small muted">{t("Crop")}</span>
           </div>
-          <h2 style={{ marginBottom: 4 }}>Create your farmer profile</h2>
+          <h2 style={{ marginBottom: 4 }}>{t("Create your farmer profile")}</h2>
           <p className="small muted" style={{ marginBottom: 18 }}>
-            Used for your farm records and to pick the right agro-climatic zone.
+            {t("Used for your farm records and to pick the right agro-climatic zone.")}
           </p>
 
           {error && (
@@ -136,7 +138,7 @@ export default function Onboarding() {
           )}
 
           <form onSubmit={submit}>
-            <Field label="Name or farmer ID">
+            <Field label={t("Name or farmer ID")}>
               <input
                 value={form.name}
                 onChange={(e) => update("name", e.target.value)}
@@ -146,16 +148,16 @@ export default function Onboarding() {
             </Field>
 
             <div className="form-grid">
-              <Field label="Preferred language">
+              <Field label={t("Website language")}>
                 <select value={form.language} onChange={(e) => update("language", e.target.value)}>
                   {LANGUAGE_OPTIONS.map((l) => (
                     <option key={l.code} value={l.code}>
-                      {l.label}
+                      {l.native}
                     </option>
                   ))}
                 </select>
               </Field>
-              <Field label="District">
+              <Field label={t("District")}>
                 <select
                   value={form.district}
                   onChange={(e) => update("district", e.target.value)}
@@ -169,21 +171,21 @@ export default function Onboarding() {
                   ))}
                 </select>
               </Field>
-              <Field label="Village / location">
+              <Field label={t("Village / location")}>
                 <input
                   value={form.village}
                   onChange={(e) => update("village", e.target.value)}
                   placeholder="e.g. Siddapura"
                 />
               </Field>
-              <Field label="Phone (optional)">
+              <Field label={t("Phone (optional)")}>
                 <input
                   value={form.phone}
                   onChange={(e) => update("phone", e.target.value)}
                   placeholder="Optional"
                 />
               </Field>
-              <Field label="Latitude (optional)">
+              <Field label={t("Latitude (optional)")}>
                 <input
                   value={form.latitude}
                   onChange={(e) => update("latitude", e.target.value)}
@@ -191,7 +193,7 @@ export default function Onboarding() {
                   inputMode="decimal"
                 />
               </Field>
-              <Field label="Longitude (optional)">
+              <Field label={t("Longitude (optional)")}>
                 <input
                   value={form.longitude}
                   onChange={(e) => update("longitude", e.target.value)}
@@ -208,7 +210,7 @@ export default function Onboarding() {
               disabled={locating}
               style={{ marginBottom: 14 }}
             >
-              {locating ? <span className="spinner" /> : "◎"} Use my current location
+              {locating ? <span className="spinner" /> : "◎"} {t("Use my current location")}
             </button>
 
             <label className="row small" style={{ alignItems: "flex-start", marginBottom: 18 }}>
@@ -219,13 +221,14 @@ export default function Onboarding() {
                 style={{ marginTop: 3 }}
               />
               <span>
-                Keep my original voice recordings alongside the transcript. If you turn this
-                off, only the text is stored.
+                {t(
+                  "Keep my original voice recordings alongside the transcript. If you turn this off, only the text is stored.",
+                )}
               </span>
             </label>
 
             <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={saving}>
-              {saving ? <span className="spinner" /> : "Create profile"}
+              {saving ? <span className="spinner" /> : t("Create profile")}
             </button>
           </form>
 
@@ -233,7 +236,7 @@ export default function Onboarding() {
             <div style={{ marginTop: 22 }}>
               <div className="divider" />
               <div className="label" style={{ marginBottom: 8 }}>
-                Or continue with an existing profile
+                {t("Or continue with an existing profile")}
               </div>
               <div className="stack" style={{ gap: 8 }}>
                 {farmers.slice(0, 4).map((f) => (
@@ -255,7 +258,7 @@ export default function Onboarding() {
                 ))}
               </div>
               <div className="tiny muted" style={{ marginTop: 10 }}>
-                <Link to="/">Back to the dashboard</Link>
+                <Link to="/">{t("Back to the dashboard")}</Link>
               </div>
             </div>
           )}

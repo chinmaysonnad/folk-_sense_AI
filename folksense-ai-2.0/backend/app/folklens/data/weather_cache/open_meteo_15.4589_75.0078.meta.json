@@ -1,0 +1,13 @@
+{
+  "source_name": "Open-Meteo Historical Weather Archive API",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive?latitude=15.4589&longitude=75.0078&start_date=1940-01-01&end_date=2026-11-27&daily=precipitation_sum&timezone=auto",
+  "lat": 15.43058,
+  "lon": 75.04225,
+  "timezone": "Asia/Kolkata",
+  "start_date": "1940-01-01",
+  "end_date": "2026-11-27",
+  "n_days": 31743,
+  "fetched_at": "2026-12-02T07:27:48.128939+00:00",
+  "data_provenance": "real",
+  "loaded_from_cache": false
+}

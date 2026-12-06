@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 import logging
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from sqlalchemy import func, select
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, selectinload
 
 from ..constants import (
@@ -25,10 +28,13 @@ from ..schemas import (
     DemoLoadRequest,
     InterpretRequest,
     ObservationCreate,
+    OccurrenceUpdate,
 )
 from ..serializers import observation_dict
-from ..services import advisory, auth, interpretation, speech, validation
+from ..services import advisory, auth, folk_chat, interpretation, speech, validation
 from ..seed import DEMO_TAG, load_demo_dataset
+from ..services import sign_tracking
+from ..services.sign_tracking import STATUS as SIGN_STATUS
 
 logger = logging.getLogger("folksense.observations")
 router = APIRouter(tags=["observations"])
@@ -63,10 +69,73 @@ def interpret_text(payload: InterpretRequest) -> dict:
     return {
         "draft": draft,
         "original_text": payload.text,
+        "original_text_en": interpretation.english_rendering(
+            payload.text, payload.language, draft
+        ),
         "language": payload.language,
         "requires_confirmation": True,
         **_options_payload(),
     }
+
+
+class ChatTurn(BaseModel):
+    role: str = Field("user", pattern="^(user|assistant)$")
+    text: str = Field("", max_length=2000)
+
+
+class PendingQuestion(BaseModel):
+    """The clarifying question the bot asked last turn (and the sign it is about)."""
+
+    question: str = Field("", max_length=400)
+    sign_codes: list[str] = Field(default_factory=list, max_length=6)
+    topic: str = Field("", max_length=200)
+    pair: str = Field("", max_length=40)  # sign-pair question (owl, fox_jackal, snake, weaver)
+    # the observation saved for the message this question belongs to; an
+    # answer to the question updates it instead of saving a second one
+    observation_id: str = Field("", max_length=36)
+
+
+class ChatRequest(BaseModel):
+    farmer_id: str
+    # the chat language chosen in the Ask FolkSense picker (also the voice language)
+    language: Literal["en", "hi", "kn", "mr"] = "en"
+    messages: list[ChatTurn] = Field(default_factory=list, max_length=40)
+    pending: PendingQuestion | None = None
+
+
+@router.post("/api/observations/chat")
+def folk_assistant_chat(
+    payload: ChatRequest,
+    account: Account = Depends(auth.get_current_account),
+    db: Session = Depends(get_db),
+) -> dict:
+    """FolkSense chatbot turn: reply, prevention, actions and a monthly risk chart."""
+    farmer = auth.owned_farmer(db, account, payload.farmer_id)
+    try:
+        result = folk_chat.chat(
+            db, farmer, [m.model_dump() for m in payload.messages], payload.language,
+            payload.pending.model_dump() if payload.pending else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+    except folk_chat.ChatUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
+    result["language"] = payload.language
+    # every real search is saved automatically (text only); a failed save must
+    # never break the answer
+    result["observation_id"] = None
+    last_user = next((m.text for m in reversed(payload.messages) if m.role == "user"), "")
+    try:
+        obs = sign_tracking.record_chat(
+            db, farmer, result, last_user, payload.language,
+            payload.pending.observation_id if payload.pending else None,
+        )
+        if obs is not None:
+            result["observation_id"] = obs.id
+    except Exception as exc:  # noqa: BLE001
+        db.rollback()
+        logger.warning("could not save the chat observation: %s", exc.__class__.__name__)
+    return result
 
 
 @router.post("/api/observations/voice")
@@ -134,6 +203,7 @@ async def transcribe_voice(
 
     return {
         "transcript": text,
+        "original_text_en": interpretation.english_rendering(text, language, draft),
         "audio_ref": audio_ref,
         "audio_retained": bool(audio_ref),
         "consent": consent_bool,
@@ -213,6 +283,10 @@ def save_observation(
     window_hours = int(structured["prediction_window_hours"])
     due_at = observed_at + timedelta(hours=window_hours)
 
+    original_text_en = (payload.original_text_en or "").strip() or (
+        interpretation.english_rendering(payload.original_text, payload.language, structured)
+    )
+
     audio_ref = payload.audio_ref
     audio_retained = False
     if audio_ref:
@@ -231,6 +305,7 @@ def save_observation(
         crop_id=crop.id if crop else None,
         input_mode=payload.input_mode,
         original_text=payload.original_text,
+        original_text_en=original_text_en,
         transcript=payload.transcript or payload.original_text,
         language=payload.language,
         audio_ref=audio_ref,
@@ -314,6 +389,8 @@ def list_observations(
         .where(
             FolkObservation.farmer_id == farmer_id,
             FolkObservation.source_kind.in_(kinds),
+            # chatbot sign observations have their own endpoints (/api/sign-observations)
+            FolkObservation.evaluation_status != SIGN_STATUS,
         )
         .order_by(FolkObservation.observed_at.desc())
         .limit(limit)
@@ -325,6 +402,7 @@ def list_observations(
     base_filters = [
         FolkObservation.farmer_id == farmer_id,
         FolkObservation.source_kind.in_(kinds),
+        FolkObservation.evaluation_status != SIGN_STATUS,
     ]
 
     def count_where(*extra) -> int:
@@ -403,6 +481,27 @@ def observation_advisory(
     result["observation_id"] = obs.id
     result["original_text"] = obs.original_text
     return result
+
+
+@router.patch("/api/observations/{observation_id}/occurrence")
+def report_occurrence(
+    observation_id: str,
+    payload: OccurrenceUpdate,
+    account: Account = Depends(auth.get_current_account),
+    db: Session = Depends(get_db),
+) -> dict:
+    """The farmer's own report of whether the predicted event happened.
+
+    Stored separately from the measured weather outcome, and changeable later.
+    """
+    obs = auth.owned_observation(db, account, observation_id)
+    obs.reported_occurred = payload.occurred
+    obs.reported_at = (
+        datetime.now(timezone.utc) if payload.occurred is not None else None
+    )
+    db.commit()
+    db.refresh(obs)
+    return {"observation": observation_dict(obs)}
 
 
 @router.post("/api/observations/{observation_id}/evaluate")

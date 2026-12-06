@@ -31,12 +31,29 @@ class Settings(BaseSettings):
 
     # AI interpretation
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.1-flash-lite"
+
+    # Chatbot web research (Tier 2) when a sign is not in the folk collection.
+    # search_provider: "duckduckgo" (keyless, default) or "none" (no web search
+    # without Gemini). admin_token protects /api/admin/web-lookups; empty = off.
+    search_provider: str = "duckduckgo"
+    research_user_agent: str = "FolkSenseResearch/1.0 (farm advisory app; folk weather sign lookup)"
+    admin_token: str = ""
 
     # Speech to text
     speech_provider: str = ""
     openai_api_key: str = ""
     openai_transcribe_model: str = "whisper-1"
+
+    # Accounts. `auto` uses Supabase Auth when a URL and anon key are set,
+    # otherwise the built-in email + password store.
+    auth_provider: str = "auto"
+    supabase_url: str = ""
+    supabase_anon_key: str = ""
+    # How Supabase sign-up emails confirm the address: "link" works with the
+    # default email template (no custom SMTP needed); "code" needs the
+    # Confirm signup template to include {{ .Token }}.
+    email_confirmation: str = "link"
 
     # Accounts: email verification and password reset
     public_app_url: str = "http://localhost:3000"
@@ -63,6 +80,18 @@ class Settings(BaseSettings):
     auto_seed: bool = True
     min_sample_for_support: int = 10
     demo_observation_count: int = 64
+
+    # Saved folk-sign observations (chatbot "Save this observation") and the
+    # farmer / weather accuracy scores built from them.
+    sign_default_window_days: int = 3  # short-term sign with no lead_time
+    rainy_day_mm: float = 2.5  # same rainy-day threshold as the chatbot
+    heavy_rain_day_mm: float = 30.0  # heavy_rain: one day at or above this...
+    heavy_rain_total_mm: float = 50.0  # ...or a window total at or above this
+    drought_dry_spell_days: int = 21  # drought: this many days in a row below rainy_day_mm
+    score_min_verdicts: int = 10  # below this: "Early data", no percentage
+    zone_min_verdicts: int = 10  # per-zone score only from this many verdicts
+    verdict_edit_days: int = 7  # a farmer verdict can be changed for this long
+    weather_verdict_give_up_days: int = 10  # missing weather after this: "unavailable"
 
     # Manual worker triggers (/api/admin/*). Useful locally, off in production.
     admin_actions_enabled: bool = True
@@ -94,6 +123,23 @@ class Settings(BaseSettings):
             p = BASE_DIR / p
         p.mkdir(parents=True, exist_ok=True)
         return p
+
+    @property
+    def auth_provider_name(self) -> str:
+        choice = (self.auth_provider or "auto").strip().lower()
+        if choice in {"supabase", "local"}:
+            return choice
+        if (self.supabase_url or "").strip() and (self.supabase_anon_key or "").strip():
+            return "supabase"
+        return "local"
+
+    @property
+    def supabase_auth_enabled(self) -> bool:
+        return (
+            self.auth_provider_name == "supabase"
+            and bool((self.supabase_url or "").strip())
+            and bool((self.supabase_anon_key or "").strip())
+        )
 
     @property
     def ai_provider(self) -> str:

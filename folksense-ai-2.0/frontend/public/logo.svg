@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-label="FolkSense">
+  <g transform="translate(4 4)">
+    <rect width="64" height="64" rx="16" fill="#244B3B"/>
+    <path d="M15 49C15 29.5 29.5 15 49 15C49 34.5 34.5 49 15 49Z" fill="#E3E9DD"/>
+    <path d="M15 49L26.4 37.6M37.6 26.4L44 20" stroke="#244B3B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="6" fill="#B87555"/>
+  </g>
+  <text x="86" y="49" font-family="Helvetica, 'Helvetica Neue', Arial, sans-serif" font-size="34" letter-spacing="-0.6" fill="#244B3B"><tspan font-weight="400">Folk</tspan><tspan font-weight="700">Sense</tspan></text>
+</svg>

@@ -1,0 +1,675 @@
+{
+ "location": "Junagadh, Saurashtra (GAU)",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 67,
+   "n_hits": 53,
+   "hit_rate": 0.7910447761194029,
+   "baseline_hit_rate": 0.7658805970149254,
+   "ci_low": 0.6792819349311752,
+   "ci_high": 0.8712431481097087,
+   "p_value": 0.16941529235382308,
+   "p_adjusted": 0.46701649175412296,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.7658805970149254,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.7662337662337663
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 27,
+     "n_hits": 22,
+     "hit_rate": 0.8148148148148148,
+     "ci_low": 0.6330131638145156,
+     "ci_high": 0.9181929285702346,
+     "p_value": 0.5002498750624688,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 40,
+     "n_hits": 31,
+     "hit_rate": 0.775,
+     "ci_low": 0.6249690325768998,
+     "ci_high": 0.8768390867645927,
+     "p_value": 0.17341329335332334,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 128,
+   "hit_rate": 0.13431269674711438,
+   "baseline_hit_rate": 0.14189244491080796,
+   "ci_low": 0.11412536742340085,
+   "ci_high": 0.15743629665932857,
+   "p_value": 0.8315842078960519,
+   "p_adjusted": 0.8920539730134932,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.14189244491080796,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.10073452256033578,
+     "daily_rain_rate_outside_window": 0.10580517201922343
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 30,
+    "hit_rate": 0.2459016393442623,
+    "baseline_hit_rate": 0.25522131147540983,
+    "n_years_possible": 10,
+    "ci_low": 0.17802260046572874,
+    "ci_high": 0.3292939819942614,
+    "p_value": 0.712143928035982,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.20491803278688525,
+     "daily_rain_rate_outside_window": 0.2119774681292618
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 53,
+     "hit_rate": 0.14285714285714285,
+     "ci_low": 0.11090429476833696,
+     "ci_high": 0.18213015015744943,
+     "p_value": 0.6781609195402298,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 84,
+     "hit_rate": 0.14788732394366197,
+     "ci_low": 0.12106132393957714,
+     "ci_high": 0.17944409792172328,
+     "p_value": 0.7126436781609196,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 66,
+   "n_condition_met": 13,
+   "n_hits": 5,
+   "hit_rate": 0.38461538461538464,
+   "baseline_hit_rate": 0.5025769230769231,
+   "ci_low": 0.17709707797762575,
+   "ci_high": 0.6447710848733431,
+   "p_value": 0.8920539730134932,
+   "p_adjusted": 0.8920539730134932,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.5025769230769231,
+    "n_years_possible": 66,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 66,
+     "consequent_median_mm": 130.2,
+     "baseline_consequent_rate": 0.5
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 6,
+    "n_hits": 5,
+    "hit_rate": 0.8333333333333334,
+    "baseline_hit_rate": 0.9017500000000002,
+    "n_years_possible": 10,
+    "ci_low": 0.43649717781352987,
+    "ci_high": 0.9699466302516935,
+    "p_value": 1.0,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 130.2,
+     "baseline_consequent_rate": 0.9
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 5,
+     "n_hits": 2,
+     "hit_rate": 0.4,
+     "ci_low": 0.11762077423264783,
+     "ci_high": 0.769275718723987,
+     "p_value": 0.8470764617691154,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 13,
+     "n_hits": 7,
+     "hit_rate": 0.5384615384615384,
+     "ci_low": 0.29143795714506004,
+     "ci_high": 0.7679393219046169,
+     "p_value": 0.6546726636681659,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 73,
+   "n_hits": 68,
+   "hit_rate": 0.9315068493150684,
+   "baseline_hit_rate": 0.9219931506849317,
+   "ci_low": 0.8494789495941522,
+   "ci_high": 0.9703909613481618,
+   "p_value": 0.2783608195902049,
+   "p_adjusted": 0.46701649175412296,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.9219931506849317,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.922077922077922
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 28,
+     "hit_rate": 0.9333333333333333,
+     "ci_low": 0.7867654163738308,
+     "ci_high": 0.9815229762087295,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 42,
+     "n_hits": 39,
+     "hit_rate": 0.9285714285714286,
+     "ci_low": 0.8099057319884169,
+     "ci_high": 0.9754095901266941,
+     "p_value": 0.3098450774612694,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 140,
+   "hit_rate": 0.14705882352941177,
+   "baseline_hit_rate": 0.14215861344537814,
+   "ci_low": 0.12598023841255276,
+   "ci_high": 0.17097429960350521,
+   "p_value": 0.31134432783608196,
+   "p_adjusted": 0.46701649175412296,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.14215861344537814,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.10346638655462184,
+     "daily_rain_rate_outside_window": 0.10560640732265446
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 26,
+    "hit_rate": 0.21138211382113822,
+    "baseline_hit_rate": 0.2547276422764228,
+    "n_years_possible": 10,
+    "ci_low": 0.14853401469282307,
+    "ci_high": 0.291712095213819,
+    "p_value": 0.9690154922538731,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.18292682926829268,
+     "daily_rain_rate_outside_window": 0.21358647285671908
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 56,
+     "hit_rate": 0.1509433962264151,
+     "ci_low": 0.1181035301208435,
+     "ci_high": 0.19093768208964207,
+     "p_value": 0.4707646176911544,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 80,
+     "hit_rate": 0.14084507042253522,
+     "ci_low": 0.11464457497521746,
+     "ci_high": 0.17187095532330898,
+     "p_value": 0.8905547226386806,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 1,
+   "n_hits": null,
+   "hit_rate": null,
+   "baseline_hit_rate": 0.0,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "not enough data",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 0,
+    "n_hits": null,
+    "hit_rate": null,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": null,
+    "ci_high": null,
+    "p_value": null,
+    "status": "not enough data",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 0,
+     "n_hits": null,
+     "hit_rate": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "status": "not enough data"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 1,
+     "n_hits": null,
+     "hit_rate": null,
+     "ci_low": null,
+     "ci_high": null,
+     "p_value": null,
+     "status": "not enough data"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Junagadh, Saurashtra (GAU)",
+   "region": "saurashtra",
+   "lat": 21.5222,
+   "lon": 70.4579,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 51,
+   "hit_rate": 0.6623376623376623,
+   "baseline_hit_rate": 0.3323766233766234,
+   "ci_low": 0.551246483089225,
+   "ci_high": 0.7580007814294651,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.0029985007496251873,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.3323766233766234,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 9,
+    "hit_rate": 0.9,
+    "baseline_hit_rate": 0.41975,
+    "n_years_possible": 10,
+    "ci_low": 0.5958499732047615,
+    "ci_high": 0.9821237869049271,
+    "p_value": 0.00399800099950025,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 22,
+     "hit_rate": 0.7333333333333333,
+     "ci_low": 0.555520383048111,
+     "ci_high": 0.8581733668040368,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 32,
+     "hit_rate": 0.6956521739130435,
+     "ci_low": 0.5519435355159235,
+     "ci_high": 0.8092015919723277,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.336204+00:00"
+  }
+ ]
+}

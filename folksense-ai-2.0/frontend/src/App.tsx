@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { LoadingScreen } from "./components/ui";
 import api, { authToken } from "./lib/api";
+import { LanguageContext, LANGUAGE_OPTIONS, translate, type Lang } from "./lib/i18n";
 import { StoreContext } from "./lib/store";
 import AddCrop from "./pages/AddCrop";
 import Alerts from "./pages/Alerts";
@@ -11,13 +12,27 @@ import CropDetail from "./pages/CropDetail";
 import Crops from "./pages/Crops";
 import Dashboard from "./pages/Dashboard";
 import Fields from "./pages/Fields";
-import Observations from "./pages/Observations";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
-import RecordObservation from "./pages/RecordObservation";
+import Remedies from "./pages/Remedies";
+import Ask from "./pages/Ask";
+import MyObservations from "./pages/MyObservations";
 import Reliability from "./pages/Reliability";
 
 const STORAGE_KEY = "folksense.activeFarmer";
+const LANGUAGE_KEY = "folksense.language";
+
+function readStoredLang(): Lang {
+  try {
+    const value = localStorage.getItem(LANGUAGE_KEY);
+    if (value && LANGUAGE_OPTIONS.some((option) => option.code === value)) {
+      return value as Lang;
+    }
+  } catch {
+    /* storage can be blocked; fall back to English */
+  }
+  return "en";
+}
 
 export default function App() {
   const [meta, setMeta] = useState<any>(null);
@@ -28,6 +43,7 @@ export default function App() {
   );
   const [loading, setLoading] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
+  const [lang, setLangState] = useState<Lang>(readStoredLang);
 
   const load = useCallback(async () => {
     setBootError(null);
@@ -124,6 +140,35 @@ export default function App() {
 
   const season = meta?.current_season ?? "rabi";
 
+  // The profile language is the source of truth; the stored copy covers the
+  // gap before the farmer list has loaded and keeps sign-out screens in step.
+  useEffect(() => {
+    const next = farmer?.language as Lang | undefined;
+    if (next && next !== lang && LANGUAGE_OPTIONS.some((option) => option.code === next)) {
+      setLangState(next);
+    }
+    // Only follow the profile when the active farmer changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [farmer?.id]);
+
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next);
+    try {
+      localStorage.setItem(LANGUAGE_KEY, next);
+    } catch {
+      /* storage can be blocked; the choice still applies for this session */
+    }
+  }, []);
+
+  const i18n = useMemo(
+    () => ({
+      lang,
+      setLang,
+      t: (text: string, vars?: Record<string, string | number>) => translate(lang, text, vars),
+    }),
+    [lang, setLang],
+  );
+
   const store = useMemo(
     () => ({
       meta,
@@ -164,7 +209,10 @@ export default function App() {
   const authLink = (() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      return params.has("verify") || params.has("reset");
+      if (params.has("verify") || params.has("reset")) return true;
+      // Supabase confirmation/reset links return the session in the fragment.
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      return hash.has("access_token") || hash.has("error_description");
     } catch {
       return false;
     }
@@ -176,15 +224,18 @@ export default function App() {
 
   if (!farmer) {
     return (
-      <StoreContext.Provider value={store}>
-        <Routes>
-          <Route path="*" element={<Onboarding />} />
-        </Routes>
-      </StoreContext.Provider>
+      <LanguageContext.Provider value={i18n}>
+        <StoreContext.Provider value={store}>
+          <Routes>
+            <Route path="*" element={<Onboarding />} />
+          </Routes>
+        </StoreContext.Provider>
+      </LanguageContext.Provider>
     );
   }
 
   return (
+    <LanguageContext.Provider value={i18n}>
     <StoreContext.Provider value={store}>
       <Routes>
         <Route path="/onboarding" element={<Onboarding />} />
@@ -194,8 +245,11 @@ export default function App() {
           <Route path="crops" element={<Crops />} />
           <Route path="crops/new" element={<AddCrop />} />
           <Route path="crops/:cropId" element={<CropDetail />} />
-          <Route path="observe" element={<RecordObservation />} />
-          <Route path="observations" element={<Observations />} />
+          <Route path="ask" element={<Ask />} />
+          <Route path="observe" element={<Navigate to="/ask" replace />} />
+          <Route path="remedies" element={<Remedies />} />
+          <Route path="beliefs" element={<Navigate to="/remedies" replace />} />
+          <Route path="observations" element={<MyObservations />} />
           <Route path="reliability" element={<Reliability />} />
           <Route path="alerts" element={<Alerts />} />
           <Route path="fields" element={<Fields />} />
@@ -204,5 +258,6 @@ export default function App() {
         </Route>
       </Routes>
     </StoreContext.Provider>
+    </LanguageContext.Provider>
   );
 }

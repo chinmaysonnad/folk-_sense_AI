@@ -3,10 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { Banner, Card, Field, Spinner, useAsync, useToast } from "../components/ui";
 import api from "../lib/api";
 import { addDaysISO, fmtDate, num, todayISO } from "../lib/format";
+import { useI18n } from "../lib/i18n";
 import { useStore } from "../lib/store";
 
 export default function AddCrop() {
   const { farmer } = useStore();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const toast = useToast();
 
@@ -92,23 +94,24 @@ export default function AddCrop() {
     }
   };
 
-  if (data.loading) return <Spinner label="Loading the crop catalogue…" />;
+  if (data.loading) return <Spinner label={t("Loading the crop catalogue…")} />;
   if (data.error) return <Banner kind="error">{data.error}</Banner>;
 
   return (
     <div className="stack" style={{ gap: 18, maxWidth: 860 }}>
       <div>
-        <h1>Add a crop</h1>
+        <h1>{t("Add a crop")}</h1>
         <div className="small muted">
-          The lifecycle engine retrieves the stored duration range and stage schedule for the
-          variety you choose.
+          {t(
+            "The lifecycle engine retrieves the stored duration range and stage schedule for the variety you choose.",
+          )}
         </div>
       </div>
 
       {farms.length === 0 && (
         <Banner kind="warn">
-          You need a field before registering a crop.{" "}
-          <Link to="/fields">Register your first field →</Link>
+          {t("You need a field before registering a crop.")}{" "}
+          <Link to="/fields">{t("Register your first field →")}</Link>
         </Banner>
       )}
 
@@ -117,7 +120,7 @@ export default function AddCrop() {
       <Card>
         <form onSubmit={submit}>
           <div className="form-grid">
-            <Field label="Crop">
+            <Field label={t("Crop")}>
               <select
                 value={cropKey}
                 onChange={(e) => {
@@ -126,7 +129,7 @@ export default function AddCrop() {
                 }}
                 required
               >
-                <option value="">Select crop</option>
+                <option value="">{t("Select crop")}</option>
                 {crops.map((c: any) => (
                   <option key={c.crop_key} value={c.crop_key}>
                     {c.crop_name}
@@ -136,7 +139,7 @@ export default function AddCrop() {
             </Field>
 
             <Field
-              label="Variety"
+              label={t("Variety")}
               hint={
                 selectedCrop?.season_notes ? selectedCrop.season_notes : undefined
               }
@@ -147,7 +150,7 @@ export default function AddCrop() {
                 disabled={!cropKey}
                 required
               >
-                <option value="">Select variety</option>
+                <option value="">{t("Select variety")}</option>
                 {varieties.map((v: any) => (
                   <option key={v.id} value={v.id}>
                     {v.variety} ({v.duration_min_days}–{v.duration_max_days} days)
@@ -156,9 +159,9 @@ export default function AddCrop() {
               </select>
             </Field>
 
-            <Field label="Field">
+            <Field label={t("Field")}>
               <select value={farmId} onChange={(e) => setFarmId(e.target.value)} required>
-                <option value="">Select field</option>
+                <option value="">{t("Select field")}</option>
                 {farms.map((f: any) => (
                   <option key={f.id} value={f.id}>
                     {f.name} · {num(f.area_acres)} acres
@@ -167,7 +170,7 @@ export default function AddCrop() {
               </select>
             </Field>
 
-            <Field label="Planted area (acres)">
+            <Field label={t("Planted area (acres)")}>
               <input
                 type="number"
                 min="0.1"
@@ -179,7 +182,7 @@ export default function AddCrop() {
               />
             </Field>
 
-            <Field label="Sowing / transplanting date">
+            <Field label={t("Sowing / transplanting date")}>
               <input
                 type="date"
                 value={plantingDate}
@@ -189,14 +192,14 @@ export default function AddCrop() {
               />
             </Field>
 
-            <Field label="Method">
+            <Field label={t("Method")}>
               <select value={method} onChange={(e) => setMethod(e.target.value)}>
-                <option value="sowing">Direct sowing</option>
-                <option value="transplanting">Transplanting</option>
+                <option value="sowing">{t("Direct sowing")}</option>
+                <option value="transplanting">{t("Transplanting")}</option>
               </select>
             </Field>
 
-            <Field label="Notes (optional)" full>
+            <Field label={t("Notes (optional)")} full>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
@@ -210,10 +213,10 @@ export default function AddCrop() {
             <div className="card card-tight" style={{ background: "var(--paper-2)", marginBottom: 14 }}>
               <div className="row" style={{ gap: 16, flexWrap: "wrap" }}>
                 <span className="chip">
-                  Duration <strong>{variety.duration_min_days}–{variety.duration_max_days} days</strong>
+                  {t("Duration")} <strong>{variety.duration_min_days}–{variety.duration_max_days} {t("days")}</strong>
                 </span>
                 <span className="chip">
-                  Estimated maturity{" "}
+                  {t("Estimated maturity")}{" "}
                   <strong>
                     {fmtDate(
                       addDaysISO(
@@ -224,7 +227,7 @@ export default function AddCrop() {
                   </strong>
                 </span>
                 <span className="chip">
-                  Harvest window{" "}
+                  {t("Harvest window")}{" "}
                   <strong>
                     {fmtDate(addDaysISO(plantingDate, variety.duration_min_days))} –{" "}
                     {fmtDate(addDaysISO(plantingDate, variety.duration_max_days))}
@@ -247,10 +250,10 @@ export default function AddCrop() {
 
           <div className="row">
             <button className="btn btn-primary" type="submit" disabled={saving || farms.length === 0}>
-              {saving ? <span className="spinner" /> : "Register crop"}
+              {saving ? <span className="spinner" /> : t("Register crop")}
             </button>
             <Link className="btn" to="/crops">
-              Cancel
+              {t("Cancel")}
             </Link>
           </div>
         </form>

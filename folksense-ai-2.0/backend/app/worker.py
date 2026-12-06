@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 from .config import settings
 from .database import SessionLocal
 from .models import AppMeta
-from .services import alerts, reliability, speech, validation, weather
+from .services import alerts, reliability, sign_tracking, speech, validation, weather
 
 logger = logging.getLogger("folksense.worker")
 
@@ -58,8 +58,15 @@ def evaluation_cycle(db: Session | None = None) -> dict:
                 failed += 1
                 logger.exception("evaluation failed for observation %s: %s", obs.id, exc)
         retried = validation.retry_unverifiable(session)
+        try:
+            # weather verdicts for saved folk-sign observations whose window closed
+            signs = sign_tracking.weather_cycle(session)
+        except Exception as exc:  # noqa: BLE001
+            session.rollback()
+            logger.exception("sign weather check failed: %s", exc)
+            signs = {"weather_checked": 0, "failed": True}
         _mark(session, "last_evaluation_run", datetime.now(timezone.utc).isoformat())
-        result = {"evaluated": evaluated, "failed": failed, "retried": retried}
+        result = {"evaluated": evaluated, "failed": failed, "retried": retried, "signs": signs}
         logger.info("evaluation cycle: %s", result)
         return result
     finally:

@@ -1,0 +1,675 @@
+{
+ "location": "Shivamogga, Malnad",
+ "params": {
+  "rain_threshold_mm": 2.5,
+  "moon_window_days": 1,
+  "holdout_years": 10,
+  "n_resamples": 2000,
+  "random_seed": 42
+ },
+ "results": [
+  {
+   "indicator_id": "IND_ADRA_NEXT3",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Adra -> Punarvasu, Pushya, Ashlesha",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_AMAVASYA_RAIN",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 953,
+   "n_hits": 345,
+   "hit_rate": 0.3620146904512067,
+   "baseline_hit_rate": 0.3566211962224554,
+   "ci_low": 0.3321129776201821,
+   "ci_high": 0.39302435043398987,
+   "p_value": 0.3468265867066467,
+   "p_adjusted": 0.5780443111777445,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around new_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around new_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.3566211962224554,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 953,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.2759706190975866,
+     "daily_rain_rate_outside_window": 0.28156228545274237
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 122,
+    "n_hits": 46,
+    "hit_rate": 0.3770491803278688,
+    "baseline_hit_rate": 0.39451229508196717,
+    "n_years_possible": 10,
+    "ci_low": 0.2960429161053807,
+    "ci_high": 0.4655618818591306,
+    "p_value": 0.7476261869065467,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 122,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.27459016393442626,
+     "daily_rain_rate_outside_window": 0.3103141671606402
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 143,
+     "hit_rate": 0.38544474393531,
+     "ci_low": 0.3373343782472041,
+     "ci_high": 0.43590308521955773,
+     "p_value": 0.12493753123438281,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 198,
+     "hit_rate": 0.3485915492957746,
+     "ci_low": 0.31053873778157515,
+     "ci_high": 0.388678593618784,
+     "p_value": 0.6131934032983508,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_ASHADH_2_5",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 65,
+   "n_condition_met": 40,
+   "n_hits": 17,
+   "hit_rate": 0.425,
+   "baseline_hit_rate": 0.49136250000000004,
+   "ci_low": 0.28509392559950375,
+   "ci_high": 0.5780493145800892,
+   "p_value": 0.9445277361319341,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Ashadh Shukla 2 & 5 -> Ashadh Krishna + Shravan Shukla",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.49136250000000004,
+    "n_years_possible": 65,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 65,
+     "consequent_median_mm": 215.1,
+     "baseline_consequent_rate": 0.49230769230769234
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 6,
+    "n_hits": 2,
+    "hit_rate": 0.3333333333333333,
+    "baseline_hit_rate": 0.49966666666666665,
+    "n_years_possible": 10,
+    "ci_low": 0.09677141110578041,
+    "ci_high": 0.700006684861608,
+    "p_value": 0.9790104947526237,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "consequent_median_mm": 215.1,
+     "baseline_consequent_rate": 0.5
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 19,
+     "n_hits": 13,
+     "hit_rate": 0.6842105263157895,
+     "ci_low": 0.46010407675327475,
+     "ci_high": 0.8463562091220773,
+     "p_value": 0.8495752123938031,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 20,
+     "n_hits": 4,
+     "hit_rate": 0.2,
+     "ci_low": 0.08065766257979806,
+     "ci_high": 0.41601743225189364,
+     "p_value": 0.9960019990004998,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_PUNARVASU_PUSHYA",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 77,
+   "hit_rate": 1.0,
+   "baseline_hit_rate": 1.0,
+   "ci_low": 0.9524815747175658,
+   "ci_high": 0.9999999999999999,
+   "p_value": null,
+   "p_adjusted": null,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Punarvasu -> Pushya",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Punarvasu -> Pushya",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 1.0
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 1.0,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": null,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 1.0
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": null,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 46,
+     "hit_rate": 1.0,
+     "ci_low": 0.9229264369144198,
+     "ci_high": 1.0,
+     "p_value": null,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_PURNIMA_RAIN",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 952,
+   "n_hits": 346,
+   "hit_rate": 0.3634453781512605,
+   "baseline_hit_rate": 0.35662552521008406,
+   "ci_low": 0.3334967754962937,
+   "ci_high": 0.3944915874265858,
+   "p_value": 0.2868565717141429,
+   "p_adjusted": 0.5780443111777445,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "+/- 1d around full_moon",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "+/- 1d around full_moon",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.35662552521008406,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_cycles": 952,
+     "evaluated_years": 77,
+     "daily_rain_rate_in_window": 0.2920168067226891,
+     "daily_rain_rate_outside_window": 0.2803966437833715
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 123,
+    "n_hits": 51,
+    "hit_rate": 0.4146341463414634,
+    "baseline_hit_rate": 0.3929674796747968,
+    "n_years_possible": 10,
+    "ci_low": 0.3314444281869028,
+    "ci_high": 0.5029945620671744,
+    "p_value": 0.2848575712143928,
+    "status": "ok",
+    "extra": {
+     "evaluated_cycles": 123,
+     "evaluated_years": 10,
+     "daily_rain_rate_in_window": 0.3130081300813008,
+     "daily_rain_rate_outside_window": 0.3075326215895611
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 371,
+     "n_hits": 129,
+     "hit_rate": 0.3477088948787062,
+     "ci_low": 0.3010326013921752,
+     "ci_high": 0.3975066147459904,
+     "p_value": 0.8555722138930535,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 568,
+     "n_hits": 206,
+     "hit_rate": 0.3626760563380282,
+     "ci_low": 0.32418289662310695,
+     "ci_high": 0.40301421790280023,
+     "p_value": 0.239880059970015,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_ROHINI_72",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 46,
+   "n_hits": 0,
+   "hit_rate": 0.0,
+   "baseline_hit_rate": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.07707356308558039,
+   "p_value": 1.0,
+   "p_adjusted": 1.0,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "first 3d of Rohini -> 72d dry",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "first 3d of Rohini -> 72d dry",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 7,
+    "n_hits": 0,
+    "hit_rate": 0.0,
+    "baseline_hit_rate": 0.0,
+    "n_years_possible": 10,
+    "ci_low": 5.551115123125783e-17,
+    "ci_high": 0.35433043506668743,
+    "p_value": 1.0,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "baseline_consequent_rate": 0.0,
+     "proxy_note": "Lightning/thunder absent from archive; evaluated rain-day proxy at start of Rohini."
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 17,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 0.0,
+     "ci_high": 0.1843181350088518,
+     "p_value": 1.0,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 28,
+     "n_hits": 0,
+     "hit_rate": 0.0,
+     "ci_low": 1.3877787807814457e-17,
+     "ci_high": 0.12064330476584563,
+     "p_value": 1.0,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  },
+  {
+   "indicator_id": "IND_UTTARA_RAIN_RELIABLE",
+   "location": "Shivamogga, Malnad",
+   "region": "malnad",
+   "lat": 13.9299,
+   "lon": 75.5681,
+   "years_tested": "1940-2016",
+   "n_years_possible": 77,
+   "n_condition_met": 77,
+   "n_hits": 74,
+   "hit_rate": 0.961038961038961,
+   "baseline_hit_rate": 0.6238571428571429,
+   "ci_low": 0.8916001812736711,
+   "ci_high": 0.986662049959409,
+   "p_value": 0.0004997501249375312,
+   "p_adjusted": 0.002498750624687656,
+   "method": "wilson_95 + permutation_2000 + fdr_bh",
+   "rain_threshold_mm": 2.5,
+   "window_used": "Uttara Phalguni nakshatra",
+   "config_json": {
+    "rain_threshold_mm": 2.5,
+    "window_used": "Uttara Phalguni nakshatra",
+    "moon_window_days": 1,
+    "dry_spell_days": 72,
+    "holdout_years": 10,
+    "period_split": [
+     [
+      "1951-1980",
+      1951,
+      1980
+     ],
+     [
+      "1981-present",
+      1981,
+      null
+     ]
+    ],
+    "n_resamples": 2000,
+    "random_seed": 42,
+    "confidence_level": 0.95,
+    "fdr_alpha": 0.05,
+    "status": "ok",
+    "baseline_hit_rate": 0.6238571428571429,
+    "n_years_possible": 77,
+    "weather_source": "Open-Meteo Historical Weather Archive API",
+    "extra": {
+     "evaluated_years": 77,
+     "nakshatra": "Uttara Phalguni"
+    }
+   },
+   "holdout_json": {
+    "n_condition_met": 10,
+    "n_hits": 10,
+    "hit_rate": 1.0,
+    "baseline_hit_rate": 0.68155,
+    "n_years_possible": 10,
+    "ci_low": 0.7224672001371107,
+    "ci_high": 0.9999999999999999,
+    "p_value": 0.01999000499750125,
+    "status": "ok",
+    "extra": {
+     "evaluated_years": 10,
+     "nakshatra": "Uttara Phalguni"
+    },
+    "years_tested": "2017-2026"
+   },
+   "period_splits_json": [
+    {
+     "period": "1951-1980",
+     "years_tested": "1951-1980",
+     "n_condition_met": 30,
+     "n_hits": 30,
+     "hit_rate": 1.0,
+     "ci_low": 0.8864866068260312,
+     "ci_high": 0.9999999999999999,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    },
+    {
+     "period": "1981-present",
+     "years_tested": "1981-2026",
+     "n_condition_met": 46,
+     "n_hits": 43,
+     "hit_rate": 0.9347826086956522,
+     "ci_low": 0.8249725891809578,
+     "ci_high": 0.9775721385707115,
+     "p_value": 0.0004997501249375312,
+     "status": "ok"
+    }
+   ],
+   "data_provenance": "real",
+   "run_at": "2026-12-03T17:47:17.689427+00:00"
+  }
+ ]
+}
